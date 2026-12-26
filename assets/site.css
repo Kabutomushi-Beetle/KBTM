@@ -83,13 +83,10 @@ h2{font-size:22px;line-height:1.4}
 
 /* ゲームのページ */
 body[data-game] .logo{fill:var(--sub)}
-.g-tilt .title{transform-origin:0 100%;transform:rotate(-5deg)}
-.g-orbit .title span{transform:translateY(calc(var(--i)*var(--i)*.17em - .1em)) rotate(calc(var(--i)*13deg))}
-.g-fold .title span:nth-child(odd){transform:skewY(9deg)}.g-fold .title span:nth-child(even){transform:skewY(-9deg);color:var(--key)}
 .read{margin-top:clamp(28px,4.500vw,64px);display:grid;gap:clamp(32px,4vw,48px) clamp(32px,6vw,96px)}
 .read h2{color:var(--key);font-size:19px;margin-bottom:10px}
 .read p{max-width:36em;text-wrap:pretty}.read p+p{margin-top:1em}
-.shot{aspect-ratio:16/10;border:2px solid var(--line);display:grid;place-items:center;color:var(--sub);font-size:15px}.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot{aspect-ratio:16/10;border:2px solid var(--line);display:grid;place-items:center;color:var(--sub);font-size:15px}.shot:has(img){aspect-ratio:auto}.shot img{width:100%;height:auto;display:block}.read p a{color:var(--key);text-decoration:underline;text-underline-offset:4px}
 .steps{counter-reset:n;display:grid;gap:12px}
 .steps li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
 .steps li::before{content:counter(n);width:34px;height:40px;border-radius:0 0 17px 17px;background:var(--plane);color:var(--ink);display:grid;place-items:center;line-height:1;font-size:17px;padding-bottom:4px}
@@ -122,7 +119,7 @@ footer h2{font-size:16px;color:var(--key);margin-bottom:4px}footer p{color:var(-
   .title{font-size:min(var(--big),calc((100vw - var(--l) - var(--r) - var(--d) - 32px) / var(--n,6) / .9))}
   .head{align-self:end;padding-bottom:16px}.hero .body{align-self:start;margin:0;padding-top:20px}
   .hero::before{content:"";position:absolute;left:var(--l);right:calc(var(--r) + var(--d) - 2px);top:calc(50% + clamp(20px,3vw,32px)/2 - 1px);height:2px;background:var(--key);transition:opacity .2s}.leaving .hero::before,.open .hero::before{opacity:0}
-  .read{grid-template:auto 1fr auto/repeat(2,minmax(0,1fr))}.read>:nth-child(2){grid-area:1/2/3}.read>:nth-child(3){grid-area:2/1/4}.read>:nth-child(4){grid-area:3/2}.read>*{align-self:start}
+  .read{grid-template:auto 1fr auto/repeat(2,minmax(0,1fr))}.read>:nth-child(n+5){grid-column:1/3}.read>:nth-child(2){grid-area:1/2/3}.read>:nth-child(3){grid-area:2/1/4}.read>:nth-child(4){grid-area:3/2}.read>*{align-self:start}
   .tools{position:absolute;right:var(--r);top:0;margin:0;width:min(58vw,560px)}.all{position:relative}.all h2{line-height:48px}
   .tab{width:104px;margin-left:0;padding-left:0}
 }

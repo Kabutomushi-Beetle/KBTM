@@ -3,15 +3,15 @@
    text     一覧に出す短い説明。40字くらいまでが読みやすい
    genre    下の genres のどれか
    hue      そのゲームの色相（0〜360）。明るさの段差は共通なので、色相だけ選べば配色がそろう
-   color    色を細かく決めたいゲームだけ書く（例 { ground: '#241015', key: '#f8b9ae' }）
+   color    色を細かく決めたいゲームだけ書く（書いた色だけが置きかわる）
    hard     難しさ 1〜3。minutes は1回のおよその分
    play     ゲーム本体のHTML（games/<id>/ からの相対パス）。書かない間は仮の画面を出す */
 window.KBTM = {
   genres: { puzzle: 'パズル', logic: '推理', rogue: 'ローグライク', action: 'アクション' },
   games: [
-    { id: 'fold', name: 'FOLD', genre: 'puzzle', hue: 222, hard: 2, minutes: 5, text: '紙を折り、同じ色の面を重ねていくパズルです。' },
-    { id: 'orbit', name: 'ORBIT', genre: 'logic', hue: 312, hard: 3, minutes: 10, text: '重なった輪を回し、離れた丸を1本の道でつなぎます。' },
-    { id: 'tilt', name: 'TILT', genre: 'action', hue: 58, hard: 1, minutes: 3, text: '揺れる椀に丸を積み、落とさずに高さを競います。' }
+    { id: 'druidrogue', name: 'DruiDRogue', genre: 'rogue', hue: 115, hard: 3, minutes: 30, play: 'play.html',
+      color: { ground: '#19200a', panel: '#232b11', line: '#56623b', faint: '#384124', plane: '#3f4a25', press: '#5a6734', face: '#758450', rim: '#94a264', sub: '#b4bd91', ink: '#eff0df', key: '#d8dd8a' },
+      text: 'マスを開けて進み、追ってくる敵をさばいて、20階の王を倒します。' }
   ]
 };
 

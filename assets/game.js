@@ -16,6 +16,7 @@
   /* ほかのゲーム：同じジャンルを先に、4本 */
   const others = KBTM.games.filter(x => x !== g);
   $('#others').innerHTML = others.filter(x => x.genre === g.genre).concat(others.filter(x => x.genre !== g.genre)).slice(0, 4).map(x => row(x, '../../')).join('');
+  $('#more').hidden = !others.length;
 
   /* 開始：面が開き、奥の遊ぶ画面が出る */
   function open() {
