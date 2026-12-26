@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Valhalla</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- タブアイコン（カブトムシゲームのロゴ） -->
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEWklEQVRYw7WXbWyTVRTHf7fb2m0MzVq6l4qLUkVAsmVkZYPglsVpxERFjYFkiWMiiAtMiAOjTh2LbuhURDBmMxD8YPigJAOJIc6hi2S8DJYSxosgQ2CvlG6Tbh1t114/lJJtz9O3MP/J8+HpOed//vecc+99KhiH2FmmJRpYBTIHmCeE0DAFkFL6gHMgTvpg11hnz5GATQDwkDFNGxO3FSlfFUKIqUgaQowEscftEpvo7rbHAmhj4r4SsJwIcxtSDMw0Z2BINQJg77dx/e+rDNgGwsbeWWCpNl5q3LBSaM2mFQL2RrqCqvoa0jNMqraeq11sWVsZRT18z2oEcmUoF11CPMXlJeiNegD0KYbglblTEb1RT3F5CbqE+HD1eEuDZE4w82NZc9jSUEv+0kJkFOuSQP7SQqrqP+GRx2eHcpyjkUKkqdmKXnqGjbXvkDwj2a81oDnEnARsAQ+90UBF3bsUPleknl+INI0A3WTDgicsvLJ6xYRk0WyOyXHL3ywma1G20g90in1uNKVS+vZqhbNP+psgZfBmBGy+ST5CCFZtWoshVTk/CgGrNq9Bq9MqHQPljaAFGhUfXYKO0oo3lDE6syma+WJHY4OqQAC3y836ZWuioSPqo3bIPhjCFv4gmozY8S/bfvyGxKRpqo676+o5fvgoF6znSTGlqvqcPdUBQO6Ti3mtQr0So04nG14uU1bAkGIImhwgJ38hAI3f/6RaBbvNzv49+wBYWJAXlCchMfHuoTZBwExzRshSZeZmM9+SxcitYWrKq+hoO82IYxjHkANrazs16z9i1DlK1qJs5lsyQ3I98PCDyhZMm55EOJRWvM7uz+o5e6qDHR9uU4rMy2alyhaejPG57gpw33aHDUy6bzrlH1fQ1nKM3w80c/ncJQDM8x6l6MWnWbDEEpYDwHXbpRTg8YQXEIClIA9LQR7rlvlXu/mL9yOOBf92DeDuDPRd742K5F7Q1XlNKaC/qw/7Dfv/nrzvWg//DgwpBQCcOWGNjk0K/xMFzrSdnvA+QUDTvkP4fL7I2YT0PxHC5/XSvL8puICbfTZam45ETBgt/jzUwuCk70bFXXDwh0acwyNTntw54uSXvT8rflcIGLQN8PUHXzLm9kxZ8jG3h+3v1ake4aq34ZULl9lVV4/P6w3NHMEQese8fLf1W/65eEXVrpGSv9QM7UdOUruxmpt9tuDsYYbwRk8/NeVVWI+2q+uX8rgGgTUYwbVLV6kuq+Twgd+iaonH7aa58VeqyyrpunI9uH6wirhZ6TkaIdrCkSbdn0Th80+RW7gYY7r/+3/dC/47f+f+BgD6u/s41tzKHwebcTpCD7KU0isFuQJAazbtEVAS6Qr1Rj2zM+dyouUYAJb8hVywnp9wwoWDT8rtns7eDf4JMplm6BLkeRAzIma4N3S5bnnmYrMNxwDgcDi9g8OfxyYnDUpEmkBqJCRO1T9lKaVPQL8UXBSST12dvctxOt0A/wGbkob8rBqBXwAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='102.4' fill='%2307231a'/%3E%3Cg transform='translate(41 41) scale(0.9600) translate(-32 -32)'%3E%3Cpath fill='%23a0daba' d='M272 479.4V270.7C313.404 263.854 345.854 231.404 352.7 190H470.1C490.213 255.266 479.454 326.142 440.877 382.498C402.3 438.854 340.121 474.532 272 479.4ZM41.9 190H159.3C166.146 231.404 198.596 263.854 240 270.7V479.4C171.879 474.532 109.7 438.854 71.123 382.498C32.546 326.142 21.787 255.266 41.9 190ZM322 174C322 210.451 292.451 240 256 240C219.549 240 190 210.451 190 174V41.9C233.001 28.641 278.999 28.641 322 41.9V174ZM158 54.6V158H54.6C76.529 112.937 112.937 76.529 158 54.6ZM354 158V54.6C399.063 76.529 435.471 112.937 457.4 158H354Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&text=0123456789:./%2Bv%E2%88%92%E2%80%93ShiftSpaceZYX&display=swap">
+<style>
+/* 配色：赤銅。1つの色相を明暗だけで使う */
+:root{color-scheme:dark;--ground:#24120a;--panel:#311b11;--line:#714b3a;--faint:#4a2f23;--plane:#563526;--press:#7a4f3b;--rim:#bb836a;--sub:#cfa999;--ink:#f8ebe6;--key:#efc195;
+  --num:"Tenor Sans","Hiragino Sans","Noto Sans JP",sans-serif;
+  --st:var(--safe-t,env(safe-area-inset-top,0px));--sr:var(--safe-r,env(safe-area-inset-right,0px));--sb:var(--safe-b,env(safe-area-inset-bottom,0px));--sl:var(--safe-l,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;background:var(--ground);color:var(--ink);font:400 16px/1.6 var(--num);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+h2{font-weight:400;font-size:19px;line-height:1.2}
+svg{display:block;overflow:visible}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--key);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:miter}.i .f{fill:currentColor;stroke:none}
+.icon{display:grid;place-items:center;width:52px;height:52px;flex:none;color:var(--sub);transition:color .12s,background .12s}
+.icon:active{background:var(--plane);color:var(--ink)}
+.icon:disabled{color:var(--line);cursor:default;background:none}
+@media(hover:hover){.icon:not(:disabled):hover{color:var(--key);background:var(--panel)}}
+
+/* 図形：盤面、タイトル、遊び方の図で共通 */
+.sea{fill:var(--panel)}
+.bank{fill:none;stroke:var(--line);stroke-width:2;stroke-linecap:square}
+.dot{fill:var(--line)}
+.track{fill:none;stroke:var(--rim);stroke-width:2;stroke-linejoin:miter}.track.past{stroke:var(--key)}
+.chev{fill:none;stroke:var(--rim);stroke-width:2;transition:stroke .3s}.chev.past{stroke:var(--key)}
+.man{fill:var(--ink)}.man+.boss{fill:var(--panel)}
+.man.in{fill:var(--key)}.man.in+.boss{fill:var(--plane)}
+.rock{fill:var(--line);stroke:var(--rim);stroke-width:2;stroke-linejoin:miter}.crag{fill:none;stroke:var(--rim);stroke-width:2}
+.rock.hit{fill:var(--key);stroke:var(--ink)}.rock.hit+.crag{stroke:var(--ground)}
+.land{fill:var(--plane)}.land.bad,.clash{fill:url(#hatch)}
+.edge{fill:none;stroke:var(--ink);stroke-linecap:square;stroke-linejoin:miter}.edge.ok{stroke:var(--key)}.edge.bad{stroke:var(--rim)}
+.pier{fill:var(--key)}.pier.off{fill:var(--ink)}
+.memo{fill:none;stroke:var(--rim);stroke-width:2}.memo.in{fill:var(--rim);stroke:none}
+.knot{fill:var(--ground);stroke:var(--ink);stroke-width:2}
+.cur{fill:none;stroke:var(--key);stroke-width:2}
+.back{fill:var(--panel)}#home .back{fill:var(--ground)}.hull{fill:var(--key)}
+.hall{fill:var(--panel);stroke:var(--key);stroke-width:2;stroke-linejoin:miter}.gate{fill:var(--key)}
+/* 船が着いた島は、面が裏返って明るくなる */
+.won .land,.won .man,.won .boss{transition:fill .35s}
+.won .took.land{fill:var(--key)}.won .took .man{fill:var(--ground)}.won .took .boss{fill:var(--key)}
+
+/* 遊ぶ画面：縦長は上から、横長は左から並べる */
+#play,#home{position:absolute;inset:0;transition:opacity .35s}
+#play.off,#home.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s,visibility 0s .35s!important}
+#play{display:grid;grid-template:"top" auto "hud" auto "sea" minmax(0,1fr) "low" auto/minmax(0,1fr);padding:var(--st) var(--sr) var(--sb) var(--sl)}
+#top{grid-area:top;display:flex;align-items:center;padding:0 6px;border-bottom:2px solid var(--faint)}#top .sp{flex:1}
+#rank{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:17px;padding:0 8px}#rank svg{height:16px;width:auto}#rank>.i{height:22px;color:var(--key)}#rank>span:first-child:not(.men){font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+#low{grid-area:low;display:flex;justify-content:center;gap:12px;padding:6px 0;border-top:2px solid var(--faint)}
+[data-a=skip]{position:relative}.spare{position:absolute;left:0;right:0;bottom:3px;display:flex;justify-content:center;gap:4px}.spare i{width:6px;height:6px;background:var(--faint)}.spare .on{background:var(--key)}
+#sea{grid-area:sea;position:relative;overflow:hidden;touch-action:none;cursor:crosshair;outline:none}
+#sea svg.map{position:absolute}
+#hud{grid-area:hud;display:grid;gap:12px;padding:12px 20px 6px;width:100%;max-width:460px;margin:0 auto}
+/* 島の並び：通る順に、敵兵の数と、航路に接する辺の数を並べる */
+#chain{display:grid;gap:2px;font-size:22px;line-height:30px;font-variant-numeric:tabular-nums}
+#chain div{display:grid;grid-template-columns:var(--cols,minmax(28px,34px) repeat(5,minmax(20px,30px) minmax(10px,18px)));align-items:center;justify-items:center;height:30px}
+#chain .i{width:20px;height:20px;color:var(--sub);justify-self:start}
+#chain .eq{height:14px}
+#chain svg.lt{width:14px;height:16px;fill:none;stroke:var(--faint);stroke-width:2}
+#chain svg.lt.ok{stroke:var(--key)}#chain svg.lt.ng{stroke:var(--ink)}
+/* 残りの線 */
+#rope{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+#rope b{font-weight:400;font-size:34px;line-height:40px;min-width:52px;font-variant-numeric:tabular-nums;color:var(--key)}
+#rope svg{width:100%;height:16px}
+#rope.over b{color:var(--ink)}
+@media(min-aspect-ratio:1/1){
+  #play{grid-template:"top sea hud" minmax(0,1fr) "top sea low" auto/auto minmax(0,1fr) clamp(224px,24vw,320px)}
+  #top{flex-direction:column;padding:6px;border-bottom:0;border-right:2px solid var(--faint)}#rank{flex-direction:column;padding:8px 0}
+  #hud{align-content:center;border-left:2px solid var(--faint);padding:16px 22px;gap:28px}#low{gap:0;border-top:0;border-left:2px solid var(--faint);padding:8px 2px}
+  #rope{grid-template-columns:1fr;gap:6px}#rope b{font-size:52px;line-height:56px}
+}
+@media(min-aspect-ratio:1/1) and (max-height:599px){#chain{font-size:18px}#chain svg.lt{width:9px}}
+@media(min-aspect-ratio:1/1) and (min-height:600px){#chain{font-size:26px;gap:10px}#chain div{height:36px}#chain .eq{height:14px}}
+/* 用意している間：山形が流れる */
+#wait{position:absolute;inset:0;display:grid;place-content:center}#wait svg{width:120px;height:32px;fill:none;stroke:var(--key);stroke-width:3}
+#wait path{animation:flow 1.1s infinite both}#wait path:nth-child(2){animation-delay:.14s}#wait path:nth-child(3){animation-delay:.28s}#wait path:nth-child(4){animation-delay:.42s}
+@keyframes flow{0%,70%,100%{opacity:.15}30%{opacity:1}}
+
+/* タイトル：航路に沿って10の島が並び、館に着く。解いた島は明るくなる */
+#home svg.chart{position:absolute;inset:0;width:100%;height:100%}
+.word{fill:none;stroke:var(--ink);stroke-linejoin:miter;stroke-miterlimit:8}
+#home button{position:absolute}#home .isle:disabled{cursor:default}
+#home .isle{outline-offset:-4px}
+.isle-line{fill:var(--panel);stroke:var(--ink);stroke-width:3;stroke-linejoin:miter;transition:fill .15s}
+.isle-line.hot{fill:var(--press)}
+.num{fill:var(--ink);font-family:var(--num);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}.peak{fill:var(--rim)}
+.half .isle-line{fill:var(--plane);stroke:var(--faint)}.half .isle-line.hot{fill:var(--press)}.isle-half{fill:none;stroke:var(--key);stroke-width:4;stroke-linecap:square}
+.shut .isle-line{fill:none;stroke:var(--faint)}.shut .num{fill:var(--line)}.shut .peak{fill:var(--faint)}
+.done .isle-line{fill:var(--key);stroke:var(--key)}.done .isle-line.hot{fill:var(--ink)}.done .num{fill:var(--ground)}.done .peak{fill:var(--plane)}
+.hall-big{fill:var(--panel);stroke:var(--key);stroke-width:3;stroke-linejoin:miter;transition:fill .15s}.hall-big.hot{fill:var(--press)}.hall-big.done{fill:var(--key)}
+.beam{fill:none;stroke:var(--key);stroke-width:3}
+.day{fill:var(--ink);font-family:var(--num);text-anchor:middle;dominant-baseline:central}.day.done{fill:var(--ground)}
+
+/* モーダル */
+dialog{border:2px solid var(--key);margin:auto;color:var(--ink);background:var(--panel);width:min(440px,calc(100vw - 32px));max-width:none;max-height:min(760px,calc(100% - 32px));overflow:hidden}
+dialog:focus{outline:none}
+dialog[open]{display:flex;flex-direction:column;animation:in .16s ease-out}
+dialog::backdrop{background:var(--ground);opacity:.86}
+@keyframes in{from{opacity:0}}
+.dh{display:flex;align-items:center;justify-content:space-between;padding-left:20px;border-bottom:2px solid var(--line);flex:none;color:var(--key)}
+.dh .icon{width:56px;height:56px}
+.db{padding:20px;overflow-y:auto;overscroll-behavior:contain;display:grid;gap:14px;align-content:start}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:8px 12px;border:2px solid var(--rim);transition:background .12s}
+.btn:active{background:var(--plane)}.btn.main{background:var(--key);border-color:var(--key);color:var(--ground)}
+@media(hover:hover){.btn:hover{background:var(--line)}.btn.main:hover{background:var(--ink)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:50px}.row>.i{width:28px;height:28px;color:var(--key)}
+.sw{width:92px;height:46px;border:2px solid var(--rim);display:grid;grid-template-columns:1fr 1fr;padding:4px;place-items:center}
+.sw i{width:15px;height:15px;border:solid var(--rim);border-width:3px 3px 0 0;transform:translateX(5px) rotate(-135deg)}
+.sw[aria-checked=true]{background:var(--plane);border-color:var(--key)}.sw[aria-checked=true] i{grid-column:2;border-color:var(--key);transform:translateX(-5px) rotate(45deg)}
+.ver{color:var(--rim);font-size:13px;text-align:right}
+/* 遊び方：左が正しい、右が違う */
+.how{list-style:none;display:grid;gap:18px}
+.how li{display:grid;gap:10px;padding-bottom:18px;border-bottom:2px solid var(--faint)}.how li:last-child{border:0;padding:0}
+.how p{line-height:1.6;line-break:strict;text-wrap:pretty}
+.how .fs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.how .fs>div{position:relative;background:var(--ground);padding:12px 12px 32px}
+.how .fs svg.map{width:100%;height:auto}
+.how .m{position:absolute;right:4px;bottom:4px;width:26px;height:26px;padding:3px;background:var(--ground);color:var(--key)}.how .no .m{color:var(--rim)}
+.keys{display:none;flex-wrap:wrap;gap:10px 22px;border-top:2px solid var(--line);padding-top:16px;color:var(--sub);font-size:14px}.keys span{display:flex;gap:6px;align-items:center}
+kbd{font:inherit;color:var(--ink);border:2px solid var(--rim);min-width:28px;padding:0 6px;line-height:26px;text-align:center}
+@media(hover:hover) and (pointer:fine){.keys{display:flex}}
+/* 記録：ステージ、難所、毎日の問題の数と、残したステージ、毎日の1問の暦 */
+.best{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 18px;align-items:center;font-variant-numeric:tabular-nums}.best>*{min-height:34px;display:flex;align-items:center;gap:8px}.best .i{width:20px;height:20px;color:var(--rim)}
+.men{display:flex}.men svg{width:16px;height:16px}
+.moon{display:flex;align-items:center;justify-content:space-between;border-top:2px solid var(--line);padding-top:10px}.moon b{font-weight:400;font-size:19px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .hd{display:flex;justify-content:center;align-items:center;gap:2px;height:16px}.cal .hd svg{width:9px;height:9px}
+.cal button{aspect-ratio:1;border:2px solid var(--line);font-size:16px;font-variant-numeric:tabular-nums;display:grid;place-items:center;transition:background .12s}
+.cal button:disabled{border-color:transparent;color:var(--line);cursor:default}
+.cal button.now{border-color:var(--key)}.cal button.half{background:var(--plane)}.cal button.done{background:var(--key);border-color:var(--key);color:var(--ground)}
+@media(hover:hover){.cal button:not(:disabled):not(.done):hover{background:var(--press)}}
+/* ステージへのボタンと、航海の10問の並び */
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{display:flex;align-items:center;justify-content:center;gap:6px;min-width:60px;height:48px;padding:0 12px;border:2px solid var(--rim);font-size:20px;font-variant-numeric:tabular-nums;transition:background .12s}.chip:active{background:var(--plane)}.chip .i{width:20px;height:20px;color:var(--rim)}
+@media(hover:hover){.chip:hover{background:var(--line)}}
+.voyage svg{width:100%;max-width:280px;margin:0 auto;height:auto;fill:none;stroke:var(--faint);stroke-width:2}.voyage .on{fill:var(--rim);stroke:var(--rim)}.voyage .at{fill:var(--key);stroke:var(--key)}.voyage .left{stroke:var(--sub)}
+/* 確認と結果 */
+#done .pic{border-bottom:2px solid var(--line);padding:24px;display:grid;place-items:center;flex:0 1 auto;min-height:0;background:var(--ground)}#done .pic svg.map{height:min(40vh,320px);width:auto;max-width:100%}
+.fact{display:flex;align-items:center;justify-content:center;gap:10px 26px;flex-wrap:wrap;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}.fact span{display:flex;align-items:center;gap:10px}.fact .i{color:var(--rim)}.fact .new{color:var(--key)}.fact .new .i{color:var(--key)}
+[data-still] *{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+<h1 class="sr">Valhalla</h1>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="var(--line)" stroke-width="4"/></pattern></defs></svg>
+
+<main id="home"></main>
+
+<main id="play" class="off">
+  <div id="top"><button class="icon" data-a="home" aria-label="タイトルへ戻る"></button><span id="rank" role="img"></span><span class="sp"></span><button class="icon" data-a="how" aria-label="遊び方"></button><button class="icon" data-a="gear" aria-label="設定"></button></div>
+  <div id="hud"><div id="chain" role="img"></div><div id="rope" role="img"><b></b><svg aria-hidden="true"></svg></div></div>
+  <div id="sea" tabindex="0" role="application" aria-label="盤面。矢印キーで点を移り、Shiftと矢印キーで線を引く"></div>
+  <div id="low"><button class="icon" data-a="undo" aria-label="1つ戻す"></button><button class="icon" data-a="redo" aria-label="やり直す"></button><button class="icon" data-a="wipe" aria-label="線を全て消す"></button><button class="icon" data-a="skip" aria-label="次のステージへ"></button></div>
+</main>
+
+<dialog id="how" aria-label="遊び方"><div class="dh"><h2>遊び方</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db"><ol class="how" id="steps"></ol>
+<div class="keys"><span><kbd>←↑↓→</kbd>点を移る</span><span><kbd>Shift</kbd><kbd>←↑↓→</kbd>線を引く、消す</span><span><kbd>Space</kbd>右下のマスに印</span><span><kbd>Z</kbd>戻す</span><span><kbd>Y</kbd>やり直す</span></div></div></dialog>
+
+<dialog id="log" aria-label="記録"><div class="dh"><h2>記録</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db"><div class="best" id="best"></div><div class="chips" id="rest" aria-label="残したステージ"></div><div class="moon"><button class="icon" data-a="prev" aria-label="前の月"></button><b id="month"></b><button class="icon" data-a="next" aria-label="次の月"></button></div><div class="cal" id="cal"></div></div></dialog>
+
+<dialog id="gear" aria-label="設定"><div class="dh"><h2>設定</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db">
+<div class="row"><svg class="i" data-i="sound"></svg><span>効果音</span><button class="sw" role="switch" data-s="snd" aria-label="効果音"><i></i></button></div>
+<div class="row"><svg class="i" data-i="music"></svg><span>音楽</span><button class="sw" role="switch" data-s="bgm" aria-label="音楽"><i></i></button></div>
+<div class="row"><svg class="i" data-i="motion"></svg><span>動き</span><button class="sw" role="switch" data-s="mov" aria-label="画面の動き"><i></i></button></div>
+<p class="ver" id="ver"></p></div></dialog>
+
+<dialog id="ask" aria-label="残したステージ"><div class="dh"><h2>残したステージ</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db"><p>残せるのは3つまで。どれかを解くと、先へ進める。</p><div class="chips" id="stay"></div></div></dialog>
+
+<dialog id="done" aria-label="解けました"><div class="pic" id="donepic"></div><div class="db"><div class="fact" id="fact"></div><div class="voyage" id="voyage" role="img"></div><div class="two"><button class="btn" data-a="close" aria-label="盤面を見る"><svg class="i" data-i="eye"></svg></button><button class="btn main" id="onward" data-a="onward"><svg class="i"></svg></button></div></div></dialog>
+<div class="sr" id="say" aria-live="polite"></div>
+<script>
+{
+const VER='v1.0.2',SE={"select":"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51bUlpED54tv/876W02uGOhQI36zgfCgZjVYvgZ4iI3NE//rrEJV9ZcI8BqsRD//zdvyZG83/+oWa7/lv+QqCgT9P//37wjIg8om4t9iI0P/+1LECINMNVccAvKQwXIu44R+UhgRI6jsW8N0kbYYYDEJwdZBAbZZD5Nlwvlpv/nX5r5Ms46QUImn9IL3H2Jg2GsBk5AuIxUv/+H7PU6jMRIDWFybV//yd/kWIH//VcSkr9Zp/JCAWLf///nbAyIhpFNxhV4RmAaLU/zuONqddYwACw0skwdbPOGB0y9/86+o/2OVj4Dm/1GIfRE4TxdHSCFCJKbI//esWlumgTIGNOF5f//Jr+TJFv/+wyK/6//861UQCLmv///dAE4Gm54Z7P/7UsQHAEnZRRwpbnKRLiij8K1CUAVRCIut4fllVmm6ipUcu7opRnJkkT7//Ov0Pesaxd/zgudSyio2Cygbbf/6h8P8gQBFSdS//5Z/mREf/+oevZ+sWmSSgAUMmdk1rOZu+h9zAlDzqO/wdSEwq3zvP1XgAVJm70LvjFOmg57/9fo+vF8Pb/1kdnKgxUaf/+Tf5dBOK3//mH86f//809361VBf+v/X86jSxJBNxvYCMoDwqn+dx5fkDfjwMOmHkaFDN4oXDMwNv/1v0vVkcMJ///tSxBeDyglHEgLyUME8KOIALjYY6AlFnTRKIDtIir//kEf1DnAh0eXb//K7fmBh//1E36f6QFv/+/XX3ECIcVnpkOAqQCILW8N5U1LGmUgUZHHyKHBp1b50yMT//6/b+obn+9ILJ1opGQEoISP/6sht1LKIAOC1v/+Xf6y7//5Jf/kf+pU63wBAMNnupdu9ldecCBFhqPzuhUsKAuR87y7coW6AVFMepF8zEbL54+Uf/7//Wbf50XlqSw4yh//1lH6i+B5lD//zL/Nv//Lv/5H/+1LEJYHJYUcPCG2ygTmo4EAtthgMm///9fEk7XOicC0QFKAgqe+9ljZo4cWeY0fn6aoYkKjfgkCeTB5f///pLb/OFNVFE6B6kr//1D2S1smPQEhHq3//MW9Lb//qJb/8j/1qCt///5bmnpVLDchpQuDA4Oi9TdaVQy4RfUEsR1MQJNSoZOLxkMSx3///6m/5xyshxEAsJzf/6j1u7E4A4KY7Jf//hv+n//cAIBi////40EDMpj848L8MSjs5bvSmCF9oADdYEUYlyWumy4OQXP/7UsQ2gwjk7vIBbVDBIzPaCByeGV2////X/RWOzVY7//09nEUUkCTf////////sn+ajm//+w9LTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tSxEyDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=",
+"cancel":"//tQxAAACdDxEhQUAAGInGu3EtAAHwfzGMY3/Lu8A0ABgLgvBuLi4ufAu6CgpUi4NwWA0FERESRQUMRESQbgAAFA8MpEFEd3LFxcXe5d3d3vd/hK9ERET0d3d3e4Fz3P4YqBD/7f73GEJJlMDu1sWACsKEe15igl2dMAkQwowKzw95WS5DNAngOYdoDvEoZM3UwnhMJYuoObueT1kicN0jF3epNNDnEB7q8e3d0L6BkyD5kSK2srppv6zBRmP1nv5ArKA69SWaqaiWAE2DpsJ//7UsQFAAu05U38mgABZqEsvMaWNjWkXWeXnMlNgU4okFiBi8fIsshogKAhqAw2EJRwk6ix+pqKJGkQZ0UaknP0y86u/1okaKo1R7sr7C6J4rJUVpWUkk60eqrQVnyYK0GvRWGuxP6g68RMy8uAOSqOQLh4RMIScNCcHKCipK0STgSyQsMj+3E1EittelonTEUGv6kFopUVnnPooIpoGJNHaKNt/+PLI8+pktVC2V7IgqUPhMpVboptupRpDz7v3Q+HKoBJJEA0iqMn/fsuGU9///tSxAcACzkta4WM13mJpeu8bCIRDP6/QIaeUwdl8IMgAAFDgcAACAAAoGLgAIiJvxOJ289C3c//4gRK5V+J7/xC6fw3fRDCEJJhazCCZgQhGeIaIe7aIaMc+4BAAjvMwiaqYmmAGGZXcDkM5JIFIyColHDjSF085X/7VHu326pSRajMZvVqXtvXhaKE+q0Uv3zUf/zTNLNZKR8dVnDGHsVarF/81//8f/PAs0iociYkOQBQ9mvb4a1XZdm1NyJBXmjOVXiZqpmAAy1tqBoR37j/+1LEBoALCQdr5iyxcYgurrxmCtbyfoNwVHsWHL9xpdiEtUnWL/zC/gPgNNv91Oi64UY0BCWLIMm77UZpNVU6/4FZSrY5Asau79JE57U1Uieu9HFaiQsib+hgDJOFewVWHd3h2AErGkJPB+x32DMTAkAdYhRB15/2//OGb/469hwA4o3xDQRIKZ+kUmdleVX4437EdL/nsk9v/+RvQWgAAADfOhCL/IT///Y7pO9jyZ0nEKd0gYvzvV6oAEUW8p+NB9V6zMrIcQLTbU27WaNxHf/7UsQHAAvNc1nkxFDBZxnrvPGbGrETTypIThclZLRSjWspFq6Ir4qKbaiaTHJD+AAcjCsXXaZdSy1ZHKxNZs03f69P++wln//8pWMZ9P5uxn00lK3MZzIZDV/mM/LKgYUeOlvyKtEQ7Q5hQpG5gytzjzAVbOn0OXCPkcXiHKxILlgVW1fr5N+b/JggSKkc3Nrff+wtU/8u3/7dOKWacogKU5KmmX/0uKS7bLukgQibOEX/YWej+s7GqsBkKTyEKkpN/qAAKaTi6ctX9XOS6tGo//tSxAiAjEz7OYwNeMF0mqYsnS4ZBos5RFneee7a3P7yzKjUmZqzGggpXWQX+a38pgAhyfkObI6ftv336q+Q9LJH7aqnBKMzLs4wz9kpA0jsijGDZaJia/mW/7IZap4XDQo88Lf9IKSVtAgsACVs39lGMFxTBcnolmyJPwrjB1/aaMtgHJgcmq2uXs6SOQ+poehC7ELjBYm5K7bad8cRvazPKdH30vNNo9Z2pbvUNTaXMi+ncotOhEqpWZrE1N+7HwCLqgAmrMAgwQJCjP/Lz9T/+1LEBoALaNMvheTQwXAapJUMohi81JpqkeTeUk3uq4wOqObpYAMWISMi9JjWuVIk7ojGE549S2kqpdTNbMbU00xqONCaG0ukq52Kj/OySTO+/s+W5ASPGoHE7zt9bHBkJtsAoAAtQB46L3VoJTFLd1KXvDq7Sad8dPCYNotzItT/L83dfQVLDXl3vzMi6HuJkuxxNcxOQ6kk9GKUzXFm5NjaV2VHn06IZh4g0DgBwUGkjgYBaeNXWEwbCP/8suoBVsIgEIF4UdJR0iYnVl3NOf/7UsQIgAo4zykEZNDBMqCjCSyKEDvMklCgKbwiYMjfGOSu5KYjNPq3JVFZjNpDRrMTMTiyrdnp2dvLZ+S7tG92Lb13+b/j/Nbe8a5oBREw5aH1CvUkFACIEB4Y57p2OIJr0FIIM9BsORAVyHqsY4z4DSDYcRkXMK4s57sjA4cS6jJeuiMTyMi0MkxNypKCRTF+zr973et/67qkwVqPnv0f/RUAEAlRFC5HFCCiSWvVVVb3mkjktZ3gupX0FOMyICiLpRaGo1TWToNA0DUGgaTB//tSxBcDCKhLFGebA4EcHF1A3AoIoGqxEe1HvuK/7slLHed/f3NK6P9qbWpNwLkN04fU/rrRRZFbon51+i6pKY78LYBlnJrGAplM6/T/Yvp7qQCFfrT1+Y2j3X1Lo6mqFY8CrVGiMOkstUBXHeWnf/PdGhUABqEEFhLIp9WexrXaBqqmA0o2PAvhE4WmkC60VpgW/////qFU4pq8ChQ1H/iqWr7PGETNQuwyr7FMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+1LELoPHGEK+RgMGwAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==",
+"line":"//tQxAAACLRrO1TxAAGSIqzzHoAAgAD5AFEEz5uxp80zTdl8DViHlzc8RKf6nO/ITnO/+c5AAAEMoGBh4QAhu5c+oEIIHMuD74nBB3/8Hw//4IAg78EOkHwfeWwBJGQUWThKABUZRdtRAXza5JcPgbil+LpLCFTmFnD/d3MHCf5h4MNNR0/EYGgLA8pgDhCHo0aAKEHeelO7Qcj6+VNb/+LQjzM/XzNV/723X9Kl//p139fXIqEowO2Xf+FaFMaqmaRn3kZRRbDarSwq2Ccqtf/7UsQIAAyFF1W89AARWBgkZDYgyA05SRE6VSFIdHRq3sPxUOjmNHN+qipoCIQqzeqqsZJsrqCkGosHwscqrX//KHR61wzGod9/C/BR3/yv7N///8HNNQUKmr9arFsLPBo8Ig6DR5BX9QAytSBgGFVY3CcHQlkU6rVRW1VV2a/uRUYdNQ1+1qVEpZRwhCMAiIyqKr/+v3AsNGmCzSvKyw0w4muyriyji2VKgqSU+eLEljQaPVHiwFc1R4q7878S1dqqqokEtVG/DxO/Nmc/qjUW//tSxAiDC0ky8AGEzMFaCxyKjGAASejkjgosJKAWvlb9/lzc/ryiJG1yRKqrmo5//3lqqrns5GZg7X75W/nURROSOSf+cqqqtmqdGZyt/9VsycNCQ8adlVhL29n9JUCAEQh7YwggeAAhByZMmTs8mTTYwhh4ACEHPJ34u/7JkyYXB8P5vE4OcuCDsSAhBA51g4CAIHMEAQdiA4XBAMVAnIagQ8QAg7EDvZ4JwQdlAQcDgIFwfRaMxQGh2OxUKxmGQyA/2A0BMw1f5YByJk8/wGz/+1LEDgANnRlvuPWAEXcmbD+YIAAGhCe+CYsCaS/ziZLPm5//P3NsPsZ/7w+BoBITJKiSs3/84xlPN06fbX//5fy+mMcfg5CFf//785J80NKpm1Vjmt///80OMUnEAKPr//6DSNNu8wjCqrqDIlvg1iCDUGoEQ2HaAUkkmiSYmI8k2IoQCFGUoCAmepSgIlZSqza+VDGcMKeVv/LVWoYz6GcxqlM/r/oY1HaUpS9PQpW6P8vo6TZRNur6cgJQVO9bmkSKEuA8APaFlZqZCGSopf/7UsQGgMu1Cy0EmG+BWyCUQMwWiQPFILCcDJQAlEtNRxqyq3/tTVs5Xa6qYciKCgVbWAUAZI0jUzMOMDAqv+1Y6qsKMKwUTxjX/8of9WCqTdWGscBoCCFUSGAoFnioUDx4NfhUYSSkfolS06TuVpGpPjEQg5DQaBLLCtSThxIRXZJwHQJMNUyLyipCwcsDS0UXWQrexBt3ki4fI6/qi3/RUVFVF/qioqL0XYyqi//0VZTFEhEYFhEYJkDB1QZSTEFNRTMuMTAwqqqqqqqqqqqq//tSxAoDwDQCAAeAACAAADSAAAAEqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqo=",
+"cut":"//tQxAAACgEDLrQkAAFvIC//ElACBAADf5GyEIwcGhkvZAoKUQKInCIgu+ibueKGJuLi7oDcPz7hERHuETd99Eyxc8gBcG49EksXt3d3/cUTd9E0Sv9Ef+Xd4Fz7EH2l//5z/BB3eHhWdUBEUzBoJBoSSyUAu8qsrrgITWgkuT6d3QmJK2wqHyOzyuwfFyxEV85hQDuodDv+x3OhlGDxI34oMHOS40yjg7/1Rm2cmv1/bFhQwUAhRQMsUBbwP6F+Of///v9tq21Ik4xAIxQIcP/7UsQHgAxdUYW4w4AZehNq/5hQAE2z0Tb7eV6iyDGnhsKTR1VJzBIEUUs7SgPBYYIBOC1zp571kiSsacz3q5k/7NMdXLiQeY5imUTT/MPPYbllT//9FB4PKZ5lv//9huKDTRQaOoPYGvm7u9WMsJAKMdbCsQSUKACKh/QR6PiyUGHzGXDwMB1lGlQRIPSURDo/UpSlFTXR6Zu15pSlcvVkUVAQKhUBPSWPNV9mVh0NaYKqUAjxIkXCRsRedxzxnxFceUs7csBKJmeYqHZEAArc//tSxASACsihQcQkY8FNISTgMwqgEWRJqD4ZbSWJgUHlyUlRNPgmzqoncWu3NYfmJDAShjj9LI2z5HeQ6TD1goajQcMLjhxrItT/Rc/NKLGCWk6toCPNcd7eauWteqhR4kRAAq0CGuzUjWr7N9zLaM9DCqmzLEpkjGmgQC1nnsaEttbjyaqjXw65UDJNJLsSAS0bAgYComwE8vLlUvoYxflEhmUql6FLWGAx6V4lchn/O19v4aoAorSAAUJGAm1jZTLpcaXPmq1V/Zjn4ZmPjBr/+1LEDYIKxKcHQYjaAQUd0MgwGOiJjBQE2+rKJBPLb9o1Hf2SBU4BmFWeeLcllT3PIApEJAISirpUBB2xpGsJPQDQig0JQCRksKhIKiHJSzN3QFDWOjl3Z2dnaTRRZlobm07Pm5/2dtzf/uVJxZRZpRpRZR5h7tebNOzO15v//////Z6mnKLLKFhYWFxVn6hZFUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==",
+"note":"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",
+"ring":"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4wcxgUFjm9ERODAQzSXOiUwuKKHt2BgaPBM5AMspwCj551o5JRKaL/4oXSumhHSisirr4xRVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUAGqoANTcDHncEMxlaSZ0RBDmZwOmlshvUCehfmLKJ0Y2Az5k2lsGSgdKY4KJxhVJRmDsmEYMqeZj/+1LEtoMHuFUWYOilwMIG4swV4KJ9KUmGcnkZEqGJm0FgGgeESZ8A9Zl/mCGOAbKZT54Zi30YYW+DLIMu59NMIMNWWpNUlkK01UxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7UsTdA8moVO4MbS6BFYraAZ2Z0VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tSxNiDzbhGHw37qSAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=",
+"sail":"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LPZ0DR0EFp1rtU7es3RL6zdRcuhstFa1rV7ugyZvTc0d//tSxJcACyFpRyYYToGHFyn2sLAAVe7supd2MqdU3QQSQagg6DddzkrQ+sS3wgCCCjn/////oZDAbdbtrb0jcbZSSSSISOMnalgnGS6Vpcm5TH2eJJEmX1SEFL4wp4viyhY8lk3TBG6WSGJ7NoJo4hQ5szRGA7QQAR1lE1TvcM+ErmveaagfdabxjWGJyhVrVcwo0XMGJArTWa29PjPrn13Wvr/9/6r//8//+Lq3mfarj0/9vSkK+N//Vb/G/t9vEKDr03uWLKg6pSmvnnAF2Pr/+1LEl4ASmU9R+PiAAmcq6zce8AID+vUFBEyICAiAD4lwcITNSQnIS4yn6wyK6MoKkY6hGizzMmM9IcSxfJwytzLhcti7ygi1VXfFMPrZF0GzJIbCriGGVmSaTxctUQr/pKnZeLBltIkTsYkoYUdKOWMeJ0JRb1ANOrKCgMJVn6PpPniQRhLquUk23P5SVOpiAKiRIGInEkt3WVb1SGSY9RttSod2+pZkTVmvSZGPpO2WdH0+7Ak1YLngfDCrjvlMQjQYnkB7g0a5fKlTtws2PP/7UsReAAxUf0jc9IABepooZPMJ6A78mkvn6oi6nG3y0orsUI4BQIgIwgmHYmDgeD6JB4dDoTswQSJkkijZytFS3SCIeASxg8yLpOm0hr1kxUyYCpdJMgInEuM2zpRzB3gKsPKCttqJzmJVSZk7cXQuk9hmVawmFDC5pkFJvXMthkLsmZ2wUsQYy17m60ZiAYQSgkDlNhNOhL3do5vaa4M1I0TK2OTKWZQ+ct23euvVrV190bcyPa7u5jP3//Wjc3SnWRHRDm7PfScEawydSgHs//tSxFsAC0xJSYewwYF6LCjw8Yn4qawlhJCjafdSibo2i6nhMZjmXF0pjqRyNSGjozaFtuK2uWFqAzPdc1udglXKWBSJMYKCyQASDoGErgoankjTpN6ag7Aqo+Mb+UP6v4ld2gGgjeCrL2ij8kLPpBkImoxKS83PYQ4eogxCTheltSqeQ5ybVEro26JUM0YMBVaqt+FUBlpRmoUBXIu8qmpL6uVtH5WKXqY3y0AhWqP833b/1AQFv/+vfqmqsoVvmQxnYxjP17f/8omgKgJPwqL/+1LEXIAK+GlDh6RsgW0z5VTxiihQscCqrlo0aWqtNMhIiGmB1q3ZXAUYHQ0VEoCK1jEMd8tiKWPJiVR46t2eJSOCquoKgqJTIlSEwEBVFY9xFsseLEev4iMgBAFYFFRQWFm///1f//9YqKs///FQWCQsJBcVFWGQZBkVEYQFvxUUFhYWTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7UsRhAAlQLw4BpMDArgAQmBCJfFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV",
+"land":"//tQxAAACdBDV/QRgAGLmep/IUAAaHQzIAAAEpttwVnGwAAAAIAO7uHAwN93cOBuD4OAgCDoPg+fgQEDng+fRBAMfRKAgGAOD4Pn8QAgcf0eD//6PB8HwfD6BACAIR4Ph/KBikRQBAAzMABTS7UDfepIAAMAhYS1oypDvHOHO8hohKdHQshgEAgImhOheoHSWDCYIlqRDi7Jl+3MkiLjno5DRDuM4QBEmUkjJaP/4uxBNFVJZICbkfIcH1b6JgRRb2JP9Xs9agAMAEQkAHkf/f/7UsQEgAs9TS08ewABYzAkrH7R2OnykRI4HEg2MgYAgagYRBngauSegYKARgSBCGAg+YaRFS61J//qMjYyAqBUVqTpr///qTJsIQFD7LX///U7kcICmqP///VUO4kf///5wq//1hEBQkACAdKet03e3T9PLIffxiaAAwPBcyaVYzWwQw0DcwHAZFVdz+xqly9L/9aiPICDkgUBGrt///WsbQQogWBpN///1TIL3H2///+sTya////0ir////m1AgBBABACAIGmaZm5znHLOkf9//tSxAkAC+GDIYH6jsF0MCQgf03YrCw5cAwBQETAmBOMOsFE0zjAzBsAcDAA3El9Jnhntv/1JlwXYGHeDoOq///1ojfBNIFDx9v//+xqP4qC////aodDf///yyaW///+swYCBAEAAJEs9FNVbXf01XmIm6C0xAAIYAoFpgsCTmtiDeYU4CwCA5L1K5caHZdzSP/9ZSHKAFmF2mzP///c0JMJWD4k////W5QEGIf//+qiHpo////TWdFE////qJkDGIARACAAnRST1PvVdb/17Eb/+1LECQALdYEjRvZuwW4wZAhe0dLlkDsEBQDmMipHPE5GKAYmBYBIOsSd2NUuW0mb/+eAkET63///lwiYNKATIXUv//+k5kDZ92///66w/Ul////bOkF/q///Lb//SRAAARnRlf/r3Ujb+M7S8AoDmDAZGXJUnS1bmEAOLBvgUTi1bOkim1f6zh4HDw+EiRdSapqTf/qMhhg0YAimlp///+ixKiEB////2qF0l///6WWSCf///1lB//WqIEBAABj06OpqDvEw11YRuGHTeBhaDP/7UsQLAMwJgR8F+o7BX7BjgH5SEANAbMF4SM0JRJDBrAMBwCqgzWXahmXWeJoLrs/3QHWRwC0MFC6H///kWEbAhfA3qXkf///oBxhaf///qsGEyE///t8fxcP///+VAR1zGmf8qNBLfhiaKBgsJmUKga6fRjoUgIFJisSd2NUv+7f/nB0iugaCUBJEREvf//50hgtwFVAN4iXPf//93KQNgb///+dxBUtf//+2P5AFtVb+r/6is1UAhgAAJNfRe7NZ23UlcMO2uQKgCYFBIYrh//tSxAyAzOWDHMF2joFRMGPgHlIIweGCMUE4PAMzUiROmzPVTRRWi3UmgZjGDngZ2EChQrs7f//uQAiYSKAHRC6ktX//81Yjwwx////qQc4IyGx/vr/7tkaLC1baVtVv/rKTE5U4GQiJuSvxTEGegVfwcADFb/PJ9kx6GgMBVBhZJBidSai7KfX+xeGOAJhgiAl5F///6ikPYNDwOylp////sKVPf//+qsPbGD////JVB//7f/IqyhOrF3WYB/XjDtsML/mAEAUYEYI5hkCNGgj/+1LEDIPK6YMYAPqOgY4wYoB/UdmVsYHoFKSj0kcUTi+3/5gM+N4AZqDh5af///kWDtBKkAVZLn///u5NBls////66wtyj////JUPo3//+yTZXcJC0meejZtva7MQ24Ct4WAAAIC5gOAqGEqL4b9gZhhzAMmBaAEDgDUcmCutFb+1f/0ycJUBMYQSO///9iXBQECfQAIGRYxV///mjEaBUJV///2mQng2////lwNpb///9Y5DJqoMAAAADpieP0dGu6XZJ2PmhLjeEXAbBki6Z//7UsQNAUxNgxcI9pJBZTAjGD7R4P/6JkuKBhACYCApFFdzuxrH0f/6ywOcA8iJKbIv///RI8OcBGYBbeRJF/+2r+X3LAAwFv//+pVhZZa////koRH////IfxCxkwKJEI3yc+E8J2EB+RuGH3dhQcwGAgwnEMzeSQ695IwRDcv84skj8ks2936TeeGOeHq1mINjIh////UslRtAhSA72bN///zC4Ehz////rD+lf///+WH////yhVAAoQZe2mm7bwm30YGjwCQBzASA0MJkL41F//tSxA0ASwGBGCP6jsFKMCMwjtIQhfRoRkSAmSRYM/M9ez7ZS6l/3QH8JCCkil///rHySQFQQMen2f///OomIOCN///1rpDKEL////Miv////lMBRBsIEAEZq9RbJz+9NGrLTOysMXBMHVNPg2VMbwkMEABQWXS70Zpuei//6zkO0Ji7f//6yNQE3hTsfb///pOZBdW6////xajb///+Zj3////lhQCSYgARAAAEKvs5bJ3us4oH4w76pDAYJM3IYwX+jAQTUCckixdLyPb/+mX/+1LEFYFKRYEbgvKQQTepYkCu0ggAQjxZ5kv///WRpaBqJBacbt///0Z0Yz////IYaf//+2SpPf///5iCljvT/5hOKj/soL3mAwOGT4lHelWmHQAJnvkWzzt//1oD7LIKLQcWKro///3HJFFBJeAVeMVf//9JEojHo///9XD2hif///xqjQd/9RkEwypACBAAACfamkmTk78/j6uzDczFB/Pny4aITNYsTpsz/rr/pkwN0IXgZYLKl///1EyOEBwMLnCImzf//65YDsf///46Rv/7UsQjgEotgReh8pBBIyljdC5KCPf///y4U////8vBRNuEA0ADs2ZKKZ2zU5M8KduBgEGnDlCjhQ1kVeyqDKZv1lgvAZmGkn2///1LMwKADKLTt///qcsDab///9ZsQn///84T3/8PKhWqAIAAAmOTZNUZ/eogA8MOGlQBQXMJhgK8DFhjU9Jzzs+//9j45gAjxzVL///5eIUE+BgFL///1ywL8/////HCN7///+XyE////zM3//6KEm4AZ+KAMYDIEfiP0YwAyBgWR9a8/Mus//tSxDQDSYGBFyL2cEEsL+KALs4R99//6BTPALzC72///1HSwRYOmBU49Hn///1uZB6SX///6iJje////lok////5ycE///IHwAf9nCK5gQChkah5gPZZgWEhcFdzkxqlrf//+olTEDQAFjGr///80JAIbhsxv///6qxOZ7///9Y/Dz///6GXiQ////qn//pCSkaABgBXaV2q5k2s+s6SVv4ytBIYCguY6AydHuIDhjW5Izx9n1/f/QJsA2RNLV///qOlUEAQowtP///1sdI0///+1LERoBJgYUUAvZwgTmpYvAuzdD//75cNf///50r//qDNQTJ//+qHjkrgBeYWA4w3OY+gK8xoAMIA5S1xodl1nv//8qJYKoBUf///oD3KQTAASy5///+dBPP///8K43////mJQ////qOOf/oBgCOLFKSp5fzzS/RP2yQwhJs4nQcwrAZAa14gpPF1LR//ywiGIgYAf///rOmwoYEV8tt///9Afy1////RHv////Hv////NkNtuMACgAAICcl2MrIjIeT+j0kbchBOY4FxrqVJP/7UsRXAEj1gxAD9bCBJLAiJD7SCOx6qktLv1f9jIjACUIe6kj///uTpVFPAGRGav///uK+bt///+PgYv///9Rp////nGADL//+hh5lPKHbSEMZRcM/4rFgUfOdPnj///y4J7EoAZa6BJ+VP//+cH8gociCzwbJ89///mrqAcMNv///1DLCHP/5//+sO1////zT6hPfQOAAAAEI6+urtY2lZhv4mCwGEQZN4RBktNik3utk0GQQ/USpGgEUC5Gr///83NiaAOMy///9WLLLX/////tSxGyDibGDEaHykEE2MKCAftII8faX///9Za////zjH+6gYA05jlbVWYjt2/5fihi8om4dmBgMxGHi6bIv39f9MuEDAq2GeOq///qWaFoGoEBiUSbf//9dYslP///2xKyQ////zL////c8H9UAgAAWYBN05+8A6SNs4BoAmLAsGb8BCoDtyiJNIqXvV1/1j4IkDYoGILbP///cqDIglMDcAiqS////UPo2///9sRUhP///5wiv///+dbw3AEDRDe5TEwX/VeUQ2yhDMwEBwx3/+1LEfQBJRYMPRHJSASswYWQuUghBk8SekDDoveQH0HbV//YvD4AqvC0kvIpf//rOFgioatCrEbJ9v//9VZJHv///bDulX///+mKt////52r66f+cQAeGGlogAUB0wPAmQiI4wbwAgwBVS5xYelt/mv/9Ajy0BgCIXee///3MCLDaBAeAHAk4n///11CCL///+vFCm7f//9qiVIB////mrpFMuMp5cSFjLn5ZMYdIMd/QYYrBGAgSTBZc7sus94l6/7OYkaBAwHHGqSKX//7FYf/7UsSQgEnpgwkg9nBBRDAgoB7R0BsELIMQmS1a///oVh63///r5dJdv//+vRExRf///8mv/XX8KeMP+zgv+YFA0ZFmeZ2T2Mg8jy1ogJNGKv//WYHwCQAqD///9jMUYGqwESs2R///66g5rf///ygW////5KER////yZCf//31nUlbsLnLmGA4RmOgOnoqvCxTosvMSJsedrf/7lIGosiKVX//+WRtA1QAxCf///9VIPul////KX///+Pyf///+TwQXwEAAU637I2ce7tql2SP//tSxJ4Dyf2DAgL6kIFGMCBAHtIQikoIzkO1DaMUgRBwHKauNDsus92l//rMQwoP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",
+"hall":"//tQxAAACh2tEhQzgAmDOzF/HqCS0RE3cDAABN3cwgPyaDg0ZXQbk31Peee/////////////////////Pfz5g3JzGU9xwH4lnoYZ55543G43JnmDg0IGKPg/AeAAAAAwBgPAeDQRSLJlZhJpiLjsPwOABYAAB5DIKMMEv8SIS+eSPIoB8HAG/YuwNg0Gp4iCJhbAsNAUCqLiBz3BDCyP0PRTfn+b//7oylv/////Ft/oPjv/////////oj//oU//////yn/8urm4A63tv6gBFv/7UsQEgAsxs2G9g4ARcDZt9KeLUqaNS76splsZq3X1CiH+l0uu0oLiXQmEppyZrTjjf7/bx9EPIjxEkOD4rMcshgLQDCxxxEfZujs91o2tf0v///////////+eVKkP///r+rjQyDbETTDa2ogP5ERmKbMCe1sxfXv//QeDx7qLgAgodjM4goeulQ/gQk46T7vVjkUoAcAGEa7if/X/6kmkYS5rliUpc1Gr3PHznO7/////0Y4u//////6/////1ghqQIdyBXUB9XEAt/6opGAf//tSxAeAC5Uja+SBslGCtit8d5y7OBrGyz+fhq6l55IJfSAMIB51IiHJI96jMdRMB01CTAQUFY5mA4gTASrf+cCdAUoNw2QWJ8HGC+Caf62TPm3+qr///zZaE///61u//7SCq7KYJCT0gAAEH3mBAiUk9VLkLaOR1tYj0PxJsF/iI6VDQxuaLF+jN9Tyfmg6b8ib8aFeVBAHQx/+NRML20B+NzP5Qq5b+qW//ra3UBI8AaNxd/////1ImW/////NEgdCKmeJkxmXrxgAhxpzvtb/+1LEBoALgWlj5+DrEVGM7b3WFSp1jbN1BEy58Eg8/a/GAwTJ73efKXiWPTQI0+LS1qGT/wEneOCwt+7fR/HwHFv/x5W8maW/lCqFv9P///yhcXicYd/V////vUWhVP/qdxOTaXtDBZaNIACFEFJSCQFDgjZKYRimfVxqZdRouh17vFb5YJjoDxDAmUaTCGby+5IHkAx5Gb7z/Cgv+3CDvrOZVsH4qGP//ULEMoAwx/+NJ7v1iE0CdWiLQgV1bxgAgALTDImRZ4+AgITB0J/N5f/7UsQMAA0JH2vsegORZLPs9PYdImwo0JR8n3WGtXJ3H36ry2VQ1TPtMiPNlMZJjPg2wEFiDHWS95h9V/1fofSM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qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsXzP/54c/2fzRPXqt9bhgJHfuzVSaCrDUmP76xjUodWAxWRVBYaObsB//tSxOoAy0l65gaBrMGKrJwgpq9QINm+3FszWsNNEjgVHmkm/rDq4NaB0Ru+P1k2RVDpWKteaZa2tSjlVftYsVGnnEfoJQqCpB9MQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+1LE6YMKRTjWwYEMwX2x18gAoelVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7UsTQg8u9dpoAjRjAAAAAAAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV"},READY={"r":["01010200000000000101 0 222 20","00000211000100011100 12 30022 24","001210011100000100000000121000 19 1113313 34","110100000012000100000000000011 9 112222113 30","010100020000011000000001000101011100012101 11 122112112 48","000210000000001100000220010111 5 2002020 36","100000010001000000000000010012202000101121 2 002211112 44","000000012101000202010000000000001200010010 41 3311111 44","010001021000000010011000000000000100010100 23 2111113 48","100001120000101101000220000110100000000000010101000000000000000 61 0333113333113 56","110110000000000110000220001000 28 033311131 30","001100100000000000000200001210020020120010 12 0000303 48","101010000000112000101000000000000010001012 5 2221211112 40","000120000000100100000010101001000100100000010010001000010000121 6 22222111212211333 54","000001120001000111110000000011100002000001 39 133333003 50","101000220200011000000010000111000001101101 30 300303002 52","002000010001000010000000001010010000020000100000000100110000011 57 000333003333 46","011000010000000001000101000120000001010100 30 333000300 42","100000000010001001010000100011000100001000100101002000010000011 20 331111122022222002 60","010100002200001010020000001112000102010000000002001010000002000 55 2113333133303 54","000000021001100000000000000000010101100121 24 3000002 48","000101110000001100000100021100010000100020000212100102000002100 13 111122211222 64","120000011110100000000000010000011000000000101001022000201010100 34 2111113133000000 62","010100020200001010000000100000100012000011 38 1330000 42","000020002210111000001001010000000000000010100000011000001100111 41 221111313133 66","100000010011001000001000010000002011000102110000011002201001000 3 112222202221 66","001010000000000101110001100020000020001100 6 02022211 48","000001001210200000020001100000000000001201000110211001011010000 7 222202020200 68","110000011002200000100100000200000211002100100000010011010000000 59 113333303330 64","10100001000001200000000201001001120000001000010000000001000020010000100200000001 3 2122222202211313 62","010101002000021100000000000001001101001121 11 122211122 46","110000001000001001010000000201110010000002000001001000200101210 42 333003303000 68","000000000002000000120100100000000001000010101002002001210100001 2 00002222111113331 48","00010000012100010000000211100001100010000000001000000020000212010000012000000021 7 1112212211222221 72","121020010001000212000020000100210010000000000002101111010000000 6 221221212111 60","110000010000101001002000001000020000110101000000001010100002000 49 333303300300 62","01200000000122210000001010100022000000010010000000101000001000000000011000000110 32 022212200030303300 68","000000001210110000001010100001000100000010101000000000012110000 7 222200020022 62","101000100000100000000101001000002001000012210020000200101000000 4 222121220221 54","00010200100202002210010010000000201000001000100020000120010001100200000001010000 77 1331333300030331 66","000100000020010000000010100202000111100000 6 300222222 46","111000000100100000000010000101101200000000010101000000020000111 58 113333330003030022 60","00000000121020101000120000100200000001000100000000010002000100110001000100000001 40 22220000033303033 76","002110100000000021012010001000010001000000000000010012101100010 34 1221111331333 66","001010010200002001000112000102000110000000000100001000100000000 62 333113333003 64","00000000010120200020212101000000022101010000000000000011000000000111100000000000 63 1111111333333300 66","110000200012000000020000121000000000001021010000021001211100001 7 002211220020221 64","10000000000100111020001000001001001000000000100000000000100000000001010000000000 77 0033331133333111 56","000100000222000111120000000110001001200001100110010000010000000 61 311133313133 70","12101000002200200001011001022200000101000000000000000000000010202101110000000000 32 2220033002003303333 64","010010000000200001001001122000001000120000 3 222222003 42","000000002100000020002010010000000010200000121110000200000101201 6 211122220020 62","00100000020011100000010220001110101001202000000001200000120000000002010001010121 47 22111333133330000 76","010100002020100022120001000000000100100010000000010100101100000 55 211133111333 60","000100101200011000000000010010001111000000020000001000011001010 48 11133113300000 68","00010121120101002000000101100000000001100000000001011010010110000020200001200100 39 3131112212112222 76","000000000000000010100001000100000000100000020012101000000200121 1 122220000033331 50","00000000002000000010100001000010000110200000000110000102000000010010000211000001 2 11222220220000221 66","000010100010000000000021000000002000220000101100100002200000101 2 112200000022 58","01010011002010010000000000000000010000000001001001020120000100200002010011012000 0 22000000022222221 68","000021012101000000010100020000010001000011 38 0330303 46","101101000000000101210000001001000000001000000000010000101010010 6 2222211211113 62","00100010002220000210020012021010000000000001010001010001000100010100001100000000 64 2000033003303333 72","010010110000000000000101100100000011011000202000011010010000000 2 20022222221111 70","110000011000000000101010000000002010001000002020100200222010101 21 200333003002 62","11100000110000000000100000001210011000000011010100000022000010000010002001001010 64 033313330003300200222 72","000011000100000000110000111000002000000001010100120022021000011 6 22221211111330331 62","10000200002200001210200002001000001000000022000010100000000000000000001010101200 64 0030033303030331 62","000000001000210100111000010200100000200000101001010000220010001 41 3111333131122 66","10001210020202000120101002000000121000000000011002001110001000000000002000000000 74 0003311333300003 70","002000011100001000000001000101100002101011 24 30000330 48","010100002020201121200000010010000000010000000210010121000000000 42 033000020222 64","00001000022000011002010002100101000000000000000001001010001200100010000000021101 63 3331112111122220 82","010000001100011110000001002010000100010002100010100001200000021 56 00033333303311 66","000100100011200000000010000000001000000100001000102201000100001 20 211113331122222 56","00001010000000210000021010000002001000111000000002120000100021000001000001000100 8 300022200220022221 68","000100002102000210010100000000110001010010000000010001010000101 56 030030003333 66","00102101100000020000120112000000000000000100001120010011110000000000100010001000 77 00331133111333313 80","110000000000001001001110002200011010001001000000000101010000001 59 1113333003330000 56","00010101000000010000000000010200010001100021010001010000000000102210120010100000 71 33333311111112222 80","000100020220101000000000000010000201110101 24 3000002 50","000000000011001000020100121110002110000001001000012000000010001 55 113311333330 64","00000000122000000010000012000000010010002000001110100000002001100000020101000101 75 3333333300222003 68","001212100000000001021000010010000010001100100100100000001010000 61 1311333331133 66","100000010000011000100100010120001000010001000200100101200000201 5 211122212122 66","11010000210000010100100000000010001010000010000000201001001000020000000100110010 7 1211122112122222 74","000110001002200100101000000011110002000000010101002000200101000 62 3333311113331122 60","10020000021001201000200000000000010001100101000000000100010102000200002000001110 72 3333330000000222 80","010121000000001001200010100000001000000000101100002100001002000 28 200000303333 64","00010100012002010200100001211000020000001000100000000000000100200211202000000010 73 1333000003330022 74","101011202000111000000000100101000120000000 17 211112221 50","101000000000101001101000000012000000010000122000000100001200000 34 111133303000 54","11000000101000100000000001000100010100200000011001010000020000200200001000001200 56 3333300033000022 74","001010012100000020021102000002000211000100000000100101210000000 6 1211222221112 60","000001101000001000000210010100000001001010000020000001200100000 4 122221221122 68","00000000101012100000002000001011100000010000010001001110000012000001111000000000 64 3003330000202222111 72","000000010001010000100010010200000011210000000010101000000000000 59 333331330300 52","10012000000000212121202000000000110000000001100010002000000111000000220000011000 78 3033313311112222211 72","002100001010100000020001110000000000000000010111020200221012001 0 2202220030020 66","01012000020001001211000100000000001210010000000000000001000121200200212001010110 7 2122222111113331 82"],"d":["110010200110002000000100000000001010100010 30 300000333 44","100000002022201100011000000212000110010001000000010101000002000 61 333113331331 64","001001010100100000000000000012111000002000200010012020000010100 14 000002222220 58","001101002212000000001000000020001110000002000100100000000001101 58 1133033300003303 60","00000021121220200000201001010000020001001100000100000001000000000000001100000111 73 13330022000303330 76","10121000202000001001010000000000100000000001100000011100010000000001000010001201 74 3333330020200222 70","101000120001001000100001100001000002000000 37 00333333 44","010101000000000111000111010000010000010100 0 2200220020 44","000000012100010000001101100100010000000000001001002000020111201 3 00222221111122 68","000001100000110001000010000000021101010000000000012101000000210 55 333313131111 60","100100020100000000010001002000000010100200010010100222000000111 13 112221111222 66","10001000001002120000002000001101000000000000000010111110000000000201210000000100 78 3033311113331112 76","10000001121000020000100101010000100210000000000001010010000000100100011000000120 31 12122122211113333 70","000021021020000010000000010000010000110101 29 1311112 48","000200021010100000000000010110000100010110 24 30000022 44","000011011001100000000021000000000001012100022001000000000021210 2 022002022222 56","000000010200011212000000001010000000000101001010000021210010000 6 1212212211222 64","010010102000000101012000000000000201000101020000011000001000000 14 2200222003002 60","12120010000010200102020100020021000000001000000100100200001012000000100010101000 64 3033030000220222 70","00001010000102000010012010010120000020001000000002010100120001000022200010101000 2 1122022200000022 70","001010001000000000100100202000000121012000 6 2000002 48","000101000100100000000000120010021211000020 0 022000022 46","121200102000110100011220001010000002010010000000200011010000000 56 300300333333 64","100100010010200000011000000001201000000000101020000112101011000 1 220020020222 70","000210000101000000100000000000100101202020000010000020220011001 1 222000003331 60","10000000000010101212102000001010000000000000010010001100002202100001020000010100 73 33333000000222221 74","10000000120012000012000021001000021000001000001000001110000000200010121010001000 48 200033300003333111 70","002121000101000100100101000000120001100000 41 1113333113 48","010101010000000111000110010000000000010110 6 200220003 48","002000001011200000020000012111000001100101000110000000000010101 49 003303313113 68","121001002000011010100000200000001000000000101000020001001022110 28 000220030333 60","010100000002100100200000102001002100000000000010000000001101000 28 220020020033 56","11010201200001010100000000010000000020000000112000100001000011000100002011100010 76 311311333003300000 78","00012121000100200100012110000000201000201110001100001020000002010000010000010000 56 00033303311331122 74","000000001021000020000101010000000010110001 39 1333311 44","001011100020000100000101000000020000011100 12 02020022 46","000000110000200000111010000000010001011000002000100000101010000 60 33303311133003 66","010012102002000102010020002010000000000000000100000000000002010 57 133300000022 60","000010102002000100001000120000000002000020100100000220001010110 7 2220000222003 60","00000010010010100200002010001110200002212000000001001021000110000000001021200000 78 1131133303333300 74","00000111000000200200001101101000012000000100211000010000010001210101020000000100 73 1333333333000022020202 72","010101000000000002010011211000111001100001 12 30022022211 46","000011000000100001020000000100002000110121 2 12200020 44","010000001000010000121000000001000110001001010001102200100001000 2 2220022222003 60","000010000002010102202000010100000001000001100110010000101000000 59 133331133330 58","101000022000101010000120001212100000010001200000101000020000101 5 122212222211 66","11100000100010121000120010012001000101200000000000000010011010200110001000000000 79 111111133330333030300 70","10000010021101001100000000000010001012000000001000101000000000000000001001011000 15 2222221111111333 74","010101000000000111100111110000000000120000 0 2002220020 46","000000021120000001000000010010002000111010 29 3111112 48","000011101000202000011011100000000000011100100020000001001210000 55 333311313131 70","100101000020200001201110000200000100011000000001000100000010000 35 030002222003 62","000000002200000020010021000012100120010000000011000000200110101 13 111222222111 60","10000000100000001001120010000100000000000010000000221000100000002200010110010000 63 33331333111122122122 66","10100000211000010000000000000000021000010000110202120001002001020002020100000000 4 00221111112222222 62","010110020000000000001000020010100000121210 12 0000022 48","121100000120010200000200000000010000000101 35 31111133 46","110000000000210000000001100002100010002120001020100021020010001 20 1111112222022 66","121210110001000000100001010000000000100100000000000100000001101 35 200000333330 66","001000012020000010110000000000000000010101000200200002010001001 5 022211111222022113 54","00102100000200000001001000000210021000101000100000000000000100101000211010000000 73 3330000003333331 66","10002010221010101002000000000210011010000000100000000000000000200001210002100102 15 2222211121111333 70","101100002001011002000010000000001000100000 29 11111333 48","121011100200000101000000000000100010110010 35 31111331 48","100000000100002110001010000000000111010102002200101201020000201 1 0000222121111 64","000212101000200102100000200101010020000010000000001101000002010 48 1111311333330 54","101011000002001010100000000000010000011010000000001001000000110 21 0222000003333 68","10021000020020211001002000000200010001200000000001000000000110101002120000111000 40 3300022200002212 82","10000002021000011000000010010101100002200000210111000022210001011100020000000000 4 002211111222022220 74","000000120010110000000100100000000000100010 39 1333333 40","110101100000011000000000100101002020200021 11 12121113 48","000110200010010000000010000020000001012010200200001000010012100 0 022000002222 56","000010112002000011000100010001000010001001000000000000111100000 42 0200033303033 70","101100000202001000101000000001000100000000000011000001101010000 42 003330000222 66","00000010000000110200001100220011100100002220010010012000000000001011010000100000 77 0033333113313311 76","12121000000000002210001010000010221000001000001002100000020000000100000002010000 15 31122221212220002 62","121010101020002010010002000000100000110000 41 311131133 48","000011102200001000100010100000000100000110 37 30300033 50","000001101000010001001210000000010000101010000000002101101000000 55 333311331311 68","001011012000000101000100110020000000101001000000110000120000001 6 22221122111221 68","001010000001200100100000000021010101000200000101011022000000010 14 3002020002222 66","10100110200000001010010012000000101000000000110001001201000001200100100000000000 15 222111122212211333 70","00001101010010002000000010100010202001001000010000000000002010001210120000000000 78 3330333311111331 76","000002110001211000010011000002000101010201 30 03003333 48","120002100000201000100011200001100000000012 39 3333300 46","101200020001001010200000000002101000000001010000100000010011101 49 000003330333 62","100010002101100200210000001010000001000000100012000000200101010 14 202200030033 64","120100111000010000000000010000000000121101000000000000001012101 5 221111212222 64","00000000100100000000000000110000101110000000001010000012000101010100000201010201 72 3303300003333030 76","00100000100222202000101000000000010000000110111000000000001001200010000012000100 71 33333112113111222 70","000201000100100001100100100000001010000000 1 22222200 42","110000100010000002000101000002001011001000 18 3003030 44","010101000000010100100001000010000100000000120010110000212010000 34 211113131333 68","011000000021010010000000001010010001000000000000001000001201101 41 121111333313 62","100000010000201002000000121210002021001001000000111000021100001 59 0331113333330 64","10101000022002100110220000201000000200000020001000010000000000000010000001101012 55 2211131111333333 68","10100000221000001010000100000000010010100000101010000100000100000000020100010100 7 1221112222121221 62","010120000110000000000000120101000002121201 6 02002003 46","001001021222000001001000000000000101010100 29 1111313 48","120000110100001000101100010000000010000120001002000000100011000 56 0333300333003 58","100100002000100121000000000000000010110000011022100201000001001 20 112211112222 62","000001000002220020001000122100000000101010000000000100101110000 55 211133111333 56","00001100000002010211010200000000010101110000000000000000101000002202101010100020 71 33111111313333300 68","10100000200200001000020002100000100000120020020010100210000000000200011001000000 76 1333333000033311 62","110110200020111000000000000100000001001210 23 1112113 52","100200121000000000101000000001021001000001 39 3303303 50","000000000212200100001011010000200220010101000000010000001110110 55 3112111313333 66","012100002002000101000000002000101201000000000100000110200012010 56 330030000333 60","010001002022000010100000000000000010001111100000110001001000001 59 1133330000330 64","10000010001010200000002000001021001000000000000000101000101010001000111000111000 40 03300220002202211 76","00000000000022010000112021001001000010201200000000100000120001000210010010200000 4 1111220002222000222 66","000201021000000001000000011010012000011001 29 31111122 50","101000220200011000000010000111000001101101 30 300303002 52","010000100001020100021200012010001011100202100010100000000000000 2 22222222003002 66","000001100100100200001021000010000000001010101000000001101010000 61 0333331133131 66","010100110000010011000100000000002101000110101000100000020000000 20 1121222212113 64","12000000021001001200000100100101000001110100000000210010100000200000021110000000 73 3000333333330020 70","11010000010000100010000000000100010100210001010200010110000000200010101000021000 64 33333000300330022 80","112000002001120000000000100011020000000100 5 1122222020 44","000121002000021020000001000000010000110001 39 3331112 50","011000000000100010000100001000000001000101000010112100110000000 4 122222220200 60","121000010100100000002000010101000210021200012000100200000000001 42 333300003300 62","000100010200000002000010001002010001200011201000010000001000000 13 3112222222211 56","10010110220020001002121000000000102000102010000010000001000000010010001110110021 56 0002003303033333 84","12000000021002000000011010000010200011101010002020200000012000000201000001000000 15 3111122222002222 64","100021000000110011020000000121000000200000 1 0222222 48","000000000101100100100000100021000000001021 1 22202212 44","000020000000011002220000101011000000000001110100002010011101001 61 3331113313331 66","101000010200100010001000100000000010010000101010012000001101000 55 313311131122 70","001000000000100011000000001000000000110220000010110002200200000 0 222000033300 62","00010000022002010010000002000121121000001000000100000000000110000111100000001211 63 133311122112122000 74","10101210000010000000001000110000000100000000000000100000020010120210200001021021 16 00000200222113111131 74","110100010020011010000000000000000100010021 23 12111133 48","121000000000010000020010100002000101110001 4 12212222 50","010210002001001010100220000010100102020010000010000000200000100 59 333330003331 58","120000010112000210000120000000100111000001000012110000000001011 56 0300333033003 68","000001110000112010000000000000100001000010001002000000200012000 55 333331133111 62","10021011121000000022100010100000020000000010002000000010000111200001200000210001 64 0330003330330022 80","01210000010001210021020001000100011000000000020000100000100000111000001111100000 39 221122111133133333 76","001010000010000000101000121000000000101010 35 333111133 46","000101100022000110000000000000001000121200 18 0000022 44","010101000022200020000010100002000001010000000000000002011101102 49 000330330022 58","000000010000011011001001100010000110000102010020000210000100200 5 122221112122 64","000101001000000001210000001000110100000000110010020020001001011 7 202220000220 66","10020001021100011200000102000011001100001000000000000010010100100000210000000000 64 200000003333311133033 74","11000101000001020001000100000012001000100010000010001000021000001022010000100100 24 30033002220222200221 76","001000100010000000002000001011000020010121 5 2211112221 42","002000101101000000000000000111010001000101 18 0003002 48","100000000010201000121011000100001001000000000010010021011000000 59 13313300331330 68","110000010010001001011000100000000010100002000121000010200000210 5 11122122122202 62","120000100001201000020000021000000000000011101001120001001010000 21 002202220003 66","10000000021010101020020002010000020001000010110012000001000100010000000100000001 15 22221222112113112 74","01000000010102000002020010012010000201201001010001000000000100010000001200000111 56 220000333003033333 74","000021000011001020000011110000000021100100 38 3331331 50","121121020001101000020000000011020000000001 40 13333002 50","110110100001000000000001100000201000000220001010000200000100100 49 333033000030 64","001000012001110000011210100000000210101000020001100210002000000 62 1133333313300 68","000021012100000000000101000002001001100000000000100111210002001 13 2222111211212 68","10001200221000101000120000000000120010102000010001000010000000000100110100001010 15 22222211112211133 80","10000000110000000000000010010101000020000000000001011010000000000021012101000000 72 333300333330022000 68","101111000020001010100000100100020000000120 29 31111331 50","011000001001000000000101010200000120120100 18 30000331 50","000110000000000001000000001001000020200101001022000201020102001 0 202200030303 58","000002110001201100001100020000010011000020100001000200001110010 3 12221222000221 66","011000002001001010000020000210001010000022010010111002210000000 20 112112222211 62","00010000020020000201212101000000020102002020010001010000000000010000001101100011 72 3300022003303033 74","00000000110000001010011000000001000001200101000000001010000000000010012110200000 56 3333000330300202 74","000000121000000002100011001001122000000000 5 211222202 44","000010000020000120110001000021000000100201 37 03333331 48","010100020202000021100020000001210010000011110001102000000001011 56 003003330303 66","100000010121001000001021100100020012200000001000000001010002121 5 222222112112 68","000111111000120000000000000010100000000100121000002002001000100 0 002220002022 64","00000000112020012100100000200010000100020000000100100100001100210000002000101121 64 0333000033303311 78","00000001000000010010100000000001210110010000000010001000220000101010010000000000 55 1133303331111121 66","121000001000100011021001000000000000010100 35 311333030 46","100101120000010000000000101001020000000011 38 03333300 50","001010000202210000102000000100000020110010000000001001100000110 58 330033131112 54","000000010002200000110110011120000000100000020101010220000010012 2 1220022200022 66","010001000000201000101110002010001210000002200010100000020000000 2 222222022000 64","11110110000100000100000000000021100101000000010011000001000012000000002100000000 73 1330033330033000 66","00000110001000200200010101000001000011011200000000100000120011002000010010100000 3 22222000022221111 68","000021000100100001100001101000001100101100 0 0220022022 46","000001000001110001020100100000001200100010 35 331331113 46","001010002022000200010100022000010000100000011010010000101101000 62 333111131122 64","000000112200001010001200100000000010010100000201101210220000001 5 122221111222 70","101010000200200001010000000000001000010020000001001000000110101 41 331111112222 68","12101020000000101100000010010000000001002001011000000000011010100000100000000000 64 20000000333333311111222121 66","00000000010101000200020101010100000000000000000200110121010001000101012100000200 31 21121111122220000 62","110000100000000001001000001001000200021010 4 12211122 42","100000001000000001000000110121122020001010 5 212211131 46","000010012120000000000010001102210010020000020100002100001000100 6 211222222003 64","000000000000100000020210100120200010101000012000102020000101001 61 331333311113 64","000200102000000210011000000001210010200000012100002000000010110 5 122222220033 68","10020101002002000010200000000100101010000000020021010100000000000000000011001111 64 0003002003333333 80","01210000020202010121010020000200010010000000000000000011010112010111002000000101 23 221121211112220000 78","100101100000100000000000000110010202010101 24 03300003 50","000001021000000011110000000000021000120000 29 2211333333 42","000000101010002200011101000120000000100000000101001022000000100 48 313313331111 58","001021100101000000001000000001010100000000102010000102001010000 60 003333311131113 62","000001111000110001020120000010000000000000102121020200101001000 0 0022200002222211 62","00001000110012100000000000100101001000011000100000000010101000000210001001100000 16 0222002220020033 74","10000001100110012000000110000001001100011000010000000000100102000202021001200000 1 00002220220222211 78","100101020000010000000121000021010121002001 11 112122112 48","101000000001100011021000020000021010000200 4 12220022 48","000001110010010020010021000000202000101000000101001000000001000 62 3333311333111 64","001101010000200000000011000000000000101101000000010121001200000 34 133111112222 64","010000000000000011100101100000000010100000000010100100010002121 6 2221211221112 66","11000021000012200000010011000000110012010000020200002010010110200000201000000000 8 0002212211222002 78","01001010010000000002101001010000000000000100000100000101000000201202020110010100 40 2020003330003333 74","000000100020000101110000000111010011002000 3 122222020 46","021100000001000000010000000100202200100121 17 1111313 48","000110100000210000101201000200000000201000010101000022000121011 1 200222000222 62","110000011000100001000000000201110010000020010101100000020001001 42 3330033030002 66","100000002101001020100010000100000001001001100100000010100001000 13 212211112221 68","00100000000200001200020000102120200000001010121000000020000000001000110100012100 73 3300000033333331 70","10210100200000211012000000000000100010100002101000002200000211100002000000010100 48 3003300000222222 70","000210001010000020100101020002110000100001 39 33131331 46","000100000020010001000121000020100121000000 0 002222221 46","001001001200200001120020202010100200000000100000000001000000101 55 311131122200 60","100121100000020001110000200000000101000000001000112021001200021 14 022200000333 64","000101001201100000000100000002101001020200020000001200200001010 0 220000202202 62","12010011000000001210010010000010000010200010000000001010010210000002021000120010 15 1112211122212220 82","00010100002200000210001000000010212000000001000101000010000100210102001100000000 74 0033333303300222 70","000100120121020000020010000000000101000100 30 3000003 48","101000022210010000000000000010000010100010 38 3330003 44","000010110121000000100010110000000002100000000010100000020001111 49 000333003303 64","000010102102020000101000000201000000020000011010010001101210000 48 331131111222 64","001000100000111010000000000010210011010000000000110000010000012 4 22022221111220 60","00000121000000210001110100001100201000001200000010101010000000000121001000002000 78 033333111131113300030 68","00010101010220020001010201000201000000210100000000000000100100001000021012110000 55 2111311113333330 72","121201101010200000010000000101000021000021 17 11212122 48","110100000000110000110010100002100101000021 5 12211221220 46","010101000000200010010000120000000011100001101000102000000100111 0 202220200022112 68","001001002000200210021000010101100000100000000000001210000000000 60 0033331113333 58","001200000101010000000010000002010000201210100200002100001200010 0 2200000202222 62","00100000022010200100001020010000120001100010001000001000000000000020000001110101 7 222222122113113112 78","10000100100011211100000000001100010000212100010200000021000000000021012100000000 4 1122220022211311 78","100000000001001000100010021000120000000000 3 22222200 42","101200220010101000000001110001000021000000 37 003333003 48","000010101200220100100000000000100000010000001000010001011210121 48 311331111222 66","000211000020200010120001020100021000010000000000001001011110200 48 111113333313 62","010000100000001010100000000001100110200110010000001010000000000 13 1221122200022111 58","00000000100001100000000110000001001210010000000020100001100210000210000010000000 78 0331333313111313 62","01210101002000000111001000000020010000000000100000011000010100000200000000100010 39 222211333311121133 76","112101200101100000210000000000100011000002 37 303330020 46","010101000000000021000101110000120001000000 6 200222002 48","100101010000200001010100102001000100110000000012000000200101100 1 2202202221131 72","111000000000001000101001000000101010000000000001002100220100011 35 033300303002 68","000001001000000001000112100020010010100001000000100001000100101 13 221221121121 66","10000000121202200000010100000000000010010120100000010010011000200000000000001011 64 200033003333111112 76","01000100000122000100002000002001001000000000101100000000010000001100000011001111 55 2211111331133333 68","000021000010100002000101110000000100000021 37 03333303 44","000000012100000000001000121001020001121001 11 22121220 46","100000010001011000000001010100000201002201100002011000001110000 4 1112222220202 62","000000000212101001110000001001000000201000012001002012200100100 1 2202002200222 62","101001022021100002000020002011210000000010000000000010010101101 56 303000003333 66","11110000210000010000000200011011000022020000010100000000011000010100012000000000 79 111111133333300300033 68","10010121220220200101000102000000000000010000000000021110000021100000100000000001 71 3331133111222113 66","000000101001100011000000100000001200100010 35 313133311 46","100101000000101010220000000000000000000111 37 03003033 48","000010102100001200100010000200000100001020010112100200200010100 13 212112112122 66","101001020000001100000110010110000020000001100122000202000000100 4 211222221212 64","000100001002002002120120002000010011000001000000000100001010000 49 0330002220033 60","00012101002002210001010002000000010101010000000020000000101000002020101010100200 71 33111111313333300 72","00120010120010000210000010000000000110100001000000010110000100000011010000110000 78 03333333311221112222122 70","000111000002100000000100101100000200101200 0 2000022022 44","101100020000110000000100100022002111000000 37 330333000 46","101010000100000110100000002001010100000000000000002101020002101 41 121131113333 60","010101002000201001000200000000000001110000200011000100120000101 6 22222111222111 64","111000001101010000020001020000000100000000000000002210000101210 41 112111333133 58","10120100121010001000000000000101010002210121020000000002011000000100100100000002 76 1111333333003000300 78","00001201000002020011010100000200001012120000000000000001111001101220002100010000 78 1133311133333003 72","100000000000100000000001100001000121100101 37 330003333 40","110011000000110001000100001121000200011000 3 122212212 50","000000001011210020000121002000000100000000000200002011000002101 55 311331111222 60","100000011001201100000100122000000101001000100001010000000000010 59 113333303331 64","000000000221000202100001010000000000000010120000000121011200000 0 222200000022 52","00101001100002220010101000002000000000000200001001000000210000110021002011012010 16 02002212200303300 76","01010101002000001210000000000000112000000010010000200112000100020000021100000000 72 300003333330300221220 66","000000120001100002000101110020100000101000 2 222220020 44","001001000221000100000002011000020000111010 6 022000220 46","000101000002001000121010012111100000200100000002100000020001010 0 0022202222111 64","121101002022001000000020210001000000001001000000000001010000021 42 000030333033 62","000011101002000001001010000200010101002020000010011000001100000 60 3113331133330 52","10000100200100001000012000210000112000100000100000000000000100020000100110102101 64 0033000003333331 68","10212000002001001201020000020000001000101000000000100100120000110000012100000200 72 0000333300033333 74","001011001000100000000000020121020000001011 0 2020000 50","000100000021100120000000101000022010000110 23 1111333 48","100200102001221010001000000000010010100000011210000202000000000 60 00333131311112 60","110000010001210100000000010100120000000110001202000020100000000 3 1222112220220 58","010000100000200002200100012111000000000002000000100000200000121 2 2222222211333 62","01011100000000001000000000111000000210001000000000001000100010000010020010021010 32 0330000002222222 76","01101121000011010000000000200000211010000002101002102000102001000002020000101000 0 200020022002212220 72","000021020200001010000000100000001101121121 0 2220020030 44","110000110001000101000100000001000100010101 36 3300333030 46","001000000222010100020000010100000000001010010101002011100102000 35 33002000022221 64","000000010101010220020000101000000200000001001000002002201101000 62 331313111133 60","101010000201000101000002001000000000000010002000002101010102000 41 211133111333 60","10100000000001211100000002001010000000000000100000200200000100210002112000000002 4 12222211122002211 72","01001001000000110000001000200200101200000000000010000000210100000000000012101000 8 2000022220222003 56","101001000001110002000101110000100000000000 3 2122220020 50","000001000102000021000100110001000002100011 37 03333311 48","000010000120000000200010210100000200000100100000000000001010000 28 022000002211 48","101000002000001210010200000001100110000020000002000000210000000 13 31122222221133112 52","011000000021010000000010200000010100100000000001012112001010200 21 300000022222 70","12001000001202102200000010000100001000000020001000100010000000000100010100000101 39 2221111221113333 70","00001001000111010000000001200000200011101010002002001200100000000021210001200000 1 220000020222222111 70","010101010000000000000000001010011020111011 23 311112212 50","101000200000000010100002000011120000101001 17 331121222022 44","110000000010001000220100000000010020000201011010000002210101000 56 333300333300 68","000010001220200101020000001000000001010100111000000001001010000 61 0333131111133 64","100010100101200002120100002000000001010020000200012110000010010 7 022200022200 66","00210100010002010000000010010102100022010000002010000012110000001101000011200000 0 2202220220000022 74","00010021010200010001100000111000000000100000001001100000000000120000200011010110 64 0003333003300222 76","101010020200100000000000000221010100012101 5 212211112 46","000000110000010001000000101120020200001121 4 2211211 50","012100102000000010020100020100000000010000000020000210200010000 48 331111121222 60","121011000000101100000000000000100000000100001000100201000001001 34 3311112112222 64","010102100000000000000100110011000002000000101200002000100101210 0 2002222000330 64","01101000000210100000000000100000011001000010200000001000010001010121020100000101 72 333333300000022202 76","00100000120210000210000012001000020000010212100000000001000001011011002000120101 6 2022122211211113 78","121200020010011000200000010011000000001000 41 11333300 40","000011010001000102100000001000100000101010 41 3331113331 46","101010100202011000020000210000002000100010202000010100001000010 28 002020003333 66","111110010000000010001000002000001210002000011202101021020000001 6 211212111222 66","120000011010010000000000001000000100011000000101100000200101011 49 33033030000222 66","01012100002202010100002000000101000000000010100000122000011001000020200000011100 63 1333111112122220 74","10110000002100101000000000000000010110010001000000000100012101010021002000000121 56 3333000303030022 80","000001010001000001101000001010102200000011 1 002202022 48","110100000000100000000000001010100000111021 23 31111221 48","000001110100001200001001001100100000200000010100002020101000000 61 033313133331111 60","100110012200000110000000012000000010100102001000100200220010101 6 211122211122 66","101000002001010000202000110100000000110000010000000000110000011 21 222220003300303 58","00101010000000200000001102010011010100012020100001020000002010001212100002001000 1 20002220222220033 76","00121100011001000000100010000010020000101010100010000010001220000010100000020010 63 21133331133111330 70","100100100020100000000101010200000120002101 2 2122122 48","101000200020000010000000010000002111010000 23 1111122 46","010100000200000010002020000000001010000002001120100020021011001 4 0221122211212 60","111121200000001010110000200000000100000000121000002000200102000 35 300200003333 58","100000000222001200000101000010000112001002000021100000000010101 57 3333000330033 62","00010110000002200000011000000112010000000000000001100100020020000102020200012101 8 30020022112200000 74","10000100100100011000000010002100000000011010000001100000110010012000001100001200 4 111222200022122112 68","110001110000100002000101100020000020000021 37 33330303 46","101000100001000001000101000200110120000000 18 30000331 48","000212100000000001101010000020000000210001100212000001201010000 2 112200202000 62","001011002000100101200020001000000000100100000000110000011001101 42 020000333033 70","000002110110000000002100010120000021000010000000010011001001100 57 3303300220022 60","11010001110001020000000100011120000002010001010000200000011010100010001000000000 63 22111111133333303003030 72","00000000110001210200000011001010000000001001010010000001000000000001110000000001 0 0002212222222000 54","100011020000121001000001020000002001200000 39 03333133 44","010100000000101000001000000001010000000111 11 12221111 46","101010000100000000010101001100000010010001100000000000110000000 56 00330033333003 60","000100100012221001000000000011000002001110100000000001001210100 55 333311211313330 66","120100111000010000000000010000000000121101000000000000001012101 5 221111212222 64","00001010002020000021012100000000000001000010002002000001021100000000001100001020 40 2222000303333311131 62","00100000020011101000021002100000020000000200001001000110200100000000000001010000 76 00303333131113330 70","000110010020000000000000101000200010101210 12 0000220 44","100000000001010000020011102021200000000012 38 303333131 44","101200021101000000000000000100101000000000010100100000020000111 58 113333300003030 60","110000001000011001001000000001211010000000000001001100000000001 49 333300330300 64","010001101000110000000010010000020000101000020110001200000001200 2 2002002212202 54","00000201012210020100001000000000000101000000011101010100012000010001000100000000 79 111111133333030000002 74","11000000100000001001000110000120001200210000000201110000000001200002000000101001 72 3333303330003000 74","001010021000000000000110000200000102110101 24 30030002 50","000001120000110001000000100121000020001011 4 2112222121 48","001200010012100000000010210000000000001010000000010001001100111 28 2202003000333 62","000000000022200001100000100010000000000000010102000002011210102 0 202220000202 58","010000002121000000020010101010000000011000100000100000020001101 56 0330003003333 64","10000110000120201000001000002120100000210200000101010000020010000010220001100100 3 11222200200022022 76","00000121002000200021210001020021000020000010010200000000010000000110100001100000 76 00033111113113333 68","121010100020002001010000000000000001000011 23 1211113 48","100011200001101001020001021000002001000000 40 33333113 48","001101100020200000001100101200000101000000000210010000000021110 1 222200020202 66","000001100000010100001020000012101102000100010000002001001210010 55 333311331311 68","011210100101000000000100100111000022100000000000000000001010100 55 111331333131 70","11110000110000000000101100100202000010100010002000000010001210001000000010000000 73 33331330303000030 66","00000101020000020220012111100020021000110010000000001010000000000000212100010000 56 2200333030333331 72","212101002022000101010000000000000101000100 29 11111333 48","100121000000000102010001000021000120000000 30 0033333 48","011010001100000010010000020000101000000000010010111000001200001 61 311331133133 60","121100000020000200100101000000000100000000010101001011100001210 35 300003002222 64","101201000110001000001000000010000010000000100022010011000000121 58 13333330022003330 60","01100100000000010000000000100100002000002010112002002000010000000220110010100000 76 0003333333111111122 76","00101101000002010000100202001201100000001210000020001000110000000022101010101000 1 2002222002200333 78","110100000001110000000101001100001121002000 5 12112212122 46","010100000020000000001000002000121001101212 12 0000220 48","000002012120100002022100010000000000110000011100000000000101101 55 313311111222 64","111011100000010000000021001000100000000100001200002201000010021 14 300000202222 70","101212100000000010100000202111000002000000001101012112000000000 7 202022000022 62","00000101000020200101010000000000000000001210100002020000000121001020000000101102 1 1222000020022220 70","00100010002211000000010100120000001010002000000100000000120100010001010010012000 71 1331111313133303 74","101100022000001000100011000002000101001121 11 112221121 48","010000000020100101000020110010020000100000 4 11222222 44","010001001010200000010000100201000010001102000000011000101120000 7 222202020200033 62","020010011000200000200100012000000011000220000010100002000000010 57 133003333330 60","011000100000100000000100100110000010010100102200012010000002010 7 000022202022 68"]};
+/* 問題を作る所。画面とは別の仕事場（Web Worker）で動くので、この関数の外にあるものは使わない。
+   盤面のマス：0 空き、1 敵兵、2 岩、3 航路 */
+function forge(){
+  const FAR=99;                                        // 航路に接しないマスの印
+  /* 盤面の種類。0〜2 が上級、超級、極級、3と4は入門、5は難所。並びは game.js の SIZE と同じ
+     k      島の数の候補。この中から1つ選ぶので、同じ数を並べるほど出やすい
+     foe    敵兵の合計の目安
+     route  航路の長さ
+     rock   岩の上限
+     work   1問にかける手間（調べる状況の数）
+     give   島どうしが譲り合う長さの目標。届くまで3回まで探す。難所は届くことがないので、必ず3回探して一番良いものになる
+     vague  組分けの候補の多さ（2の何乗か）の下限と、点をつける上限
+     soft   入門用で、見た目どおりに囲める問題も使う */
+  const top={W:8,H:10,k:[2,3,4,4],foe:[14,20],route:[17,30],rock:9,work:24e6,give:6,vague:[11,18]};
+  const LEVEL=[
+    {W:6,H:7,k:[2,3,3],foe:[8,13],route:[8,15],rock:5,work:5e6,give:4,vague:[4,8]},
+    {W:7,H:9,k:[2,3,4,4],foe:[11,17],route:[13,23],rock:7,work:12e6,give:6,vague:[8,13]},
+    top,
+    {W:4,H:5,k:[1,2,2],foe:[3,6],route:[4,7],rock:1,work:2e5,give:0,vague:[0,4],soft:true},
+    {W:5,H:6,k:[2],foe:[5,9],route:[6,11],rock:3,work:2e6,give:2,vague:[2,6]},
+    {...top,give:FAR}];
+
+  /* ---------- 解く ----------
+     左上から1マスずつ「島の中か外か」を決め、同じ状況をまとめながら、全ルールを満たす最短の線の長さを求める。
+     free: 敵兵が全て航路に接した島に入ること以外の決まりを外す。one: 島は1つだけとする
+     dock、rise: 「敵兵の数だけ航路に接する」「敵兵が増えていく」のうち1つを外す時に false
+     other: 囲み方を渡すと、敵兵の組分けがそれと違うものだけを探す
+
+     船は、同時に2つの島に接してはいけない。航路のマスには、接した島の番号を覚えておく（GONE は、もう閉じた島）。
+     番号の違う島に接した時は、この先でその2つがつながって1つの島になる約束（Y）をする。守れなければ解ではない
+
+     1つの状況を、整数9つ（KEY）で表す。
+       0      境目のマスの島番号（航路のマスなら接した島の番号）を3ビットずつと、左上のマスが島の中か
+       1〜3   開いている島を、番号の順に2つずつ
+       4〜6   閉じた島を、接した順に2つずつ
+       7      つながる約束。開いている島ごとに、約束した仲間のいちばん小さい番号を3ビットずつ（約束がなければ 0）
+       8      other の時だけ使う。開いている島ごとに、中の敵兵が other ではどの島にいたかを3ビットずつと、組分けがもう違うか
+     島1つは16ビット：最初に接した番号5、航路に接する辺の数6、敵兵5。まだ接していない島の番号は OFF */
+  const STEP=4,KEY=9,GONE=7,OFF=31,CAP=12000,HASH=1<<15;
+  const room=()=>({key:new Int32Array(KEY*(CAP+2)),cost:new Uint8Array(CAP+2),ways:new Float64Array(CAP+2),n:0});
+  let now=room(),next=room();
+  const slot=new Int32Array(HASH),stamp=new Int32Array(HASH),trail=[];let turn=0,work=0;
+  const F=new Uint8Array(8),G=new Uint8Array(8),O=new Int32Array(8),P=new Int32Array(8),Z=new Int32Array(8),Q=new Int32Array(8),map=new Uint8Array(8),Y0=new Uint8Array(8),Y=new Uint8Array(8),ALONE=Uint8Array.from([0,2,4,8,16,32,64,0]),T=new Uint8Array(8),lift=new Int8Array(8);let tied=false,apart=false;
+  const men=q=>q&31,side=q=>q>>5&63,when=q=>q>>11&31;
+
+  function solve(W,H,cell,near,{free=false,one=false,dock=true,rise=true,other=null,from=0,to=FAR}={}){
+    const N=W*H,must=i=>cell[i]===1?1:cell[i]?0:-1,sea=i=>i>=0&&cell[i]===3;
+    // other の島に番号をふる。team 敵兵ごとの島の番号、full 島ごとの敵兵の数
+    const team=new Uint8Array(N),full=new Uint8Array(8);
+    if(other){let n=0;const seen=new Uint8Array(N);for(let i=0;i<N;i++)if(other[i]&&!seen[i]){n++;const t=[i];seen[i]=1;for(const j of t){if(cell[j]===1){team[j]=n;full[n]++}for(const k of[j%W?j-1:-1,j%W<W-1?j+1:-1,j-W,j+W])if(k>=0&&k<N&&other[k]&&!seen[k]){seen[k]=1;t.push(k)}}}}
+    // マスごとの航路に接する辺の数と、そのマスより後ろにいる敵兵の数
+    const quay=Array.from({length:N},(_,i)=>[i%W?i-1:-1,i%W<W-1?i+1:-1,i-W,i+W].filter(j=>j<N&&sea(j)).length),later=new Uint8Array(N+1);for(let i=N;i--;)later[i]=later[i+1]+(cell[i]===1);
+    // この先で最低限かかる線の長さ。縦の列と横の行を別々に数えるので、実際より長くなることはない
+    const down=new Uint8Array(2*(N+W)),flat=new Uint8Array(2*H*(W+1)),rest=new Uint8Array(H+1);
+    const least=(i,x)=>{let b=FAR;for(const y of[0,1])if(must(i)<0||must(i)===y)b=Math.min(b,(y!==x)+(i+W<N+W?down[2*(i+W)+y]:0));return b};
+    for(let i=N+W-1;i>=0;i--)for(const x of[0,1])down[2*i+x]=i<N?least(i,x):x;
+    for(let r=H-1;r>=0;r--){for(let c=W;c>=0;c--)for(const x of[0,1]){const a=2*(r*(W+1)+c);if(c===W){flat[a+x]=x;continue}
+        let b=FAR;for(const y of[0,1])if(must(r*W+c)<0||must(r*W+c)===y)b=Math.min(b,(y!==x)+flat[a+2+y]);flat[a+x]=b}
+      rest[r]=rest[r+1]+flat[2*r*(W+1)]}
+    let low=rest[0];for(let c=0;c<W;c++)low+=down[2*c];
+    low=Math.max(low,from);low+=low&1;
+    // 境目のマスについて、R マス i を決める前に航路か。D マス i を決めた後、接した島の番号を覚えておかなくてよい航路か（もう隣の島が増えない）
+    const edges=Array.from({length:N},(_,i)=>{const c=i%W,R=new Uint8Array(W),D=new Uint8Array(W);
+      for(let k=0;k<W;k++){R[k]=+sea(k<c?i-c+k:i-W-c+k);const j=k>c?i-W-c+k:i-c+k;D[k]=+(sea(j)&&!(k===c&&c<W-1&&must(i+1)!==0||j+W<N&&must(j+W)!==0))}
+      return{R,D}});
+    // run は max 以下でいちばん短い解を返す。上限を少しずつ上げると、調べる状況が少なくて済む
+    for(let max=low+STEP;;max+=STEP+2){const r=low<=to&&run(Math.min(max,to));if(r)return r;if(max>=to)return{}}
+
+    /* 線の長さが max 以下の解を探す */
+    function run(max){
+      apart=false;now.n=1;now.key.fill(0,0,KEY);now.cost[0]=0;now.ways[0]=1;
+      for(let i=0;i<N;i++){
+        const r=i/W|0,c=i%W,m=must(i),t=near[i]===FAR?OFF:near[i],A=now.key,B=next.key,from=trail[i]||=new Int32Array(CAP+2);
+        const here=sea(i),{R,D}=edges[i];
+        // この先の線の長さの下限：境目が全て島の外の時の値と、島の中のマスごとの増える分
+        let bare=rest[r+1];for(let k=0;k<W;k++){lift[k]=0;if(k>c||k<c&&r<H-1){const a=2*(k<c?i+W-c+k:i-c+k);bare+=down[a];if(!R[k])lift[k]=down[a+1]-down[a]}}
+        next.n=0;turn++;work+=now.n;
+        for(let s=0;s<now.n;s++){
+          const a=s*KEY,edge=A[a],d=edge>>>24&1;
+          for(let k=0;k<W;k++)F[k]=edge>>>3*k&7;
+          for(let k=0;k<3;k++){O[2*k+1]=A[a+1+k]&65535;O[2*k+2]=A[a+1+k]>>>16;Z[2*k]=A[a+4+k]&65535;Z[2*k+1]=A[a+4+k]>>>16}
+          const y=A[a+7],w=A[a+8];for(let k=0;k<8;k++)Y0[k]=ALONE[k];
+          if(y)for(let k=2;k<7;k++){const j=y>>>3*(k-1)&7;if(j){const m=Y0[j]|1<<k;for(let p=1;p<7;p++)if(m>>p&1)Y0[p]=m}}
+          const u=R[c]?0:F[c],l=c&&!R[c-1]?F[c-1]:0;
+          let ahead=bare;for(let k=0;k<W;k++)if(F[k]!==0)ahead+=lift[k];
+          for(let x=0;x<2;x++){
+            if(m>=0&&m!==x)continue;
+            if(x?d&&!u&&!l:!d&&u&&l)continue;          // 点だけで接する
+            if(x&&u&&u===l&&!d)continue;               // 穴があく
+            const cost=now.cost[s]+(x?!u+!l+(c===W-1)+(r===H-1):(u?1:0)+(l?1:0));
+            if(cost+ahead+(r<H-1?down[2*(i+W)+x]:0)+(c<W-1?flat[2*(r*(W+1)+c+1)+x]:0)>max)continue;
+            for(let k=0;k<8;k++){G[k]=F[k];P[k]=O[k];Q[k]=Z[k];Y[k]=Y0[k]}tied=y!==0;if(other){apart=w>>>18===1;for(let k=1;k<7;k++)T[k]=w>>>3*(k-1)&7}
+            if(x){
+              const e=m===1?1:0,j=u||l;
+              let q=e|(free?1:quay[i])<<5|(free&&t<OFF?0:t)<<11;
+              if(j)q=join(q,O[j]);
+              if(u&&l&&u!==l){q=join(q,O[l]);for(let k=0;k<W;k++)if(G[k]===l)G[k]=u;P[l]=0;if(other){mix(u,T[l]);T[l]=0}if(tied){bond(u,l);for(let k=1;k<7;k++)Y[k]&=~(1<<l)}}
+              if(j){P[j]=q;G[c]=j}else{let k=1;while(P[k])k++;if(k>6)continue;P[k]=q;Y[k]=1<<k;T[k]=0;G[c]=k}
+              if(other&&e)mix(G[c],team[i]);
+              if(!free&&(R[c]&&!meet(F[c],G[c])||c&&R[c-1]&&!meet(G[c-1],G[c])))continue;
+              if(!free&&c&&R[c-1]&&!G[c-1])G[c-1]=G[c];
+              if(!free&&!fits(later[i+1]))continue;
+            }else{
+              G[c]=here&&!free?u||l:0;if(G[c]&&u&&l)bond(u,l);
+              if(u){let open=false;for(let k=0;k<W;k++)if(k!==c&&!R[k]&&G[k]===u)open=true;
+                if(!open){if(Y[u]!==1<<u||!shut(P[u]))continue;if(other&&men(P[u])<full[T[u]])apart=true;P[u]=0;for(let k=0;k<W;k++)if(G[k]===u)G[k]=GONE}}}
+            put(x,cost,s,u)}
+        }
+        if(!next.n)return null;
+        if(next.n>CAP)return{big:true};
+        [now,next]=[next,now];
+
+        /* 島番号を左から振り直し、同じ状況を1つにまとめる */
+        function put(x,cost,s,u0){
+          for(let k=0;k<8;k++)map[k]=0;let n=0,e=0,o1=0,o2=0,o3=0,y=0,w=0;
+          for(let k=0;k<W;k++){const g=G[k];if(g===0)continue;if(D[k]!==0){G[k]=0;continue}if(g===GONE){e|=GONE<<3*k;continue}let j=map[g];
+            if(j===0){j=map[g]=++n;const q=P[g];if(n<3)o1|=q<<16*(n-1);else if(n<5)o2|=q<<16*(n-3);else o3|=q<<16*(n-5)}
+            e|=j<<3*k}
+          if(c<W-1&&u0)e|=1<<24;
+          if(tied)for(let k=1;k<7;k++)if(P[k]&&Y[k]!==1<<k){let j=GONE;for(let p=1;p<7;p++)if(Y[k]>>p&1)j=Math.min(j,map[p]);if(j<map[k])y|=j<<3*(map[k]-1)}
+          if(apart)w=1<<18;else if(other)for(let k=1;k<7;k++)if(P[k])w|=T[k]<<3*(map[k]-1);
+          const z1=Q[0]|Q[1]<<16,z2=Q[2]|Q[3]<<16,z3=Q[4]|Q[5]<<16;
+          let h=e;h=Math.imul(h^o1,0x9E3779B1);h^=h>>>15;h=Math.imul(h^o2,0x85EBCA6B);h^=h>>>13;h=Math.imul(h^o3,0xC2B2AE35);h^=h>>>16;h=Math.imul(h^z1,0x27D4EB2F);h^=h>>>15;h=Math.imul(h^z2,0x165667B1);h^=h>>>13;h=Math.imul(h^z3,0x9E3779B1);h^=h>>>16;h=Math.imul(h^y,0x85EBCA6B);h^=h>>>13;h=Math.imul(h^w,0xC2B2AE35);h^=h>>>16;
+          for(h&=HASH-1;stamp[h]===turn;h=h+1&HASH-1){const g=slot[h],b=g*KEY;
+            if(B[b]===e&&B[b+1]===o1&&B[b+2]===o2&&B[b+3]===o3&&B[b+4]===z1&&B[b+5]===z2&&B[b+6]===z3&&B[b+7]===y&&B[b+8]===w){
+              if(cost<next.cost[g]){next.cost[g]=cost;next.ways[g]=now.ways[s];from[g]=2*s+x}else if(cost===next.cost[g])next.ways[g]+=now.ways[s];
+              return}}
+          if(next.n>CAP)return;
+          const g=next.n++,b=g*KEY;stamp[h]=turn;slot[h]=g;B[b]=e;B[b+1]=o1;B[b+2]=o2;B[b+3]=o3;B[b+4]=z1;B[b+5]=z2;B[b+6]=z3;B[b+7]=y;B[b+8]=w;next.cost[g]=cost;next.ways[g]=now.ways[s];from[g]=2*s+x}
+      }
+      // 最後まで残った島を閉じ、いちばん短いものを選ぶ
+      let best=-1,ways=0,few=FAR,man=FAR,skip=FAR,isles;
+      for(let s=0;s<now.n;s++){const a=s*KEY;
+        for(let k=0;k<3;k++){O[2*k+1]=now.key[a+1+k]&65535;O[2*k+2]=now.key[a+1+k]>>>16;Q[2*k]=now.key[a+4+k]&65535;Q[2*k+1]=now.key[a+4+k]>>>16}
+        let ok=!now.key[a+7];for(let k=1;k<7;k++)if(O[k]&&ok)ok=shut(O[k]);
+        if(ok&&other){const w=now.key[a+8];ok=w>>>18===1;for(let k=1;k<7;k++)if(O[k]&&men(O[k])<full[w>>>3*(k-1)&7])ok=true}
+        if(!ok)continue;
+        const list=[...Q].filter(q=>q).map(q=>[men(q),side(q),when(q)]);
+        if(best<0||now.cost[s]<now.cost[best])best=s,ways=0,few=man=skip=FAR,isles=list;
+        if(now.cost[s]===now.cost[best]){ways+=now.ways[s];few=Math.min(few,list.length);man=Math.min(man,list[0]?.[0]??0);skip=Math.min(skip,list.filter((q,k)=>k&&q[0]>list[k-1][0]+1).length)}}
+      if(best<0)return null;
+      const land=new Uint8Array(N);for(let i=N-1,s=best;i>=0;i--){land[i]=trail[i][s]&1;s=trail[i][s]>>1}
+      return{len:now.cost[best],ways,few,isles,land,man,skip}
+      // ways: 最短の解の数。残りは、その全てを見た時の最小：few 島の数、man 先頭の島の敵兵、skip 敵兵の数が2つ以上とぶ所
+    }
+    /* 島 k に、other で島 t にいた敵兵が加わる */
+    function mix(k,t){if(T[k]&&t&&T[k]!==t)apart=true;T[k]||=t}
+    /* 島 a と b が、いずれつながる約束をする */
+    function bond(a,b){tied=true;const m=Y[a]|Y[b];for(let k=1;k<7;k++)if(m>>k&1)Y[k]=m}
+    /* 航路のマスに島 j が接する。a は、そのマスがすでに接している島 */
+    function meet(a,j){if(a===GONE)return false;if(a&&a!==j)bond(a,j);return true}
+    /* 2つの島を1つにする。近道を調べる時は、敵兵がいるか、航路に接したかだけを覚える */
+    function join(a,b){return free?(a|b)&1|1<<5|Math.min(when(a),when(b))<<11:men(a)+men(b)|side(a)+side(b)<<5|Math.min(when(a),when(b))<<11}
+    /* 島が閉じた時：敵兵がいて、その数だけ航路に接し、通る順に敵兵が増えているか。よければ Q の接した順の所に入れる */
+    function shut(q){
+      if(!men(q)||when(q)===OFF)return false;
+      if(free)return!one||!Q[0]&&(Q[0]=q,true);
+      if(dock&&men(q)!==side(q)||one&&Q[0])return false;
+      let n=0;while(Q[n])n++;
+      if(n>5)return false;
+      let k=n;while(k&&when(Q[k-1])>when(q)){Q[k]=Q[k-1];k--}
+      Q[k]=q;
+      return(!k||grow(Q[k-1],q))&&(k===n||grow(q,Q[k+1]))}
+    function grow(a,b){return when(a)<when(b)&&(!rise||men(a)<men(b))}
+    /* 開いている島が、この先で決まりを守れる見込みがあるか。left は、まだ見ていない敵兵の数 */
+    function fits(left){
+      if(one&&Q[0])return false;
+      let all=left;if(dock)for(let j=1;j<7;j++)if(P[j])all+=men(P[j]);
+      for(let j=1;j<7;j++)if(P[j]){const p=P[j];
+        if(dock&&side(p)>all)return false;
+        if(rise)for(let k=0;Q[k];k++)if(when(p)<=when(Q[k])&&men(p)>=men(Q[k]))return false}
+      return true}
+  }
+
+  /* ---------- 作る ---------- */
+  function make(seed,lv){
+    let S=seed|0;
+    const rnd=()=>{S=S+0x6D2B79F5|0;let t=Math.imul(S^S>>>15,1|S);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    const ri=n=>rnd()*n|0,pick=a=>a[ri(a.length)];
+    const L=LEVEL[lv],{W,H}=L,N=W*H,all=Array.from({length:N},(_,i)=>i),X=i=>i%W,Y=i=>i/W|0;
+    const edge=i=>!X(i)||!Y(i)||X(i)===W-1||Y(i)===H-1;
+    const gap=(i,j)=>[Math.abs(X(i)-X(j)),Math.abs(Y(i)-Y(j))];
+    const nb=all.map(i=>all.filter(j=>{const[a,b]=gap(i,j);return a+b===1})),round=all.map(i=>all.filter(j=>i!==j&&Math.max(...gap(i,j))<2));
+
+    /* 端から端までの航路。自分の隣には戻らない */
+    function route(){for(;;){let s;do s=ri(N);while(!edge(s));
+      const p=[s],on=new Set(p);let dir=0;
+      for(;;){const c=p.at(-1),o=nb[c].filter(j=>!on.has(j)&&nb[j].every(k=>k===c||!on.has(k)));
+        if(!o.length)break;
+        const j=o.includes(c+dir)&&rnd()<.4?c+dir:pick(o);
+        dir=j-c;p.push(j);on.add(j);
+        if(p.length>L.route[1]||edge(j)&&p.length>=L.route[0]&&rnd()<.6)break}
+      if(p.length>=L.route[0]&&p.length<=L.route[1]&&edge(p.at(-1)))return p}}
+
+    /* 足しても、穴があかず、自分と点だけで接しないか：周りの8マスで、自分の側が1つながりになっている */
+    const RING=[[-1,-1],[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0]];
+    const smooth=(i,mine)=>{const v=RING.map(([a,b])=>{const x=X(i)+a,y=Y(i)+b;return x>=0&&y>=0&&x<W&&y<H&&mine(y*W+x)});
+      const heads=RING.map((_,q)=>q).filter(q=>v[q]&&!v[(q+7)%8]);
+      if(heads.length!==1)return false;
+      for(let q=heads[0];v[q%8];q++)if(q%2)return true;
+      return false};
+
+    /* 答えの島を先に育て、その中に敵兵を置く。必ず解があり、線の長さの上限も分かる */
+    function plan(){
+      const goal=pick(GOAL),size=goal.map(n=>n+ri(4)),seat=[];
+      const path=route(),cell=new Uint8Array(N),near=Array(N).fill(FAR),quay=new Uint8Array(N);
+      for(const i of path)cell[i]=3;
+      path.forEach((i,t)=>nb[i].forEach(j=>{if(!cell[j]){near[j]=Math.min(near[j],t);quay[j]++}}));
+      for(const o=all.filter(i=>near[i]<FAR);seat.length<K;){if(!o.length)return null;
+        const i=o.splice(ri(o.length),1)[0];if(!seat.some(j=>near[j]===near[i]||round[j].includes(i)||nb[i].some(p=>cell[p]===3&&nb[p].includes(j))))seat.push(i)}
+      seat.sort((a,b)=>near[a]-near[b]);
+      // マス i を島 q にしても、航路の同じマスに別の島が接しないか
+      const own=new Int8Array(N).fill(-1),clear=(i,q)=>nb[i].every(p=>cell[p]!==3||nb[p].every(k=>own[k]<0||own[k]===q));
+      const isle=seat.map((s,q)=>{own[s]=q;return[s]}),side=seat.map(s=>quay[s]),seen=new Uint8Array(N);
+      // 順に1マスずつ広げる。航路に接する辺が目標に届くまでは、岸のマスを選びやすくする
+      for(let left=K,q=0;left;q=(q+1)%K){
+        if(size[q]<0)continue;
+        const o=[];seen.fill(0);
+        if(side[q]<goal[q]||isle[q].length<size[q])for(const i of isle[q])for(const j of nb[i])if(!seen[j]){seen[j]=1;if(!cell[j]&&own[j]<0&&side[q]+quay[j]<=goal[q]&&round[j].every(k=>own[k]<0||own[k]===q)&&clear(j,q)&&smooth(j,k=>own[k]===q)){o.push(j);if(quay[j])o.push(j)}}
+        if(!o.length){size[q]=-1;left--;continue}
+        const j=pick(o);own[j]=q;side[q]+=quay[j];isle[q].push(j)}
+      // 最初に接する順に並べた時、接する辺が増えていくものだけを使い、辺の数だけ敵兵を置く
+      const first=isle.map(a=>Math.min(...a.map(i=>near[i]))),turn=[...isle.keys()].sort((a,b)=>first[a]-first[b]);
+      if(side[turn[0]]<2||turn.some((q,k)=>isle[q].length<side[q]||k&&side[q]<=side[turn[k-1]]))return null;
+      // 敵兵は、できるだけ離して置く。隣り合う敵兵は必ず同じ島になり、組分けの手がかりになってしまう
+      isle.forEach((a,q)=>{const o=a.slice();for(let e=0;e<side[q];e++){const far=o.filter(i=>round[i].every(j=>cell[j]!==1)),i=pick(far.length?far:o);cell[i]=1;o.splice(o.indexOf(i),1)}});
+      let len=0;for(const i of all)if(own[i]>=0)len+=line(i,j=>own[j]>=0);
+      return{path,cell,near,len}}
+    /* マス i を囲む線の数。端も数える */
+    const line=(i,mine)=>4-nb[i].filter(mine).length;
+
+    /* 島ごとのマスの集まり */
+    const split=land=>{const id=new Int8Array(N).fill(-1),o=[];for(const i of all)if(land[i]&&id[i]<0){const t=[i];id[i]=o.length;for(const j of t)for(const k of nb[j])if(land[k]&&id[k]<0){id[k]=o.length;t.push(k)}o.push(t)}return{id,isles:o}};
+    /* 敵兵2体の組のうち、同じ島に入るかどうかが、2つの囲み方で違うものの割合 */
+    const differ=(cell,a,b)=>{const p=split(a).id,q=split(b).id,e=all.filter(i=>cell[i]===1);let n=0,m=0;e.forEach((i,x)=>e.slice(0,x).forEach(j=>{n++;m+=(p[i]===p[j])!==(q[i]===q[j])}));return m/n};
+    /* 計算の誤差は端末ごとに違うので、点は丸めて比べる。毎日の問題は、だれが作っても同じになる */
+    const exact=v=>Math.round(v*1e6)/1e6;
+    /* 組分けの候補の多さ。8方向で隣り合う敵兵は1つのかたまりとし、航路や岩で分かれた区画ごとに、かたまりを組に分ける方法の数（ベル数）をかけ合わせる */
+    const BELL=[1,1,2,5,15,52,203,877,4140,21147,115975,678570,4213597,27644437,190899322,1382958545].map(Math.log2);
+    const flood=(ok,near)=>{const id=new Int8Array(N).fill(-1);let n=0;for(const i of all)if(ok(i)&&id[i]<0){const t=[i];id[i]=n;for(const j of t)for(const k of near[j])if(ok(k)&&id[k]<0){id[k]=n;t.push(k)}n++}return id};
+    const vague=cell=>{const area=flood(i=>cell[i]<2,nb),lump=flood(i=>cell[i]===1,round),seen=new Set(),n=[];for(const i of all)if(lump[i]>=0&&!seen.has(lump[i])){seen.add(lump[i]);n[area[i]]=(n[area[i]]||0)+1}return n.reduce((a,k)=>a+BELL[Math.min(k,15)],0)};
+    const GIVE=5,GIVES=8,RIVAL=12;                         // 譲り合った長さ1ごと、譲った島1つごと、惜しい形の点
+    /* 調べて点をつける。使えない問題や、点が least に届かない問題なら null。重いものほど後で調べ、見込みがなければ途中でやめる */
+    function judge(b,to,least=-FAR){
+      // near(x)：長さが x くらいだと見込める時の、探し始めの長さ。1回目で x まで調べる
+      const near=x=>x-STEP,old=b.s;
+      const go=(o,cell=b.cell)=>solve(W,H,cell,b.near,o),foe=all.filter(i=>b.cell[i]===1),rock=all.filter(i=>b.cell[i]===2),guess=vague(b.cell);if(guess<L.vague[0])return null;
+      const n=go({dock:false,from:old?near(b.n.len):0,to:to-2});if(!n.len)return null;                     // 敵兵の数だけ接する決まりを忘れた、いちばん短い囲み方
+      const s=go({from:old?Math.max(n.len,near(to-2)):n.len,to});if(!s.len||s.len===n.len&&!L.soft||s.few!==K||s.isles.length!==K||s.man<base||jump&&!s.skip)return null;
+      const twist=differ(b.cell,s.land,n.land);if(!twist&&!L.soft)return null;             // 組分けは見た目どおりではいけない
+      const blank=all.filter(i=>!b.cell[i]&&round[i].every(j=>!b.cell[j])).length,hug=b.path.filter(edge).length-2,isles=split(s.land).isles;
+      let v=.6*Math.min(10,s.len-n.len)-3*Math.log2(s.ways)-.6*blank-.35*hug+2.5*Math.min(guess,L.vague[1])+s.isles.reduce((n,q)=>n+taste[q[0]]-Math.max(0,q[0]-8),0)+8*twist+5*(twist>0);
+      if(v+30.5+GIVE*12+GIVES*K+RIVAL+3*rock.length<=least)return null;
+      // 島ごとに、ほかの島がなければ、同じ敵兵をどれだけ短く囲めたか。give 島どうしが譲り合った長さ、d 縮めただけの形より長い分
+      const each=isles.map(t=>{const cell=b.cell.map((v,i)=>v===1&&!t.includes(i)?2:v),len=t.reduce((n,i)=>n+line(i,j=>s.land[j]),0);
+        return{t:Math.min(...t.map(i=>b.near[i])),give:len-go({one:true,to:len},cell).len,d:len-go({free:true,one:true,to:len},cell).len}}).sort((p,q)=>p.t-q.t),give=each.map(o=>o.give),d=each.map(o=>o.d);
+      v+=GIVE*Math.min(12,give.reduce((a,b)=>a+b,0))+GIVES*give.filter(v=>v).length+14*d.filter(v=>v).length/K+3*(d[0]>0)+3*(d.at(-1)>0);
+      if(v+10.5+RIVAL+3*rock.length<=least)return null;
+      const f=go({free:true,to:n.len}),turn=differ(b.cell,s.land,f.land);v+=8*turn;
+      if(go({rise:false,from:near(s.len-2),to:s.len-2}).len)v+=2.5;
+      if(v+RIVAL+3*rock.length<=least)return null;
+      // 岩の働き：なくすと、もっと短い囲み方ができるなら 2、同じ長さの別の囲み方ができるなら 1、何も変わらなければ 0
+      const job=rock.map(i=>{const c=b.cell.slice();c[i]=0;const t=go({from:near(s.len-2),to:s.len},c);return t.len<s.len?2:t.ways>s.ways?1:0});
+      v+=job.reduce((n,j)=>n+[-2,.5,3][j],0);
+      if(v+RIVAL<=least)return null;
+      // 惜しい形：組分けが違うのに、線の長さのほかは全ての決まりを守れる囲み方が、答えよりどれだけ長いか
+      const o=go({other:s.land,from:s.len,to:s.len+4}),rival=o.len?o.len-s.len:FAR;
+      if(rival)v+=rival<3?RIVAL:rival<5?RIVAL*.6:0;
+      v=exact(v);return v>least?{...b,s,n,f,d,guess,give,rival,twist,turn,foe,rock,job,v}:null}
+    /* 自然な囲み方が通るマスに岩を置いて、その囲み方を塞ぐ */
+    const wall=b=>{const cell=b.cell.slice(),o=all.filter(i=>!cell[i]&&(b.s.land[i]||b.n.land[i]||b.f.land[i]));if(!o.length)return null;cell[pick(o)]=2;return cell};
+
+    /* 作りたい問題の型を決める。K 島の数、jump 敵兵の数が2、3、4のように1つずつ増える並びを避けるか、base 先頭の島の敵兵の下限、taste 好む数。
+       GOAL 島ごとの敵兵の数の組。合計は島の数によらず同じくらいにして、敵兵の数から島の数を読めないようにする */
+    let K,jump,base,taste,GOAL;
+    function deal(){
+      K=pick(L.k);jump=K>1&&rnd()<.8;base=rnd()<.35?3:2;taste=Array.from({length:32},()=>rnd()*5);GOAL=[];
+      const fill=(o,from)=>{if(o.length<K){for(let v=from;v<11;v++)fill([...o,v],v+1);return}
+        const n=o.reduce((a,b)=>a+b);if(n>=L.foe[0]&&n<=L.foe[1]&&!(jump&&o.every((v,q)=>!q||v===o[q-1]+1)))GOAL.push(o)};
+      fill([],base);if(!GOAL.length)fill([],base=2)}
+    /* でたらめに作った中から良いものを4つ選び、敵兵や岩を1つずつ動かして、良くなる方へ進める。しばらく進めた所で、いちばん良いものだけに絞る */
+    function search(){
+      const w0=work;let top=[];
+      while(work<w0+L.work*.2||!top.length){work+=150;const b=plan(),j=b&&judge(b,b.len);if(j)top=[...top,j].sort((a,b)=>b.v-a.v).slice(0,4)}
+      const climb=(b,most)=>{for(const end=work+L.work*most;work<end;){
+        const x=rnd(),more=b.rock.length<L.rock;let cell=x<.5?wall(b):b.cell.slice();if(!cell)continue;
+        if(x<.5){if(!more||x<.15&&b.rock.length){const worst=Math.min(...b.job);cell[pick(b.rock.filter((_,q)=>b.job[q]===worst))]=0}}
+        else{const i=pick(b.foe),by=round[i].filter(j=>!cell[j]),j=by.length&&rnd()<.6?pick(by):pick(all.filter(i=>!cell[i]));if(x<.93)cell[i]=0;if(x<.97)cell[j]=1;else cell[i]=0}
+        b=judge({...b,cell},b.s.len+(x<.5?4:2),b.v)||b}
+        return b};
+      let best=climb(top.map(b=>climb(b,.4/top.length)).sort((a,b)=>b.v-a.v)[0],.4);
+      // 仕上げ：答えの島が通るマスに岩を試し、いちばん良くなる所に足していく
+      while(best.rock.length<L.rock){let t=null;
+        const o=all.filter(i=>!best.cell[i]&&best.s.land[i]);
+        for(let q=0;q<10&&o.length;q++){const i=o.splice(ri(o.length),1)[0],cell=best.cell.slice();cell[i]=2;t=judge({...best,cell},best.s.len+6,(t||best).v)||t}
+        if(!t)break;best=t}
+      // 働いていない岩を取りのぞく
+      for(let q;(q=best.job.indexOf(0))>=0;){const cell=best.cell.slice();cell[best.rock[q]]=0;const t=judge({...best,cell},best.s.len);if(!t)break;best=t}
+      return best}
+    // 島どうしが十分に譲り合い、縮めただけの島が少ない（3島までなら0、4島なら1まで）問題ができるまで、型を決め直しながら3回まで探す
+    work=0;let best=null;
+    for(let q=0;q<3;q++){deal();const b=search();if(!best||b.v>best.v)best=b;if(best.give.reduce((a,b)=>a+b,0)>=L.give&&best.d.filter(v=>!v).length<Math.max(1,best.d.length-2))break}
+    const{cell,path,s}=best;
+    return{lv,W,H,cell:[...cell].map(v=>v===3?0:v).join(''),path,len:s.len,info:{ways:s.ways,few:s.few,free:best.f.len,plain:best.n.len,twist:best.twist,turn:best.turn,slack:best.d,give:best.give,guess:best.guess,rival:best.rival,job:best.job,isles:s.isles,land:[...s.land].join(''),v:best.v}}}
+
+  return{make,solve};
+}
+const $=i=>document.getElementById(i),qa=(q,r=document)=>[...r.querySelectorAll(q)],clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),range=n=>Array.from({length:n},(_,i)=>i);
+
+/* ---------- アイコン ---------- */
+const MAN='<circle class="f" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4" style="fill:var(--ground);stroke:none"/>';
+const IC={x:'<path d="M5 5l14 14M19 5 5 19"/>',check:'<path d="M3 12l6 6L21 6"/>',home:'<path d="M2 12 12 3l10 9M5.5 9.5V21h13V9.5"/><path class="f" d="M10 14h4v7h-4z"/>',
+  how:'<path d="M3 3h18v18H3zM9 10V7.5h6V11l-3 1.5V14"/><path class="f" d="M11 15.5h2v2h-2z"/>',gear:'<path d="M2 7h11M19 7h3M2 17h3M11 17h11M13 4h6v6h-6zM5 14h6v6H5z"/>',clock:'<path d="M3 3h18v18H3zM12 7v5h4.5"/>',
+  eye:'<path d="M2 12 8 6h8l6 6-6 6H8z"/><path class="f" d="M9.5 9.5h5v5h-5z"/>',wipe:'<path d="M3 6h18M9 6V3h6v3M5.5 6v15h13V6M10 10v7M14 10v7"/>',undo:'<path d="M9 4 4 9l5 5M4 9h16v10H9"/>',redo:'<path d="M15 4l5 5-5 5M20 9H4v10h11"/>',
+  sound:'<path class="f" d="M3 9h4l6-5v16l-6-5H3z"/><path d="M16 9v6M20 6v12"/>',music:'<path d="M9 18V4h11v12M9 8h11"/><path class="f" d="M4 16h5v5H4zM15 14h5v5h-5z"/>',motion:'<path d="M12 6h9v12h-9zM2 7h6M4 12h4M2 17h6"/>',
+  skip:'<path d="M4 4l8 8-8 8M12 4l8 8-8 8"/>',log:'<path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"/><path class="f" d="M7 13h4v4H7z"/>',prev:'<path d="M15 4l-8 8 8 8"/>',next:'<path d="M9 4l8 8-8 8"/>',
+  man:MAN,pier:'<path d="M2 6h20M2 20h20"/><path class="f" d="M6 6h12l-6 8z"/>',hall:'<path d="M2.5 14 14 2M21.5 14 10 2M5 12v9h14v-9"/><path class="f" d="M10 15h4v6h-4z"/>',streak:'<path d="M4 13l8-8 8 8M4 20l8-8 8 8"/>',sail:'<path class="f" d="M2 14h20l-4 7H6z"/><path d="M7 11V4h10v7M12 4v7"/>',peak:'<path d="M2 21 9 6l4 8 3-5 6 12z"/><path class="f" d="M9 6l2.4 4.8L9 13l-2-2.8z"/>',crown:'<path d="M3 20V6l5 5 4-7 4 7 5-5v14z"/>'};
+const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const men=n=>`<span class="men">${range(n).map(()=>`<svg viewBox="2 2 20 20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><circle cx="12" cy="12" r="3.4" fill="var(--panel)"/></svg>`).join('')}</span>`;
+const NAME=['上級','超級','極級'];
+
+/* ---------- 盤面 ----------
+   線は、点 v から右へ伸びる辺 2v と、下へ伸びる辺 2v+1 で表す。点は横に W+1 個ずつ並ぶ */
+const DIR=[[1,0],[-1,0],[0,1],[0,-1]];
+function board(p){
+  if(p.b)return p.b;
+  const{W,H,path}=p,V=W+1,N=W*H,cell=[...p.cell].map(Number),near=Array(N).fill(99);
+  for(const i of path)cell[i]=3;
+  const at=(x,y)=>x>=0&&y>=0&&x<W&&y<H?y*W+x:-1;
+  path.forEach((i,t)=>{for(const[a,b]of DIR){const j=at(i%W+a,(i/W|0)+b);if(j>=0&&cell[j]!==3)near[j]=Math.min(near[j],t)}});
+  /* 点 v から w の向きの隣の点と、その間の辺 */
+  const step=(v,w)=>{const x=v%V+DIR[w][0],y=(v/V|0)+DIR[w][1];return x>=0&&y>=0&&x<=W&&y<=H?y*V+x:-1};
+  const edge=(a,b)=>Math.abs(a-b)===1?2*Math.min(a,b):2*Math.min(a,b)+1,ends=e=>[e>>1,(e>>1)+(e&1?V:1)];
+  const sides=e=>{const v=e>>1,x=v%V,y=v/V|0;return e&1?[at(x-1,y),at(x,y)]:[at(x,y-1),at(x,y)]};
+  /* 航路を横切る線は引けない */
+  const shut=e=>sides(e).every(i=>i<0||cell[i]===3);
+  const b={W,H,V,N,cell,near,path,len:p.len,at,step,edge,ends,sides,shut,foes:range(N).filter(i=>cell[i]===1)};
+  Object.defineProperty(p,'b',{value:b});return b}
+/* 輪の中のマス：横に見ていき、縦の線を越えるたびに内と外が入れ替わる */
+const inside=(b,E)=>{const o=[];for(let y=0;y<b.H;y++){let on=false;for(let x=0;x<b.W;x++){if(E.has(2*(y*b.V+x)+1))on=!on;if(on)o.push(y*b.W+x)}}return o};
+/* マスの集まりを囲む線 */
+const around=(b,cells)=>{const on=new Set(cells),o=[];for(let e=0;e<2*b.V*(b.H+1);e++){const[p,q]=b.sides(e),[,v]=b.ends(e);if(v%b.V<(e>>1)%b.V)continue;if(on.has(p)!==on.has(q))o.push(e)}return o};
+const links=(b,E)=>{const o=new Map();for(const e of E)for(const v of b.ends(e))o.has(v)?o.get(v).push(e):o.set(v,[e]);return o};
+
+/* 引いた線を調べる。輪は島になり、航路に着く順に並べる */
+function survey(b,E){
+  const L=links(b,E),seen=new Set(),isles=[],loose=[],knots=[...L].filter(([,a])=>a.length>2).map(([v])=>v),cover=new Map();
+  for(const v0 of L.keys()){if(seen.has(v0))continue;
+    const vs=[v0],es=new Set();seen.add(v0);
+    for(const v of vs)for(const e of L.get(v)){es.add(e);for(const q of b.ends(e))if(!seen.has(q)){seen.add(q);vs.push(q)}}
+    if(!vs.every(v=>L.get(v).length===2)){loose.push(...es);continue}
+    const cells=inside(b,es),k=isles.length;for(const i of cells)cover.has(i)?cover.get(i).push(k):cover.set(i,[k]);
+    isles.push({edges:es,cells,piers:[...es].filter(e=>b.sides(e).some(i=>b.cell[i]===3)),men:cells.filter(i=>b.cell[i]===1).length,rocks:cells.filter(i=>b.cell[i]===2),when:Math.min(...cells.map(i=>b.near[i])),ok:!cells.some(i=>b.cell[i]>1)})}
+  for(const a of cover.values())if(a.length>1)for(const k of a)isles[k].ok=false;                 // 島の中の島
+  for(const o of isles)if(!o.men||o.when===99)o.ok=false;
+  const chain=isles.filter(o=>o.ok).sort((p,q)=>p.when-q.when),rise=chain.slice(1).map((q,i)=>{const p=chain[i],sail=p.when<q.when;return{sail,men:sail&&p.men<q.men}});
+  // 船が同時に2つの島に接する、航路のマス
+  const own=new Map(chain.flatMap((o,k)=>o.cells.map(i=>[i,k]))),clash=b.path.filter(i=>new Set(DIR.map(([x,y])=>own.get(b.at(i%b.W+x,(i/b.W|0)+y))).filter(k=>k!==undefined)).size>1);
+  const held=new Set(chain.flatMap(o=>o.cells.filter(i=>b.cell[i]===1)));
+  return{isles,loose,knots,chain,rise,clash,held,used:E.size,done:E.size===b.len&&!loose.length&&!clash.length&&isles.every(o=>o.ok)&&held.size===b.foes.length&&chain.every(o=>o.men===o.piers.length)&&rise.every(r=>r.men)}}
+
+/* ---------- 線を引く ----------
+   線は、ほかの線に着いたら止まる。島の線の2点を結ぶと島の形が変わり、2つの島を2本で結ぶと1つの島になる */
+function draw(b,E,P,cut){
+  const o=new Set(E);for(let i=1;i<P.length;i++)cut?o.delete(b.edge(P[i-1],P[i])):o.add(b.edge(P[i-1],P[i]));
+  if(cut||P.length<2)return o;
+  const L=links(b,o),vs=[P[0]],on=new Set(vs);for(const v of vs)for(const e of L.get(v))for(const q of b.ends(e))if(!on.has(q)){on.add(q);vs.push(q)}
+  const knot=vs.filter(v=>L.get(v).length===3);
+  if(vs.some(v=>L.get(v).length===1||L.get(v).length>3)||knot.length!==2&&knot.length!==4)return o;
+  // 分かれ目から分かれ目までの道
+  const ways=[];for(const v0 of knot)for(const e0 of L.get(v0)){let v=v0,e=e0;const w=[];for(;;){w.push(e);v=b.ends(e).find(q=>q!==v);if(knot.includes(v))break;e=L.get(v).find(f=>f!==e)}
+    if(v0<v)ways.push({a:v0,z:v,w})}
+  const pairs=ways.flatMap((p,i)=>ways.slice(i+1).filter(q=>p.a===q.a&&p.z===q.z).map(q=>[p,q])),room=(...w)=>inside(b,new Set(w.flatMap(p=>p.w)));
+  if(knot.length===2){                                                            // 敵兵の少ない方、同じなら狭い方を消す
+    if(ways.length!==3)return o;
+    const now=ways.find(p=>p.w.includes(b.edge(P[0],P[1]))),old=ways.filter(p=>p!==now).map(p=>{const c=room(now,p);return{p,n:c.filter(i=>b.cell[i]===1).length*100+c.length}}).sort((p,q)=>p.n-q.n);
+    for(const e of old[0].p.w)o.delete(e);
+  }else if(ways.length===6&&pairs.length===2){
+    const link=ways.filter(p=>!pairs.flat().includes(p));let best=null;
+    for(const p of pairs[0])for(const q of pairs[1]){const n=room(p,q,...link).length;if(!best||n>best.n)best={n,keep:[p,q]}}
+    for(const p of pairs.flat())if(!best.keep.includes(p))for(const e of p.w)o.delete(e)}
+  return o}
+
+/* ---------- 盤面の絵 ---------- */
+const poly=(x,y,u,pts)=>pts.map(([a,b],i)=>`${i?'L':'M'}${+(x+a*u).toFixed(1)} ${+(y+b*u).toFixed(1)}`).join('');
+const TURN={'1,0':0,'0,1':90,'-1,0':180,'0,-1':270};
+/* 山形は、曲がり角に重ならないよう、マスとマスの間に置く。船と館のそばでは、少し離す */
+const CHEV=[[-.07,-.15],[.08,0],[-.07,.15]],lean=(t,n,bare)=>bare?.5:!t?.68:t===n-1?.4:.5;
+const shipAt=(x,y,u)=>`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${u.toFixed(2)})`;
+const SHIP='<path class="back" d="M-.23-.38h.46l.03.39v.07h-.52v-.07z"/><path class="hull" d="M-.46-.1h.1l.1.18h.52l.1-.18h.1L.32.32h-.64zM-.23-.38h.13V.01h-.16zM-.065-.38h.13V.01h-.13zM.1-.38h.13l.03.39H.1z"/>';
+const shield=(x,y,r,on)=>`<circle class="man${on?' in':''}" cx="${x}" cy="${y}" r="${r.toFixed(1)}"/><circle class="boss" cx="${x}" cy="${y}" r="${(r*.36).toFixed(1)}"/>`;
+const hall=(x,y,u)=>`<path class="hall" d="${poly(x,y,u,[[-.24,.3],[-.24,-.02],[0,-.26],[.24,-.02],[.24,.3]])}z${poly(x,y,u,[[-.36,.1],[.07,-.33]])}${poly(x,y,u,[[.36,.1],[-.07,-.33]])}"/><path class="gate" d="${poly(x,y,u,[[-.08,.3],[-.08,.06],[.08,.06],[.08,.3]])}z"/>`;
+/* 盤面 b を、マスの大きさ u で描くための寸法と線 */
+function pen(b,u){
+  const X=x=>EDGE+x*u,cx=i=>X(i%b.W+.5),cy=i=>X((i/b.W|0)+.5);
+  const line=es=>[...es].map(e=>{const v=e>>1;return`M${X(v%b.V)} ${X(v/b.V|0)}${e&1?'v':'h'}${u}`}).join('');
+  const ring=es=>{const L=links(b,es);let e=es.values().next().value,v=b.ends(e)[0];const v0=v;let d='';do{d+=`${d?'L':'M'}${X(v%b.V)} ${X(v/b.V|0)}`;v=b.ends(e).find(q=>q!==v);e=L.get(v).find(f=>f!==e)}while(v!==v0);return d+'z'};
+  return{X,cx,cy,line,ring}}
+const EDGE=4;
+/* 引いた線で変わる絵のうち、航路より下に来る島の面と、船が同時に2つの島に接しているマス */
+const lands=(b,S,u,won)=>{const{X,ring}=pen(b,u);
+  return S.isles.map(q=>{const k=S.chain.indexOf(q);return`<path class="land${q.ok?'':' bad'}${won?' took':''}" ${k<0?'':`data-k="${k}"`} d="${ring(q.edges)}"/>`}).join('')+S.clash.map(i=>`<rect class="clash" x="${X(i%b.W)}" y="${X(i/b.W|0)}" width="${u}" height="${u}"/>`).join('')};
+/* 航路より上に来る、岩、敵兵、線、桟橋、印、キーボードの位置 */
+function marks(b,S,u,won,memo,cur){
+  const{X,cx,cy,line,ring}=pen(b,u),o=[],hit=new Set(S.isles.flatMap(q=>q.rocks)),own=new Map(S.chain.flatMap((q,k)=>q.cells.map(i=>[i,k])));
+  b.cell.forEach((v,i)=>{const x=cx(i),y=cy(i);
+    if(v===2)o.push(`<path class="rock${hit.has(i)?' hit':''}" d="${poly(x,y,u,[[-.3,.24],[-.22,-.1],[.02,-.28],[.2,-.12],[.3,.24]])}z"/><path class="crag" d="${poly(x,y,u,[[.02,-.28],[-.03,.02],[.1,.24]])}"/>`);
+    if(v===1)o.push(`<g class="${won?'took':''}" ${own.has(i)?`data-k="${own.get(i)}"`:''}>${shield(x,y,u*.27,S.held.has(i))}</g>`)});
+  o.push(`<g class="edges" stroke-width="${clamp(u*.095,3,6)}">${S.loose.length?`<path class="edge" d="${line(S.loose)}"/>`:''}${S.isles.map(q=>`<path class="edge ${q.ok?'ok':'bad'}" d="${ring(q.edges)}"/>`).join('')}</g>`);
+  // 航路に接する辺ごとに桟橋を描く。敵兵の数と合わない間は、色を変える
+  for(const q of S.chain)for(const e of q.piers){const[p,j]=b.sides(e),i=b.cell[p]===3?p:j,w=e&1?i===p?0:180:i===p?90:270;
+    o.push(`<path class="pier${q.men===q.piers.length?'':' off'}" transform="rotate(${w} ${cx(i)} ${cy(i)})" d="${poly(cx(i),cy(i),u,[[.5,-.2],[.5,.2],[.3,0]])}z"/>`)}
+  for(const[i,v]of memo)if(!own.has(i))o.push(v===1?`<path class="memo" d="${poly(cx(i),cy(i),u,[[-.1,-.1],[.1,.1]])}${poly(cx(i),cy(i),u,[[.1,-.1],[-.1,.1]])}"/>`:`<path class="memo in" d="${poly(cx(i),cy(i),u,[[-.1,-.1],[.1,-.1],[.1,.1],[-.1,.1]])}z"/>`);
+  for(const v of S.knots)o.push(`<path class="knot" d="${poly(X(v%b.V),X(v/b.V|0),u,[[0,-.15],[.15,0],[0,.15],[-.15,0]])}z"/>`);
+  if(cur>=0)o.push(`<rect class="cur" x="${X(cur%b.V)-u*.17}" y="${X(cur/b.V|0)-u*.17}" width="${u*.34}" height="${u*.34}"/>`);
+  return o.join('')}
+/* 盤面の全体。S:引いた線を調べた結果 u:マスの大きさ won:解けた後の姿 memo:印 cur:キーボードの位置 bare:遊び方の図。船と館を描かない。
+   引いた線で変わる所は .low と .high にまとめ、線を引いている間はそこだけを描き直す */
+function chart(b,S,{u=40,won=false,memo=new Map(),cur=-1,bare=false}={}){
+  const{X,cx,cy}=pen(b,u),w=b.W*u,h=b.H*u,n=b.path.length,d=clamp(u*.05,1.5,2.5),frame=c=>`<rect class="${c}" x="${EDGE}" y="${EDGE}" width="${w}" height="${h}"/>`;
+  // 航路：マスの中央を通る直線と、向きを示す山形。遊び方の図では、盤面の端から端まで引く
+  const mid=b.path.map(i=>[cx(i),cy(i)]),dir=mid.slice(1).map(([x,y],t)=>[(x-mid[t][0])/u,(y-mid[t][1])/u].map(Math.round)),tip=([x,y],[a,c],v)=>[x+a*v*u,y+c*v*u],track=a=>a.map((p,i)=>`${i?'L':'M'}${p}`).join('');
+  const chevs=dir.map((g,t)=>{const[x,y]=tip(mid[t],g,lean(t,n-1,bare));return`<path class="chev${won?' past':''}" data-t="${t+1}" transform="rotate(${TURN[g]} ${x} ${y})" d="${poly(x,y,u,CHEV)}"/>`}).join('');
+  const z=b.path[n-1],q=won?z:b.path[0];
+  return`<svg class="map${won?' won':''}" width="${w+2*EDGE}" height="${h+2*EDGE}" viewBox="0 0 ${w+2*EDGE} ${h+2*EDGE}" aria-hidden="true">${frame('sea')}<g class="low">${lands(b,S,u,won)}</g>${frame('bank')}<path class="dot" d="${range(b.V*(b.H+1)).map(v=>`M${X(v%b.V)-d} ${X(v/b.V|0)-d}h${2*d}v${2*d}h${-2*d}z`).join('')}"/><path class="track" d="${track(bare?[tip(mid[0],dir[0],-.5),...mid,tip(mid[n-1],dir[n-2],.5)]:mid)}"/>`
+    +(bare?'':`<path class="track past trail" pathLength="${n-1}" stroke-dasharray="${won?n:0} ${n}" d="${track(mid)}"/>`)+chevs+`<g class="high">${marks(b,S,u,won,memo,cur)}</g>`
+    +(bare?'':`${won?'':`<g class="end">${hall(cx(z),cy(z),u)}</g>`}<g class="ship" transform="${shipAt(cx(q),cy(q),u)}">${SHIP}</g>`)+'</svg>'}
+/* 島の並び。上の段は敵兵の数で、間の山形は「増えていく」を守れているか。下の段は航路に接する辺の数で、上の数と等しければよい */
+const sign=(c,d)=>`<svg class="lt ${c}" viewBox="0 0 14 16"><path d="${d}"/>${c==='ng'?'<path d="M2 15 12 1"/>':''}</svg>`;
+function chainRows({chain,rise},n=5){
+  const line=(i,f)=>`<div>${i}${range(n).map(f).join('')}</div>`,num=k=>i=>`<span>${chain[i]?k(chain[i]):''}</span>`,men=num(o=>o.men),side=num(o=>o.piers.length);
+  return line(ico('man'),i=>men(i)+(i<n-1?sign(!rise[i]?'':rise[i].men?'ok':'ng',rise[i]&&!rise[i].sail?'M1 5h12M1 11h12':'M12 2 3 8l9 6'):'<i></i>'))
+    +`<div class="eq"><i></i>${range(n).map(i=>sign(!chain[i]?'':chain[i].men===chain[i].piers.length?'ok':'ng','M4 2v12M10 2v12')+'<i></i>').join('')}</div>`
+    +line(ico('pier'),i=>side(i)+'<i></i>')}
+const ropeBar=(left,len)=>{const k=clamp(left/len,0,1)*100;return`<path d="M0 8H100" pathLength="1" vector-effect="non-scaling-stroke" stroke="var(--faint)" stroke-width="2"/>${left>0?`<path d="M0 8H${k}" vector-effect="non-scaling-stroke" stroke="var(--key)" stroke-width="6"/>`:left<0?'<path d="M0 8H100" vector-effect="non-scaling-stroke" stroke="var(--ink)" stroke-width="6" stroke-dasharray="6 6"/>':''}`};
+
+/* ---------- 問題の番号 ----------
+   ステージは番号が問題の種で、だれが遊んでも同じ盤面になる。はじめの100問は READY に入れてあり、その先は番号から作る。
+   10問を1つの航海とし、難しさに波をつける。航海の終わりが難所（peak）で、次の航海はやさしめに始まる。
+   字は盤面の種類：a 4×5、b 5×6、c 6×7（上級）、d 7×9（超級）、e 8×10（極級）、E 8×10の難所。D は超級の難所 */
+const SIZE=[[6,7],[7,9],[8,10],[4,5],[5,6],[8,10]],LEG=['aabbcbcccD','bccdccdcdD','cddcddcddE','cddeddeddE','cdeddededE'];
+const course=n=>{const c=LEG[Math.min(LEG.length-1,(n-1)/10|0)][(n-1)%10];return{lv:c==='D'?1:'cdeabE'.indexOf(c),peak:n%10===0}};
+const hash=t=>{let h=0x811C9DC5;for(const c of'valhalla'+t)h=Math.imul(h^c.charCodeAt(0),0x01000193);return h|0},stageSeed=n=>hash('/'+n);
+/* 毎日の1問は、FIRST から始まる。月火が上級、水木金が超級、土日が極級 */
+const FIRST='2026-12-01',date=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)},dayLevel=k=>[2,0,0,1,1,1,2][date(k).getDay()],daySeed=hash,dayNo=k=>Math.round((date(k)-date(FIRST))/864e5);
+
+/* ---------- 記録 ----------
+   cfg 設定、runs 途中の問題、stock 先に作った問題、days 解いた毎日の問題（時間と、その日のうちに解いたか）、read 遊び方を見たか
+   done 解いたステージと、いちばん早い時間（秒）、far 開いた中でいちばん先のステージ、last 最後に開いたステージ */
+const KEY='valhalla.v1',stamp=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,today=()=>stamp(new Date());
+let s={v:1,cfg:{snd:1,bgm:1,mov:1},runs:{},stock:{},done:{},far:0,last:0,days:{},read:0};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.v===1)s={...s,...d,cfg:{...s.cfg,...d.cfg}}}catch{}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+/* 解いていないステージを SPARE 個まで残して、先へ進める。難所は数えない。だから、行けるのは「手前に残したものが SPARE 個以下」のステージ */
+const SPARE=3,LEFT=n=>range(n-1).map(i=>i+1).filter(m=>!s.done[m]&&!course(m).peak),can=n=>n>0&&LEFT(n).length<=SPARE;
+/* n より先で、解いていない、行けるステージ。なければ 0 */
+const nextOf=n=>{let m=n+1;while(s.done[m])m++;return can(m)?m:0};
+/* いま挑むステージ */
+const now=()=>s.last&&!s.done[s.last]?s.last:nextOf(s.last)||nextOf(0),stage=k=>k[0]==='s'?+k.slice(1):0;
+const levelOf=k=>stage(k)?course(stage(k)).lv:dayLevel(k.slice(1));
+/* その日のうちに解いた日が、何日続いているか */
+const streak=()=>{const d=new Date();let n=0;if(!s.days[stamp(d)]?.[1])d.setDate(d.getDate()-1);while(s.days[stamp(d)]?.[1]){n++;d.setDate(d.getDate()-1)}return n};
+const clock=t=>{t=Math.round(t);const h=t/3600|0,m=(t/60|0)%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(t%60).padStart(2,'0')};
+
+/* ---------- 問題を用意する ----------
+   良い問題を探すには、広い盤面だと数十秒かかる。はじめの100問と、FIRST から1年あまりの毎日の問題は READY に入れてあり、その後は次に行けるステージを画面の裏で先に作っておく。
+   READY の問題は、マスの並び、航路の始まりのマス、航路の向き（0〜3 が DIR の順）、線の長さを空白でつないだもの。毎日の問題は、番号から作っても同じものになる。
+   問題の名前は s12 がステージ12、d2026-12-26 が毎日の1問 */
+const orders=[],waits={};let smith=null,busy=null;
+const unpack=(t,lv)=>{const[cell,at,way,len]=t.split(' '),[W,H]=SIZE[lv],path=[+at];for(const w of way)path.push(path.at(-1)+DIR[w][0]+DIR[w][1]*W);return{lv,W,H,cell,path,len:+len}};
+const packed=k=>stage(k)?READY.r[stage(k)-1]:READY.d[dayNo(k.slice(1))];
+/* すぐに遊べる問題 */
+function fetchReady(k){if(s.stock[k]){const p=s.stock[k];delete s.stock[k];return p}const t=packed(k);return t&&unpack(t,levelOf(k))}
+const tool=()=>{if(!smith){smith=new Worker(URL.createObjectURL(new Blob([`const F=(${forge})();onmessage=e=>postMessage(F.make(...e.data))`],{type:'text/javascript'})));smith.onmessage=e=>made(e.data)}return smith};
+function made(p){const k=busy.k;busy=null;const{lv,W,H,cell,path,len}=p;s.stock[k]={lv,W,H,cell,path,len};store();waits[k]?.();delete waits[k];turnOn()}
+function turnOn(){if(busy||!orders.length)return;busy=orders.shift();tool().postMessage(busy.job)}
+function order(k,first){if(s.stock[k]||busy?.k===k||packed(k))return;
+  if(first&&busy){smith.terminate();smith=null;orders.unshift(busy);busy=null}      // 待っている人がいる問題を先に作る
+  const i=orders.findIndex(o=>o.k===k),o=i<0?{k,job:[stage(k)?stageSeed(stage(k)):daySeed(k.slice(1)),levelOf(k)]}:orders.splice(i,1)[0];first?orders.unshift(o):orders.push(o);turnOn()}
+/* これから行けるステージと、その2つ先まで、今日の問題を用意しておく */
+function ahead(){const d='d'+today(),o=[];for(let m=nextOf(0),more=2;m&&(can(m)||more--);m++)if(!s.done[m])o.push('s'+m);
+  o.splice(2,0,d);for(const k of o)if(!s.runs[k]&&(k!==d||!s.days[today()]))order(k);
+  for(const k in s.stock)if(k[0]==='d'?k!==d:s.done[stage(k)])delete s.stock[k]}
+
+/* ---------- 音 ---------- */
+let ac,song=false,tape=null,buf=null;const bank={};
+const wake=()=>{if(!s.cfg.snd&&!s.cfg.bgm)return false;try{if(!ac){if(navigator.audioSession)navigator.audioSession.type='ambient';ac=new AudioContext()}if(ac.state!=='running')ac.resume().catch(()=>{});return true}catch{return false}};
+try{const oc=new OfflineAudioContext(1,1,44100);for(const k in SE)oc.decodeAudioData(Uint8Array.from(atob(SE[k]),c=>c.charCodeAt(0)).buffer).then(b=>{bank[k]=[b,Math.max(0,b.getChannelData(0).findIndex(v=>Math.abs(v)>.003))/b.sampleRate]}).catch(()=>{})}catch{}
+const cue=(n,rate=1)=>{if(!s.cfg.snd||!wake()||!bank[n])return;const o=ac.createBufferSource();o.buffer=bank[n][0];o.playbackRate.value=rate;o.connect(ac.destination);o.start(0,bank[n][1])};
+/* 音楽は盤面を開いている間だけ流す。[くり返しの頭, 終わり]（秒） */
+const LOOP=[48,96];
+function tune(on){on=on&&!!s.cfg.bgm;if(on===song)return;song=on;
+  if(!on){if(tape){const{g,o}=tape,n=ac.currentTime;tape=null;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+1.6);o.stop(n+1.7)}return}
+  (buf||=fetch('bgm/main.dat').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Uint8Array(b).map((v,i)=>v^[75,66,84,77][i%4]).buffer).then(b=>new OfflineAudioContext(2,1,24000).decodeAudioData(b))).then(b=>{if(!song||tape||!wake())return;
+    const g=ac.createGain(),o=ac.createBufferSource(),n=ac.currentTime;o.buffer=b;o.loop=true;[o.loopStart,o.loopEnd]=LOOP;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.5,n+3);o.connect(g).connect(ac.destination);o.start();tape={g,o}}).catch(()=>{buf=null;song=false})}
+
+/* ---------- 遊ぶ画面 ---------- */
+const sea=$('sea'),calm=matchMedia('(prefers-reduced-motion:reduce)'),still=()=>!s.cfg.mov||calm.matches,tell=m=>$('say').textContent=m;
+let mode='home',key='',run=null,b=null,E=new Set(),memo=new Map(),S=null,past=[],next=[],drag=null,cur=-1,kbd=false,U=40,shown='',sailing=null,over=false,mark=0;
+const btn=Object.fromEntries(qa('#low button').map(b=>[b.dataset.a,b]));
+const lap=on=>{if(mark&&run&&!over){run.time+=(performance.now()-mark)/1e3}mark=on&&!over?performance.now():0};
+const keep=()=>{if(!run||over)return;lap(!!mark);run.E=[...E];run.memo=[...memo];store()};
+function paint(T=S){
+  if(!b)return;
+  // 大きさは、文字を書きかえる前に読む。後で読むと、並べ直しが余分に起きる
+  const w=sea.clientWidth,h=sea.clientHeight,won=over&&!sailing,at=kbd&&document.activeElement===sea?cur:-1;U=Math.max(16,Math.floor(Math.min((w-24)/b.W,(h-24)/b.H,100)));hud(T);
+  const same=[key,b.len,b.cell.join(''),w,h,won].join();
+  if(same===shown&&sea.querySelector('.low')){sea.querySelector('.low').innerHTML=lands(b,T,U,won);sea.querySelector('.high').innerHTML=marks(b,T,U,won,memo,at);return}
+  shown=same;sea.innerHTML=chart(b,T,{u:U,won,memo,cur:at});
+  const m=sea.firstChild;m.style.left=Math.round((w-b.W*U)/2-EDGE)+'px';m.style.top=Math.round((h-b.H*U)/2-EDGE)+'px'}
+/* 中身が変わる時だけ書きかえる */
+const fill=(e,h)=>{if(e.was!==h)e.innerHTML=e.was=h};
+function hud(T){
+  const left=b.len-T.used;fill($('chain'),chainRows(T));$('chain').ariaLabel=T.chain.length?'島：'+T.chain.map(o=>`敵兵${o.men}、航路に接する辺${o.piers.length}`).join('、次に')+(T.clash.length?'。船が同時に2つの島に接している':''):'島はまだない';
+  $('rope').firstChild.textContent=String(left).replace('-','−');const g=$('rope').lastChild;g.setAttribute('viewBox','0 0 100 16');g.setAttribute('preserveAspectRatio','none');g.innerHTML=ropeBar(left,b.len);
+  $('rope').classList.toggle('over',left<0);$('rope').ariaLabel=`残りの線${left}`}
+const tools=()=>{const live=b&&!over;btn.undo.disabled=!live||!past.length;btn.redo.disabled=!live||!next.length;btn.wipe.disabled=!live||!E.size&&!memo.size;btn.skip.hidden=!stage(key);spare()};
+/* 飛ばすボタンの下に、あと何問残せるかを示す。難所は数えないので出さない */
+function spare(){const n=stage(key);if(!n)return;const left=SPARE-LEFT(s.far).length;btn.skip.innerHTML=ico('skip')+(course(n).peak?'':`<span class="spare">${range(SPARE).map(i=>`<i${i<left?' class="on"':''}></i>`).join('')}</span>`);
+  btn.skip.ariaLabel=btn.skip.title='次のステージへ'+(course(n).peak?'':`。あと${Math.max(0,left)}問残せる`)}
+const snap=()=>JSON.stringify([[...E],[...memo]]),back=q=>{const[a,c]=JSON.parse(q);E=new Set(a);memo=new Map(c)};
+/* 盤面が変わるたびに通る所 */
+function change(f){const was=snap();f();if(was===snap())return paint();past.push(was);if(past.length>500)past.shift();next=[];settle()}
+function settle(){S=survey(b,E);if(S.done)return win();paint();tools();keep()}
+const turn=(a,z)=>{if(!a.length||over||drag)return;z.push(snap());back(a.pop());cue('cut');settle()};
+
+/* 指の位置まで線を伸ばす */
+const corner=()=>{const r=sea.firstChild.getBoundingClientRect();return[r.left+EDGE,r.top+EDGE]},spot=(e,[x,y]=drag?.o||corner())=>[(e.clientX-x)/U,(e.clientY-y)/U];
+const degree=v=>range(4).filter(w=>{const q=b.step(v,w);return q>=0&&E.has(b.edge(v,q))}).length;
+function reach(){
+  const P=drag.P,[gx,gy]=drag.g;
+  for(let n=0;n<80;n++){
+    const v=P.at(-1),dx=gx-v%b.V,dy=gy-(v/b.V|0),ax=[[Math.abs(dx),dx>0?0:1],[Math.abs(dy),dy>0?2:3]].sort((p,q)=>q[0]-p[0]);let go=-1;
+    for(const[d,w]of ax){
+      if(d<.58)break;
+      const q=b.step(v,w);if(q<0)continue;
+      if(q===P.at(-2)){go=q;break}
+      const e=b.edge(v,q),old=E.has(e);
+      if(P.length>1&&(v===P[0]||!drag.cut&&degree(v)))continue;                   // ほかの線か、引き始めた点に着いたら止まる
+      if(b.shut(e)||P.length>1&&old!==drag.cut||P.includes(q)&&!(q===P[0]&&P.length>3))continue;
+      go=q;break}
+    if(go<0)break;
+    if(go===P.at(-2)){P.pop();continue}
+    if(P.length===1)drag.cut=E.has(b.edge(v,go));
+    P.push(go)}}
+/* 引きかけの線を描く */
+function pull(){const{P,cut,was}=drag,now=P.join();if(now===was)return;if(now.length>was.length)cue(cut?'cut':'line');drag.was=now;const F=draw(b,E,P,cut);paint(survey(b,F))}
+sea.addEventListener('pointerdown',e=>{
+  if(sailing){sailing.skip=true;return}
+  if(!b||over||e.button)return;
+  if(drag){drag=null;paint();return}                                              // 2本目の指が触れたら、引きかけの線をやめる
+  kbd=false;wake();const o=corner(),g=spot(e,o),v=clamp(Math.round(g[1]),0,b.H)*b.V+clamp(Math.round(g[0]),0,b.W);
+  if(g[0]<-.8||g[1]<-.8||g[0]>b.W+.8||g[1]>b.H+.8)return;
+  drag={id:e.pointerId,o,P:[v],was:String(v),cut:false,g,g0:g,q:[e.clientX,e.clientY],on:false};try{sea.setPointerCapture(e.pointerId)}catch{}});
+sea.addEventListener('pointermove',e=>{if(!drag)return point(e);if(e.pointerId!==drag.id)return;if(!drag.on&&Math.hypot(e.clientX-drag.q[0],e.clientY-drag.q[1])<8)return;drag.on=true;
+  for(const p of e.getCoalescedEvents?.()||[])drag.g=spot(p),reach();                 // 速く動かした時に、間引かれた通り道もたどる
+  drag.g=spot(e);reach();pull()});
+/* マウスを乗せた時に、引き始める点を示す */
+const point=e=>{if(e.pointerType!=='mouse'||!b||over||kbd)return;const[x,y]=spot(e).map(Math.round),m=sea.querySelector('.high');let c=m.querySelector('.cur');if(x<0||y<0||x>b.W||y>b.H)return c?.remove();
+  if(!c){c=document.createElementNS('http://www.w3.org/2000/svg','rect');c.setAttribute('class','cur');c.setAttribute('width',U*.34);c.setAttribute('height',U*.34);m.append(c)}c.setAttribute('x',EDGE+(x-.17)*U);c.setAttribute('y',EDGE+(y-.17)*U)};
+sea.addEventListener('pointerleave',()=>{if(!drag&&!kbd)sea.querySelector('.cur')?.remove()});
+const drop=e=>{const d=drag;if(!d||e.pointerId!==d.id)return;if(d.on&&e.type==='pointerup')d.g=spot(e),reach();drag=null;
+  if(e.type==='pointercancel')return paint();
+  if(d.P.length>1)return stroke(d.P,d.cut);
+  if(!d.on)touch(d.g0)};
+sea.addEventListener('pointerup',drop);sea.addEventListener('pointercancel',drop);sea.addEventListener('contextmenu',e=>e.preventDefault());
+for(const t of['gesturestart','dblclick'])document.addEventListener(t,e=>e.preventDefault());
+function stroke(P,cut){const n=S.chain.length;change(()=>E=draw(b,E,P,cut));if(!over&&!cut&&S.chain.length>n){cue('ring');tell(`島ができました。残りの線${b.len-E.size}`)}}
+/* 線を押すと、曲がり角から曲がり角までを消す。マスを押すと、×、■の順に印を置く */
+function touch([x,y]){
+  const near=Math.max(9/U,.17);let hit=-1,d=near;
+  for(const e of E){const v=e>>1,a=v%b.V,c=v/b.V|0,k=e&1?Math.hypot(x-a,y-clamp(y,c,c+1)):Math.hypot(x-clamp(x,a,a+1),y-c);if(k<d)d=k,hit=e}
+  if(hit>=0){cue('cut');const L=links(b,E),o=new Set([hit]);for(let[v,q]=b.ends(hit),f=0;f<2;f++){let c=f?q:v,e=hit;for(;;){const w=L.get(c);if(w.length!==2)break;const t=w.find(k=>k!==e);if((t&1)!==(hit&1)||o.has(t))break;o.add(t);e=t;c=b.ends(t).find(k=>k!==c)}}
+    return change(()=>o.forEach(e=>E.delete(e)))}
+  const i=b.at(Math.floor(x),Math.floor(y));if(i<0||b.cell[i]||S.chain.some(o=>o.cells.includes(i)))return;
+  note(i)}
+const note=i=>{const v=((memo.get(i)||0)+1)%3;cue('note',v?v===1?1:1.2:.8);change(()=>v?memo.set(i,v):memo.delete(i))};
+
+/* 別のステージへ移る。引きかけの問題はそのまま残る */
+function go(n){drag=null;if(mode==='play'){lap(false);keep()}start('s'+n)}
+/* 問題を開く。まだできていなければ、できるまで待つ */
+function start(k){
+  mode='play';key=k;shown='';run=b=null;over=false;sailing=null;drag=null;past=[];next=[];cur=-1;
+  $('home').classList.add('off');$('play').classList.remove('off');
+  const lv=levelOf(k),n=stage(k),day=!n&&date(k.slice(1)),hard=n&&course(n).peak;if(n){s.last=n;s.far=Math.max(s.far,n)}
+  $('rank').innerHTML=day?`<span>${day.getMonth()+1}/${day.getDate()}</span>${men(lv+1)}`:`<span>${n}</span>`+(hard?ico('peak'):'');$('rank').ariaLabel=day?`${day.getMonth()+1}月${day.getDate()}日の問題、${NAME[lv]}`:`ステージ${n}${hard?'、難所':''}`;
+  tools();tune(true);
+  if(!s.runs[k]){const p=fetchReady(k);if(p)s.runs[k]={p,E:[],memo:[],time:0}}
+  if(!s.runs[k]){sea.innerHTML='<div id="wait" role="img" aria-label="問題を作っています"><svg viewBox="0 0 120 32">'+range(4).map(i=>`<path d="M${10+28*i} 4l12 12-12 12"/>`).join('')+'</svg></div>';fill($('chain'),chainRows({chain:[],rise:[]}));$('rope').firstChild.textContent='';$('rope').lastChild.innerHTML='';
+    waits[k]=()=>mode==='play'&&key===k&&!b&&open();order(k,true)}
+  else open();
+  if(!s.read){s.read=1;store();show('how')}}
+function open(){
+  if(!s.runs[key])s.runs[key]={p:fetchReady(key),E:[],memo:[],time:0};
+  {const old=Object.keys(s.runs).filter(k=>k[0]==='d').sort();while(old.length>14)delete s.runs[old.shift()]}
+  run=s.runs[key];b=board(run.p);E=new Set(run.E);memo=new Map(run.memo);S=survey(b,E);cur=-1;paint();tools();store();ahead();if(!document.querySelector('dialog[open]'))lap(true);if(document.activeElement===document.body)sea.focus({preventScroll:true})}
+function leave(){if(mode!=='play')return;if(drag)drag=null;lap(false);keep();sailing=null;b=run=null;mode='home';leg=(now()-1)/10|0;tune(false);$('play').classList.add('off');$('home').classList.remove('off');title();ahead()}
+
+/* 解けた時：船が航路を進み、島に着くたびに島が明るくなる */
+function win(){
+  lap(false);run.E=[...E];over=true;const t=run.time,no=stage(key),day=no?'':key.slice(1);let best=0;
+  if(day){if(!s.days[day])s.days[day]=[Math.round(t),+(day===today())]}else{best=s.done[no]||0;s.done[no]=Math.max(1,Math.round(best?Math.min(best,t):t))}
+  delete s.runs[key];store();memo.clear();past=[];next=[];tools();tune(false);
+  sailing={};paint();tell('全ての島がつながり、船が館に着きました');const me=sailing,svg=sea.firstChild,ship=svg.querySelector('.ship'),trail=svg.querySelector('.trail'),n=b.path.length,ms=clamp(n*170,1800,4200),c=i=>[EDGE+(i%b.W+.5)*U,EDGE+((i/b.W|0)+.5)*U];svg.classList.add('won');
+  const pos=q=>{q=clamp(q,0,n-1);const i=Math.min(n-2,q|0),[ax,ay]=c(b.path[i]),[zx,zy]=c(b.path[i+1]),f=q-i;return[ax+(zx-ax)*f,ay+(zy-ay)*f]};
+  const isles=S.chain.map((o,k)=>({t:o.when,k}));let t0=0,seen=0;cue('sail');
+  const end=()=>{sailing=null;if(mode!=='play'||!over)return;paint();result(t,best,day)};
+  const tick=now=>{if(sailing!==me)return;t0||=now+350;const q=me.skip||still()?n-1:clamp((now-t0)/ms,0,1)*(n-1),[x,y]=pos(q);
+    ship.setAttribute('transform',shipAt(x,y,U));trail.setAttribute('stroke-dasharray',`${q} ${n}`);
+    for(;seen<=q;seen++){qa(`[data-t="${seen}"]`,svg).forEach(e=>e.classList.add('past'));for(const o of isles)if(o.t===seen){qa(`[data-k="${o.k}"]`,svg).forEach(e=>e.classList.add('took'));if(!me.skip)cue('land',2**([0,2,4,7,9][o.k]/12))}}
+    if(q<n-1)return requestAnimationFrame(tick);
+    svg.querySelector('.end')?.remove();cue('hall');setTimeout(end,still()?300:900)};
+  requestAnimationFrame(tick)}
+function result(t,best,day){
+  const n=stage(key),k=streak(),fast=best&&t<best;$('donepic').innerHTML=chart(b,S,{won:true});
+  $('fact').innerHTML=`<span class="${fast?'new':''}">${ico('clock')}${clock(t)}</span>${best&&!fast?`<span aria-label="いちばん早い時間">${ico('crown')}${clock(best)}</span>`:''}${day&&k>1?`<span class="new" aria-label="続けて解いた日数">${ico('streak')}${k}</span>`:''}`;
+  $('voyage').hidden=!n;if(n){const from=n-(n-1)%10,ns=range(10).map(i=>from+i);$('voyage').innerHTML=strip(ns.map(m=>m===n?'at':s.done[m]?'on':m<s.far?'left':''));$('voyage').ariaLabel=`${from}から${from+9}のうち、${ns.filter(m=>s.done[m]).length}問を解いた`}
+  const o=$('onward');o.innerHTML=ico(day?'home':'skip');o.ariaLabel=o.title=day?'タイトルへ':'次のステージ';show('done')}
+/* 航海の10問を並べる。on 解いた、at いま解いた、left 残した、空はこれから。10問目の難所は山の形にする */
+const strip=a=>`<svg viewBox="0 0 ${a.length*24-6} 20" aria-hidden="true">${a.map((c,i)=>`<path class="${c}" d="${i===9?`M${i*24} 19 ${i*24+7} 2l4 8 3-3 5 12z`:`M${i*24+1} 5h14v14h-14z`}"/>`).join('')}</svg>`;
+
+/* ---------- タイトル ----------
+   海図がそのままステージを選ぶ画面になっている。1枚が10問の航海で、航路の順に島が並び、終わりの大きな島が難所、着いた先の館が毎日の1問。
+   島は、遊びの決まりどおり、離れていて、船は同時に2つに接しない。path は曲がり角、isles は島のマス、hall は館、tool はボタン */
+const TALL={w:10,h:19.2,word:[0,0,10],top:2.4,path:'02 92 97 07 0d 9d',isles:['10 20 30 11 21','33 43 34 44 54','60 70 80 61 71','74 84 75 85','78 88 79 89 99','48 58 49 59 39','04 05 15 06 16','1a 1b 2b 1c 2c','4b 5b 4c 5c','7b 8b 9b 7c 8c 9c'],spot:[[2,1],[4,4],[7,1],[8,5],[8,9],[5,9],[1,6],[2,12],[5,12],[8.5,12]],hall:[8.3,16.8]};
+const WIDE={w:24.1,h:11.1,word:[0,.1,11.2],top:0,path:'06 a6 a2 f2 f9 k9 k2 n2 n7',isles:['17 27 18 28 08','44 54 45 55 64','77 87 78 88 98','b4 c4 b5 c5','c0 d0 c1 d1 e0','g3 h3 g4 h4 h5','d7 e7 d8 e8 c8','h7 i7 h8 i8','l5 m5 l6 m6 l4','j0 k0 l0 j1 k1 l1'],spot:[[2,8],[5,5],[8,8],[12,5],[13,1],[17,4],[14,8],[18,8],[22,6],[20.5,1]],hall:[22.6,11]};
+const WORD=[[0,0,.42,1,.84,0],[.62,1,1.04,0,1.46,1],[1.66,0,1.66,1,2.12,1],[2.32,0,2.32,1],[2.32,.34,2.92,.66],[2.92,0,2.92,1],[3.1,1,3.52,0,3.94,1],[4.14,0,4.14,1,4.6,1],[4.78,0,4.78,1,5.24,1],[5.36,1,5.78,0,6.2,1]],WORDW=6.2;
+let lead=null,leg=(now()-1)/10|0;
+function title(){
+  const W=innerWidth,H=innerHeight,css=getComputedStyle($('play')),pad=['paddingTop','paddingRight','paddingBottom','paddingLeft'].map(k=>parseFloat(css[k])||0),w=W-pad[1]-pad[3],h=H-pad[0]-pad[2],D=w>h?WIDE:TALL;
+  const u=Math.min((w-(D===WIDE?w*.06:28))/D.w,(h-24)/D.h,D===WIDE?72:80),slack=D===TALL?clamp((h-D.h*u)/u-1,0,2.4):0,x0=pad[3]+(w-D.w*u)/2,y0=pad[0]+(h-(D.h+slack)*u)/2,X=x=>x0+x*u,Y=y=>y0+(y+D.top+slack*.55)*u,o=[];
+  const cells=t=>t.split(' ').map(q=>[parseInt(q[0],36),parseInt(q[1],36)]),[wx,wy,ww]=D.word,k=ww/WORDW*u,path=[];
+  for(const[x,y]of cells(D.path))for(;;){const[a,c]=path.at(-1)||[];if(a===x&&c===y)break;path.push(a==null?[x,y]:[a+Math.sign(x-a),c+Math.sign(y-c)])}
+  o.push(`<path class="word" stroke-width="${Math.max(3,k*.1).toFixed(1)}" d="${WORD.map(q=>range(q.length/2).map(i=>`${i?'L':'M'}${(x0+wx*u+(q[2*i]+(WORDW*.004))*k).toFixed(1)} ${(y0+wy*u+(q[2*i+1]*1.06+.05)*k).toFixed(1)}`).join('')).join('')}"/>`);
+  const isles=D.isles.map((t,i)=>{const c=cells(t),n=leg*10+i+1;return{n,c,run:s.runs['s'+n],done:s.done[n],open:can(n),peak:course(n).peak,when:path.findIndex(([x,y])=>c.some(([a,b])=>Math.abs(a-x)+Math.abs(b-y)===1))}});
+  // 船は、最後に開いたステージの島の前にいる。そこまでの航路は明るい
+  const last=isles.find(q=>q.n===s.last),at=last?last.when:s.last>leg*10?path.length-1:0,end=[path.at(-1)[0],path.at(-1)[1]+(D===WIDE?1.4:.9)],P=([x,y],i)=>`${i?'L':'M'}${X(x+.5).toFixed(1)} ${Y(y+.5).toFixed(1)}`;
+  o.push(`<path class="track" d="${[...path,end].map(P).join('')}"/>`);if(at)o.push(`<path class="track past" d="${path.slice(0,at+1).map(P).join('')}"/>`);
+  path.slice(1).forEach(([x,y],t)=>{const[p,q]=path[t],k=lean(t,0),a=X(p+.5+(x-p)*k),c=Y(q+.5+(y-q)*k);o.push(`<path class="chev${t<at?' past':''}" transform="rotate(${TURN[[x-p,y-q]]} ${a} ${c})" d="${poly(a,c,u,CHEV)}"/>`)});
+  // 島を囲む線：右回りにたどって1本にする
+  const ring=c=>{const on=new Set(c.map(q=>q.join())),next=new Map();for(const[x,y]of c){for(const[a,b,p,q,r,t]of[[0,-1,0,0,1,0],[1,0,1,0,1,1],[0,1,1,1,0,1],[-1,0,0,1,0,0]])if(!on.has([x+a,y+b].join()))next.set([x+p,y+q].join(),[x+r,y+t])}
+    const s0=next.keys().next().value;let p=s0,d='';do{const[x,y]=p.split(',').map(Number);d+=`${d?'L':'M'}${X(x).toFixed(1)} ${Y(y).toFixed(1)}`;p=next.get(p).join()}while(p!==s0);return d+'z'};
+  const spots=[];isles.forEach(({n,c,run,done,open,peak},i)=>{const d=ring(c),half=!done&&run?.E.length>0,[sx,sy]=D.spot[i],x=X(sx),y=Y(sy),xs=c.map(p=>p[0]),ys=c.map(p=>p[1]),state=done?'done':half?'half':open?'':'shut',size=u*Math.min(.92,2/String(n).length);
+    // 難所は、数の左に山を置く
+    const nx=peak?x+u*.62:x,hill=peak?`<path class="peak" d="${poly(x-u*.78,y,u*1.25,[[-.5,.42],[-.13,-.42],[.08,.02],[.22,-.18],[.5,.42]])}z"/>`:'';
+    o.push(`<g data-g="s${n}" class="${state}"><path class="isle-line" d="${d}"/>${half?`<path class="isle-half" pathLength="100" stroke-dasharray="64 100" d="${d}"/>`:''}${hill}<text class="num" x="${nx.toFixed(1)}" y="${(y-(done?u*.24:0)).toFixed(1)}" font-size="${size.toFixed(1)}">${n}</text>${done?`<text class="num" x="${nx.toFixed(1)}" y="${(y+u*.5).toFixed(1)}" font-size="${Math.max(10,u*.4).toFixed(1)}">${clock(done)}</text>`:''}</g>`);
+    const l=X(Math.min(...xs)),t=Y(Math.min(...ys)),bw=(Math.max(...xs)-Math.min(...xs)+1)*u,bh=(Math.max(...ys)-Math.min(...ys)+1)*u;
+    spots.push(['s'+n,`ステージ${n}${peak?'、難所':''}${done?`、解けた、${clock(done)}`:half?'の続き':open?'':'、まだ行けない'}`,l,t,bw,bh,!open])});
+  const[hx,hy]=[X(D.hall[0]),Y(D.hall[1])],t=today(),dk='d'+t,solved=s.days[t],half=s.runs[dk]?.E.length>0,dl=dayLevel(t),v=u*1.18;
+  const frame=poly(hx,hy,v,[[-1.15,0],[-1.15,-1.45],[0,-2.35],[1.15,-1.45],[1.15,0]])+'z';
+  o.push(`<g data-g="day"><path class="hall-big${solved?' done':''}" d="${frame}"/><path class="beam" d="${poly(hx,hy,v,[[-1.45,-1.215],[.32,-2.6]])}${poly(hx,hy,v,[[1.45,-1.215],[-.32,-2.6]])}"/><text class="day${solved?' done':''}" x="${hx}" y="${hy-v*1.02}" font-size="${(v*.66).toFixed(1)}">${+t.slice(5,7)}/${+t.slice(8)}</text>${range(dl+1).map(i=>`<circle cx="${hx+(i-dl/2)*v*.4}" cy="${hy-v*.36}" r="${v*.12}" fill="var(${solved?'--ground':half?'--key':'--rim'})"/>`).join('')}</g>`);
+  spots.push(['day',`今日の問題、${NAME[dl]}${solved?'、解けた':half?'の続き':''}`,hx-1.2*v,hy-2.5*v,2.4*v,2.5*v]);
+  const c=path.map(([x,y])=>[X(x+.5),Y(y+.5)]);o.push(`<g class="ship" transform="${shipAt(...c[at],u*1.1)}">${SHIP}</g>`);
+  // ボタン：縦長では館の左に2段、横長では左下に1列
+  const z=clamp(u*1.5,46,60),bx=x0-z*.2,by=hy-z*(D===TALL?2:1),pos=D===TALL?[[0,0],[1,0],[0,1],[1,1],[2,1]]:[[0,0],[1,0],[2.4,0],[3.4,0],[4.4,0]];
+  $('home').innerHTML=`<svg class="chart" aria-hidden="true">${o.join('')}</svg>`+spots.map(([a,l,x,y,w,h,off])=>`<button class="isle" data-a="go" data-k="${a}" ${off?'disabled':''} aria-label="${l}" title="${l}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></button>`).join('')
+    +[['west','前の航海'],['east','次の航海'],['how','遊び方'],['log','記録'],['gear','設定']].map(([a,l],i)=>`<button class="icon" data-a="${a}" aria-label="${l}" title="${l}" ${a==='west'&&!leg||a==='east'&&!can(leg*10+11)?'disabled':''} style="left:${bx+pos[i][0]*z}px;top:${by+pos[i][1]*z}px;width:${z}px;height:${z}px">${ico({west:'prev',east:'next'}[a]||a)}</button>`).join('');
+  qa('#home .isle').forEach(e=>{const g=$('home').querySelector(`[data-g="${e.dataset.k}"]`).firstChild,hot=on=>()=>g.classList.toggle('hot',on);for(const[t,on]of[['pointerenter',1],['pointerleave',0],['focus',1],['blur',0]])e.addEventListener(t,hot(!!on))});
+  lead={c,u:u*1.1,at,land:Object.fromEntries([...isles.map(q=>['s'+q.n,q.when]),['day',path.length-1]])}}
+/* 前後の航海の海図へ */
+function turnLeg(d){const n=leg+d;if(lead.on||n<0||!can(n*10+1))return cue('cancel');leg=n;cue('sail');title();tell(`ステージ${n*10+1}から${n*10+10}`)}
+let swipe=null;$('home').addEventListener('touchstart',e=>{const t=e.touches[0];swipe=e.touches.length>1?null:[t.clientX,t.clientY]},{passive:true});
+$('home').addEventListener('touchend',e=>{if(!swipe)return;const t=e.changedTouches[0],x=t.clientX-swipe[0],y=t.clientY-swipe[1];swipe=null;if(Math.abs(x)>50&&Math.abs(x)>2*Math.abs(y)){e.preventDefault();turnLeg(x<0?1:-1)}});
+/* 選んだ島まで船が進んでから、問題を開く */
+function depart(a){
+  if(lead.on)return;const k=a==='day'?'d'+today():a,me=lead,from=me.at,to=me.land[a],gap=Math.abs(to-from),ship=$('home').querySelector('.ship'),ms=still()||!gap?0:clamp(gap*45,260,900);me.on=true;cue('select');wake();if(!s.runs[k])order(k,true);
+  if(ms)cue('sail');let t0=0;const at=q=>{const i=clamp(Math.floor(q),0,me.c.length-2),[p,r]=[me.c[i],me.c[i+1]],f=q-i;return[p[0]+(r[0]-p[0])*f,p[1]+(r[1]-p[1])*f]};
+  const tick=t=>{if(lead!==me)return;t0||=t;const f=ms?clamp((t-t0)/ms,0,1):1,q=from+(to-from)*(1-(1-f)**2),[x,y]=at(q);ship.setAttribute('transform',shipAt(x,y,me.u));
+    if(f<1)return requestAnimationFrame(tick);const day=k[0]==='d'&&s.days[k.slice(1)];me.on=false;day?(title(),calendar(),show('log')):start(k)};
+  requestAnimationFrame(tick)}
+
+/* ---------- 記録の画面 ---------- */
+/* 残したステージのボタン。難所には山をつける */
+const chips=a=>a.map(n=>`<button class="chip" data-a="back" data-n="${n}" aria-label="ステージ${n}${course(n).peak?'、難所':''}へ">${course(n).peak?ico('peak'):''}${n}</button>`).join('');
+let page=null;
+function calendar(){
+  page||=date(today().slice(0,8)+'01');const t=today(),y=page.getFullYear(),m=page.getMonth(),n=new Date(y,m+1,0).getDate(),k=d=>stamp(new Date(y,m,d)),solved=Object.keys(s.days).length;
+  const all=Object.keys(s.done).map(Number),far=Math.max(s.far,1),rest=range(far).map(i=>i+1).filter(n=>!s.done[n]);
+  $('best').innerHTML=[['sail','ステージ',all.length,`<span aria-label="いちばん先のステージ">${ico('next')}${far}</span>`],['peak','難所',all.filter(n=>course(n).peak).length,'<i></i>'],['hall','毎日の問題',solved,`<span aria-label="続けて解いた日数">${ico('streak')}${streak()}</span>`]].map(([i,l,n,x])=>`<span role="img" aria-label="${l}">${ico(i)}</span><span aria-label="解いた数">${ico('check')}${n}</span>${x}`).join('');
+  $('rest').innerHTML=chips(rest);$('rest').hidden=!rest.length;
+  $('month').textContent=`${y}.${m+1}`;
+  $('cal').innerHTML=range(7).map(i=>`<div class="hd" style="color:var(--rim)">${men(dayLevel(stamp(new Date(2026,10,1+i)))+1)}</div>`).join('')+range(page.getDay()).map(()=>'<i></i>').join('')+range(n).map(i=>{const d=k(i+1),r=s.days[d],off=d>t||d<FIRST,half=s.runs['d'+d]?.E.length;return`<button data-a="pick" data-d="${d}" class="${[d===t&&'now',r?'done':half&&'half'].filter(Boolean).join(' ')}" ${off?'disabled':''} aria-label="${m+1}月${i+1}日${r?`、解けた、${clock(r[0])}`:half?'、途中':''}"${r?` title="${clock(r[0])}"`:''}>${i+1}</button>`}).join('');
+  qa('#log [data-a=prev]')[0].disabled=k(1)<=FIRST;qa('#log [data-a=next]')[0].disabled=k(n)>=t}
+
+/* ---------- 遊び方の図 ----------
+   a〜c 島のマス、大文字は敵兵のいるマス、x 島の中の岩、e 敵兵、# 岩、_ 航路 */
+function figure(rows,path,opt={}){
+  const W=rows[0].length,H=rows.length,q=rows.join(''),p={W,H,len:0,cell:[...q].map(c=>/[A-Ce]/.test(c)?1:/[#x]/.test(c)?2:0).join(''),path:path.split(' ').map(t=>+t[1]*W+ +t[0])},b=board(p),E=new Set(['a','b','c'].flatMap(k=>around(b,range(W*H).filter(i=>q[i].toLowerCase()===k||k==='a'&&q[i]==='x'))));
+  const S=survey(b,E);return[chart(b,S,opt),S]}
+function lesson(){
+  const row='02 12 22 32 42 52 62',col='30 31 32',mid='01 11 21 31 41',fig=(ok,h)=>`<div class="${ok?'ok':'no'}">${h}<span class="m">${ico(ok?'check':'x').replace('class="i"','class="i" style="width:20px;height:20px"')}</span></div>`;
+  const pic=(ok,r,p,o)=>fig(ok,figure(r,p,o)[0]),grow=(ok,r,n=2)=>{const[g,S]=figure(r,row,{bare:1});return fig(ok,g+`<div id="chain" style="margin-top:8px;--cols:30px${' 26px 18px'.repeat(n)}">${chainRows(S,n)}</div>`)};
+  const rope=(ok,n)=>fig(ok,`<div id="rope" style="padding:8px 0 0"><b>${n}</b><svg viewBox="0 0 100 16" preserveAspectRatio="none">${ropeBar(n,20)}</svg></div>`);
+  const steps=(ok,t)=>fig(ok,`<div class="voyage">${strip([...t].map(c=>({1:'on',0:'left'})[c]||''))}</div>`);
+  $('steps').innerHTML=[
+    ['点から点へなぞって線を引き、島を囲む。敵兵は全て島の中、岩は全て島の外にする。',pic(1,['#aA_','.Aa_','..._'],col,{bare:1})+pic(0,['xaA_','e..._'.slice(0,4),'..._'],col,{bare:1})],
+    ['島は、少なくとも1辺が航路に接する。島どうしは、角でも触れてはいけない。',pic(1,['.aA_','.a._','..._'],col,{bare:1})+pic(0,['aA._','a.._','..._'],col,{bare:1})],
+    ['島は、敵兵の数と同じ数の辺で、航路に接する。多くても、少なくてもいけない。',grow(1,['aaaa...','A..A...','_______'],1)+grow(0,['.......','AaaA...','_______'],1)],
+    ['船が着く順に、敵兵の数を増やす。',grow(1,['.a..bb.','.A..BB.','_______'])+grow(0,['.aa..b.','.AA..B.','_______'])],
+    ['船は、同時に2つの島に接してはいけない。航路のどのマスも、接する島は1つまで。',pic(1,['A....','_____','....B'],mid,{bare:1})+pic(0,['..A..','_____','..B..'],mid,{bare:1})],
+    ['線は、余りなく使い切る。長さは、その盤面でありうる最短。島の数は決まっておらず、答えが1つとは限らない。',rope(1,0)+rope(0,4)],
+    ['解けないステージは、3つまで残して先へ進める。残した所へは、いつでも戻れる。山の印の難所は、残しても数えない。',steps(1,'1011010110')+steps(0,'10101010..')]
+  ].map(([p,f])=>`<li><p>${p}</p><div class="fs">${f}</div></li>`).join('')}
+
+/* ---------- 画面の切り替え ---------- */
+const box=()=>document.querySelector('dialog[open]');
+function show(id){const o=box();if(o)o.close();if(mode==='play')lap(false),keep();if(id==='how')lesson();if(id==='log')calendar();$(id).showModal();$(id).querySelector('.db').scrollTop=0}
+function hide(){const o=box();if(!o)return;o.close();if(mode==='play'&&b&&!over)lap(true)}
+const ACT={home:()=>{cue('cancel');leave()},how:()=>{cue('select');show('how')},gear:()=>{cue('select');show('gear')},log:()=>{cue('select');page=null;show('log')},close:()=>{cue('cancel');hide()},go:e=>depart(e.dataset.k),
+  undo:()=>turn(past,next),redo:()=>turn(next,past),wipe:()=>{cue('cut');change(()=>{E=new Set;memo=new Map})},
+  skip:()=>{const n=nextOf(stage(key));if(n){cue('sail');return go(n)}cue('select');$('stay').innerHTML=chips(LEFT(stage(key)+1).filter(m=>m!==stage(key)));show('ask')},
+  back:e=>{cue('sail');hide();go(+e.dataset.n)},west:()=>turnLeg(-1),east:()=>turnLeg(1),
+  onward:()=>{hide();const n=stage(key);if(!n){cue('cancel');return leave()}cue('sail');go(nextOf(n)||nextOf(0))},
+  prev:()=>{cue('select');page.setMonth(page.getMonth()-1);calendar()},next:()=>{cue('select');page.setMonth(page.getMonth()+1);calendar()},
+  pick:e=>{const d=e.dataset.d;if(s.days[d]&&!s.runs['d'+d]){cue('cancel');return}cue('select');hide();start('d'+d)}};
+document.addEventListener('click',e=>{const t=e.target.closest?.('[data-a],[data-s]');if(!t||t.disabled){if(e.target.tagName==='DIALOG'&&e.target.id!=='done'){cue('cancel');hide()}return}
+  if(t.dataset.a)return ACT[t.dataset.a](t);
+  const k=t.dataset.s;s.cfg[k]=s.cfg[k]?0:1;cue('select');dress();store();if(k==='bgm')tune(mode==='play'&&!over)});
+for(const d of qa('dialog'))d.addEventListener('cancel',e=>{e.preventDefault();cue('cancel');hide()});
+const dress=()=>{qa('[data-s]').forEach(e=>e.ariaChecked=!!s.cfg[e.dataset.s]);document.documentElement.toggleAttribute('data-still',still())};
+addEventListener('keydown',e=>{
+  if(mode!=='play'||box()||e.altKey||!b)return;
+  const w={ArrowRight:0,ArrowLeft:1,ArrowDown:2,ArrowUp:3}[e.key],k=e.key.toLowerCase();
+  if(sailing){if(k==='enter'||k===' '||k==='escape')sailing.skip=true;return}
+  if(k==='escape')return ACT.home();
+  if(over)return;
+  if(k==='z'){e.preventDefault();return e.shiftKey?turn(next,past):turn(past,next)}
+  if(k==='y'){e.preventDefault();return turn(next,past)}
+  if(e.ctrlKey||e.metaKey||document.activeElement!==sea&&document.activeElement!==document.body)return;
+  if(w==null&&k!==' ')return;
+  e.preventDefault();sea.focus();const first=cur<0||!kbd;kbd=true;if(cur<0)cur=(b.H>>1)*b.V+(b.W>>1);
+  if(k===' '){const i=b.at(cur%b.V,cur/b.V|0);if(i>=0&&!b.cell[i])note(i);return}
+  if(first&&!e.shiftKey)return paint();
+  const q=b.step(cur,w);if(q<0)return;const f=b.edge(cur,q),v=cur;
+  if(e.shiftKey){if(b.shut(f))return;cur=q;const cut=E.has(f);cue(cut?'cut':'line');stroke([v,q],cut)}else{cur=q;paint()}
+  tell(`${cur%b.V+1}列${(cur/b.V|0)+1}段、残りの線${b.len-E.size}`)});
+const fit=()=>{if(mode==='play'){if(b&&!sailing)paint()}else title()};
+const eye=new ResizeObserver(fit);eye.observe(document.body);eye.observe(sea);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lap(false);keep();if(drag){drag=null;if(b)paint()}ac?.suspend().catch(()=>{})}else{if(ac)ac.resume().catch(()=>{});if(mode==='play'&&b&&!over&&!box())lap(true);if(mode==='home')title(),ahead()}});
+addEventListener('pagehide',()=>{lap(false);keep()});
+calm.addEventListener?.('change',dress);
+
+qa('.icon[data-a]').forEach(b=>{b.innerHTML=ico({close:'x'}[b.dataset.a]||b.dataset.a);b.title=b.ariaLabel});
+qa('[data-i]').forEach(e=>{e.setAttribute('viewBox','0 0 24 24');e.innerHTML=IC[e.dataset.i]});
+$('ver').textContent=VER;dress();title();ahead();
+document.fonts?.ready.then(()=>mode==='home'&&title());
+}
+</script>
+</body>
+</html>
