@@ -104,13 +104,21 @@ footer h2{font-size:16px;color:var(--key);margin-bottom:4px}footer p{color:var(-
 
 /* 遊ぶ画面 */
 .open,.open body{overflow:hidden}
-#stage{position:fixed;inset:0;z-index:9;display:grid;grid-template-rows:calc(48px + var(--t)) minmax(0,1fr);background:var(--ground);opacity:0;animation:show .25s .26s forwards}
+#stage{position:fixed;inset:0 0 auto;height:100dvh;z-index:9;display:grid;grid-template-rows:calc(48px + var(--t)) minmax(0,1fr);background:var(--ground);opacity:0;animation:show .25s .26s forwards}
 @keyframes show{to{opacity:1}}
 #stage header{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--line);padding:var(--t) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
 #stage header span{flex:1;letter-spacing:.2em;font-size:17px;line-height:1}
 #stage header button{width:52px;height:46px;display:grid;place-items:center;color:var(--sub)}
-#stage iframe{width:100%;height:100%;border:0;display:block;background:var(--ground)}
-.blank{display:grid;place-content:center;color:var(--sub)}
+/* scroll-padding は、画面の丸い角などを避ける余白を game.js に渡すために使う */
+.frame{position:relative;overflow:hidden;scroll-padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#stage iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;transform-origin:0 0;background:var(--ground)}
+/* 横向きのスマートフォン：帯を左に移し、高さをすべてゲームに使う */
+@media (max-height:480px) and (min-aspect-ratio:1/1){
+  #stage{grid-template:minmax(0,1fr)/auto minmax(0,1fr)}
+  #stage header{flex-direction:column;justify-content:space-between;border:0;border-right:2px solid var(--line);padding:var(--t) 0 var(--b) env(safe-area-inset-left,0px)}#stage header span{display:none}
+  .frame{scroll-padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) 0}
+}
+.blank{height:100%;display:grid;place-content:center;color:var(--sub)}
 
 @media (min-width:760px){
   .hero{--d:min(28vw,46vh,460px);--big:clamp(52px,6.6vw,104px);display:grid;grid-template:minmax(0,1fr) minmax(0,1fr)/minmax(0,1fr) auto;column-gap:32px;min-height:calc(var(--d) + 24px)}

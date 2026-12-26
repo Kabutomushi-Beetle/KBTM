@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;border:0;border-radius:0;background:none;paddi
 
 /* 骨組み：縦長は上から 階・残り行動・盤面・体力・薬草と敵 */
 #app{height:100%;display:grid;grid-template:"head" 50px "clock" 24px "stage" minmax(0,1fr) "life" 38px "body" 48px "hand" auto/minmax(0,1fr);
-  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  padding:var(--safe-t,env(safe-area-inset-top,0px)) var(--safe-r,env(safe-area-inset-right,0px)) var(--safe-b,env(safe-area-inset-bottom,0px)) var(--safe-l,env(safe-area-inset-left,0px))}
 header{grid-area:head;display:flex;align-items:center;gap:16px;padding-left:16px}
 #fl{display:flex;align-items:center;gap:10px;font-size:19px;color:var(--key)}#fl svg{height:26px;width:44px}#fl span{display:flex;align-items:center;gap:4px}#fl .i{width:22px;height:22px}
 #left{display:flex;gap:14px;margin-left:auto;color:var(--sub);font-size:17px}#left span{display:flex;align-items:center;gap:6px}#left .i{width:16px;height:16px}

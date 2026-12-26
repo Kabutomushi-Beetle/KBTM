@@ -19,23 +19,55 @@
   $('#more').hidden = !others.length;
 
   /* 開始：面が開き、奥の遊ぶ画面が出る */
+  const root = document.documentElement, view = window.visualViewport;
+  /* iPhoneのブラウザーは動画しか全画面にできないので、使える時だけボタンを出す */
+  const canFull = document.fullscreenEnabled || document.webkitFullscreenEnabled;
+  const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const exitFull = () => (document.exitFullscreen || document.webkitExitFullscreen).call(document)?.catch?.(() => {});
   function open() {
     if ($('#stage')) return;
-    document.documentElement.classList.add('open');
+    root.classList.add('open');
     const s = document.createElement('section');
     s.id = 'stage';
     s.setAttribute('aria-label', g.name);
-    s.innerHTML = `<header><button type="button" class="quit" aria-label="ゲームを閉じる" title="閉じる">${icon('x')}</button><span>${esc(g.name)}</span><button type="button" class="full" aria-label="全画面にする" title="全画面">${icon('full')}</button></header>` +
-      (g.play ? `<iframe src="${g.play}" title="${esc(g.name)}" allow="fullscreen; autoplay"></iframe>` : '<p class="blank">ここにゲームが入ります</p>');
+    s.innerHTML = `<header><button type="button" class="quit" aria-label="ゲームを閉じる" title="閉じる">${icon('x')}</button><span>${esc(g.name)}</span>${canFull ? '<button type="button" class="full"></button>' : ''}</header>` +
+      `<div class="frame">${g.play ? `<iframe src="${g.play}" title="${esc(g.name)}" allow="fullscreen; autoplay"></iframe>` : '<p class="blank">ここにゲームが入ります</p>'}</div>`;
     document.body.append(s);
     $('.quit', s).onclick = close;
-    $('.full', s).onclick = () => (document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen?.())?.catch(() => {});
+    if (canFull) $('.full', s).onclick = () => isFull() ? exitFull() : (s.requestFullscreen || s.webkitRequestFullscreen).call(s)?.catch?.(() => {});
+    $('iframe', s)?.addEventListener('load', fit);
+    listen('addEventListener');
+    fit();
     $('.quit', s).focus({ preventScroll: true });
   }
+  /* 遊ぶ画面を、ブラウザーのバーを除いた、いま見えている範囲にぴったり合わせる */
+  function fit() {
+    const s = $('#stage');
+    if (!s || view?.scale > 1.01) return;
+    s.style.top = (view?.offsetTop || 0) + 'px';
+    s.style.height = (view?.height || innerHeight) + 'px';
+    if (canFull) {
+      const b = $('.full', s), n = isFull() ? '全画面をやめる' : '全画面にする';
+      if (b.title !== n) { b.title = n; b.setAttribute('aria-label', n); b.innerHTML = icon(isFull() ? 'small' : 'full'); }
+    }
+    const f = $('iframe', s), box = $('.frame', s), w = box.clientWidth, h = box.clientHeight;
+    if (!f || !w || !h) return;
+    /* 画面の丸い角や下の線にかからない余白 */
+    const pad = Object.fromEntries(['top', 'right', 'bottom', 'left'].map(v => [v, parseFloat(getComputedStyle(box).getPropertyValue('scroll-padding-' + v)) || 0]));
+    /* ゲームに必要な広さがない時は、切らずに全体を縮める */
+    const k = Math.min(1, Math.max(...(g.fit || [[1, 1]]).map(([a, b]) => Math.min((w - pad.left - pad.right) / a, (h - pad.top - pad.bottom) / b))));
+    f.style.cssText = `width:${w / k}px;height:${h / k}px;transform:scale(${k})`;
+    /* 余白は、ゲームの側で避けてもらう */
+    try { for (const v in pad) f.contentDocument.documentElement.style.setProperty('--safe-' + v[0], pad[v] / k + 'px'); } catch {}
+  }
+  function listen(on) {
+    for (const [t, ...e] of [[window, 'resize'], [view, 'resize', 'scroll'], [document, 'fullscreenchange', 'webkitfullscreenchange']]) e.forEach(e => t?.[on](e, fit));
+  }
   function close() {
-    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    if (isFull()) exitFull();
+    listen('removeEventListener');
     $('#stage')?.remove();
-    document.documentElement.classList.remove('open');
+    root.classList.remove('open');
     start.focus({ preventScroll: true });
   }
   start.onclick = $('.dock').onclick = open;

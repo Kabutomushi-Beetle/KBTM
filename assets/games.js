@@ -5,11 +5,12 @@
    hue      そのゲームの色相（0〜360）。明るさの段差は共通なので、色相だけ選べば配色がそろう
    color    色を細かく決めたいゲームだけ書く（書いた色だけが置きかわる）
    hard     難しさ 1〜3。minutes は1回のおよその分
-   play     ゲーム本体のHTML（games/<id>/ からの相対パス）。書かない間は仮の画面を出す */
+   play     ゲーム本体のHTML（games/<id>/ からの相対パス）。書かない間は仮の画面を出す
+   fit      ゲームが切れずに収まる最小の広さ [幅, 高さ]。縦長用と横長用を並べる。これより狭い画面では、全体を縮めて見せる */
 window.KBTM = {
   genres: { puzzle: 'パズル', logic: '推理', rogue: 'ローグライク', action: 'アクション' },
   games: [
-    { id: 'druidrogue', name: 'DruiDRogue', genre: 'rogue', hue: 115, hard: 3, minutes: 30, play: 'play.html',
+    { id: 'druidrogue', name: 'DruiDRogue', genre: 'rogue', hue: 115, hard: 3, minutes: 30, play: 'play.html?v=adcf93e8', fit: [[320, 500], [680, 300]],
       color: { ground: '#19200a', panel: '#232b11', line: '#56623b', faint: '#384124', plane: '#3f4a25', press: '#5a6734', face: '#758450', rim: '#94a264', sub: '#b4bd91', ink: '#eff0df', key: '#d8dd8a' },
       text: 'マスを開けて進み、追ってくる敵をさばいて、20階の王を倒します。' }
   ]

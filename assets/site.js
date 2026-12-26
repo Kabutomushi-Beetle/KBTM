@@ -56,6 +56,7 @@
     action: '<path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle class="f" cx="12" cy="12" r="3.500"/>',
     x: '<path d="M5 5l14 14M19 5 5 19"/>',
     full: '<path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/>',
+    small: '<path d="M9 3v6H3M21 9h-6V3M15 21v-6h6M3 15h6v6"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l4 3"/>',
     touch: '<path d="M9 13V4.500a1.500 1.500 0 0 1 3 0V11l6 1.500V17l-2 4.500H10L5 15.500l1.500-1.500z"/>',
     mouse: '<path d="M6 9a6 6 0 0 1 12 0v6a6 6 0 0 1-12 0zM12 3v6"/>',
