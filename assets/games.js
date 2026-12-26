@@ -10,6 +10,9 @@
 window.KBTM = {
   genres: { puzzle: 'パズル', logic: '推理', rogue: 'ローグライク', action: 'アクション' },
   games: [
+    { id: 'nine', name: 'Nine', genre: 'puzzle', hue: 260, hard: 3, minutes: 30, play: 'play.html?v=2acb62ba', fit: [[320, 500], [640, 340]],
+      color: { ground: '#0e1727', panel: '#172135', line: '#425578', faint: '#2a374f', plane: '#2d3e5d', press: '#455b82', face: '#5e77a3', rim: '#7793c4', sub: '#a0b2d2', ink: '#e8effb', key: '#aacdfb' },
+      text: '少ない◆と、限られた曲がり角。1本の線を、輪につなぐパズルです。' },
     { id: 'druidrogue', name: 'DruiDRogue', genre: 'rogue', hue: 115, hard: 3, minutes: 30, play: 'play.html?v=adcf93e8', fit: [[320, 500], [680, 300]],
       color: { ground: '#19200a', panel: '#232b11', line: '#56623b', faint: '#384124', plane: '#3f4a25', press: '#5a6734', face: '#758450', rim: '#94a264', sub: '#b4bd91', ink: '#eff0df', key: '#d8dd8a' },
       text: 'マスを開けて進み、追ってくる敵をさばいて、20階の王を倒します。' }
