@@ -10,6 +10,9 @@
 window.KBTM = {
   genres: { puzzle: 'パズル', logic: '推理', rogue: 'ローグライク', action: 'アクション' },
   games: [
+    { id: 'biscuit', name: 'Biscuit', genre: 'puzzle', hue: 78, hard: 2, minutes: 3, play: 'play.html?v=b20ab389', fit: [[320, 500], [600, 320]],
+      color: { ground: '#201504', panel: '#2c1f09', line: '#67512f', faint: '#43341b', plane: '#4e3b1b', press: '#6f562e', face: '#8c6f3e', rim: '#ad8c5a', sub: '#c4b08f', ink: '#f3eee3', key: '#f0cc83' },
+      text: 'ビスケットに白と黒の線を引き、数字に合わせて、それぞれを1つにつなぐパズルです。' },
     { id: 'valhalla', name: 'Valhalla', genre: 'puzzle', hue: 45, hard: 3, minutes: 5, play: 'play.html?v=c2a3d349', fit: [[320, 500], [600, 320]],
       color: { ground: '#24120a', panel: '#311b11', line: '#714b3a', faint: '#4a2f23', plane: '#563526', press: '#7a4f3b', face: '#9a664f', rim: '#bb836a', sub: '#cfa999', ink: '#f8ebe6', key: '#efc195' },
       text: '長さの決まった線で島を囲み、敵兵の数と、航路に接する辺の数をそろえるパズルです。' },
