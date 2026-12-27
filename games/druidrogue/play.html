@@ -149,7 +149,6 @@ dialog:focus-visible{outline:none}dialog[open]{display:flex;flex-direction:colum
 @media(max-height:480px) and (min-aspect-ratio:1/1){#app{grid-template-rows:44px 18px 32px 46px minmax(0,1fr) auto}#tip,#tip.up{top:142px;z-index:5;padding:6px 10px;gap:4px 10px;grid-template-columns:32px minmax(0,1fr) auto}#tip.list{grid-template-columns:minmax(0,1fr)}#tip ul{gap:2px}#tip li{line-height:1.3}#tip .big{width:32px;height:32px}.acts{grid-column:auto;flex-direction:column}#tip .btn,#tip #tossB{flex:none;width:64px;min-height:44px}#foes{height:134px}#tabs button{grid-auto-flow:column;min-height:48px;align-items:center;justify-content:center;gap:8px}#result .stem{height:50px}#result .db,#swap .db{padding:14px 20px;gap:8px!important}#result .by svg{width:40px;height:40px}#result .by b{font-size:32px}#result .nums div{padding:7px 4px;gap:3px}#swap .five{grid-template-columns:repeat(7,48px);gap:8px}#swapT{min-height:70px}#hand{padding:8px 12px}}
 @media(max-height:620px) and (max-aspect-ratio:1/1){#app{grid-template-rows:42px 16px minmax(0,1fr) 28px 46px auto}#hand{padding:6px 12px 8px}#bag{grid-template-columns:repeat(3,46px)}.leaf,.leaf>svg{width:46px;height:46px}}
 [data-still],[data-still] *{animation:none!important;transition:none!important}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -467,8 +466,8 @@ function foeSvg(f,d=E.dmg(s,f)){
 
 /* ---------- 状態と保存 ---------- */
 /* 版の番号：左から、コアシステムの変更・要素の追加・軽微な修正。変えたら CHANGELOG.md にも書く */
-const VER='1.0.0';
-const LS='geo-druidrogue-v2',calm=matchMedia('(prefers-reduced-motion:reduce)');
+const VER='1.0.1';
+const LS='geo-druidrogue-v2';
 let data={cfg:{bgm:1,snd:1,anim:1},rec:null,met:{},game:null},s=null,by='',lock=0,arm=-1;
 const rec=()=>data.rec??={plays:0,wins:0,kills:0,top:[]};
 const pack=()=>({...data,game:s&&s.end>=0?s:null}),save=()=>{try{localStorage.setItem(LS,JSON.stringify(pack()))}catch{}};
@@ -596,7 +595,7 @@ function bodyTip(){if(lock)return;const w=E.hooked(s),l=[['h11',`空腹 ${s.food
   if(x.length)l.push(['flower','失ったもの：'+x.join('、')]);if(s.bark)l.push(['h6',`あと${s.bark}の傷を防ぐ`]);if(s.salt)l.push(['sword',`攻撃力${signed(s.zeal)}。あと${s.salt}回の行動`]);cue('sel');hush();tip('heart','体の様子',l)}
 
 /* ---------- 動き ---------- */
-const moving=()=>data.cfg.anim&&!calm.matches,an=(e,f,o)=>e&&moving()?e.animate(f,{easing:'ease-out',...o}):null;
+const moving=()=>data.cfg.anim,an=(e,f,o)=>e&&moving()?e.animate(f,{easing:'ease-out',...o}):null;
 const mid=r=>[r.left+r.width/2,r.top+r.height/2];
 function pop(t,x,y,d=0){if(!moving())return;const e=document.createElement('div');e.className='pop';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);const a=an(e,[{opacity:0,transform:'translate(-50%,0)'},{opacity:1,transform:'translate(-50%,-14px)',offset:.2},{opacity:1,offset:.7},{opacity:0,transform:'translate(-50%,-34px)'}],{duration:650,delay:d,fill:'backwards'});a.onfinish=()=>e.remove()}
 function ghost(o,frames,opt){if(!moving()||!o)return;const e=o.el.cloneNode(true);e.className='foe ghost';e.removeAttribute('data-f');e.style.cssText=`left:${o.r.left}px;top:${o.r.top}px;width:${o.r.width}px;height:${o.r.height}px`;document.body.append(e);an(e,frames,{duration:220,...opt}).onfinish=()=>e.remove()}
