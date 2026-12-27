@@ -10,7 +10,7 @@
 window.KBTM = {
   genres: { puzzle: 'パズル', logic: '推理', rogue: 'ローグライク', action: 'アクション' },
   games: [
-    { id: 'tusi', name: 'Tusi', genre: 'action', hue: 205, hard: 3, minutes: 1, play: 'play.html?v=f076564d', fit: [[320, 500], [600, 320]],
+    { id: 'tusi', name: 'Tusi', genre: 'action', hue: 205, hard: 3, minutes: 1, play: 'play.html?v=3be5d4b9', fit: [[320, 500], [600, 320]],
       color: { ground: '#011b1e', panel: '#03272b', line: '#285f65', faint: '#163d41', plane: '#12474c', press: '#24656c', face: '#3c8890', rim: '#52a0a9', sub: '#8ebcc2', ink: '#e3f2f4', key: '#8bdae3' },
       text: '画面を押して球を出すだけ。まっすぐ往復する球で、1つの円を作るゲームです。' },
     { id: 'biscuit', name: 'Biscuit', genre: 'puzzle', hue: 78, hard: 2, minutes: 3, play: 'play.html?v=b20ab389', fit: [[320, 500], [600, 320]],
