@@ -1,7 +1,6 @@
 /* 共通の部品：ロゴの形、アイコン、一覧の1行、ページの移動 */
 {
   const $ = (s, el = document) => el.querySelector(s);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
   /* 確定ロゴ（A案）の輪郭。assets/logo/kbtm/a/full-dark.svg と同じ */
@@ -24,21 +23,23 @@
       planes.push({ out: [-.8, .8 * s], d: `M${p(cx - far(bite), cy + s * bite)}${A(R, f, l, cy + s * far(l - cx))}V${cy + s * bite}Z` });
       planes.push({ out: [.25, s], d: `M${p(r, cy + s * bx)}V${cy + s * far(r - cx)}${A(R, f, cx + far(g / 2), cy + s * g / 2)}H${hx + bx}${A(bite, 1 - f, r, cy + s * bx)}Z` });
     }
-    return { left, right: hx + hw, top: cy - hw, hw, svg: planes.map(q => `<g class="pl${q.go ? ' go' : ''}" style="--ox:${q.out[0]};--oy:${q.out[1]}"><path d="${q.d}"/></g>`).join('') };
+    return { left, right: hx + hw, top: cy - hw, hw, paths: planes.map(q => q.d), svg: planes.map(q => `<g class="pl${q.go ? ' go' : ''}" style="--ox:${q.out[0]};--oy:${q.out[1]}"><path d="${q.d}"/></g>`).join('') };
   }
 
   /* 大きな見出し。横長は題字の線が角につながり、縦長は角が画面の左端から入る。
      .shape の中に絵を描き、.start（遊ぶボタン）を角に重ねる */
   function hero(el) {
     const shape = $('.shape', el), start = $('.start', el);
-    let first = true;
     const draw = () => {
       const w = shape.clientWidth, h = shape.clientHeight, wide = matchMedia('(min-width:760px)').matches;
       if (!w || !h) return;
       const m = mark(h, wide ? w - h / 2 : w - h * .4, !wide);
-      shape.firstElementChild.outerHTML = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"${first ? '' : ' class="still"'}>${m.svg}</svg>`;
+      const svg = $('svg', shape), pl = svg.children;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      /* 2回目からは形だけを変える。作り直すと、組み上がる動きが途中で切れる */
+      if (!pl.length) svg.innerHTML = m.svg;
+      else m.paths.forEach((d, i) => pl[i].firstElementChild.setAttribute('d', d));
       Object.assign(start.style, { left: m.left + 'px', top: m.top + 'px', width: m.right - m.left + 'px', height: m.hw * 2 + 'px', paddingRight: m.hw * .62 + 'px', fontSize: Math.max(19, Math.min(30, m.hw * .34)) + 'px' });
-      first = false;
     };
     draw();
     const watch = new ResizeObserver(draw);
@@ -76,7 +77,7 @@
 
   /* ページの移動：面が外へ開き、次のページで閉じて組み上がる */
   function leave(e, href, ground) {
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || calm.matches) return;
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     document.documentElement.style.setProperty('--next', ground);
     document.documentElement.classList.add('leaving');

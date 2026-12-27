@@ -12,7 +12,7 @@
     top.className = `hero g-${g.id}`;
     top.innerHTML = `<div class="head"><p class="tag">新着</p><h2 class="title" lang="en">${esc(g.name)}</h2></div>
       <div class="body"><p class="lead-text">${esc(g.text)}</p><p class="facts">${facts(g)}</p><a class="more" href="${link(g, '')}" data-id="${g.id}">くわしく見る${icon('arrow')}</a></div>
-      <div class="shape"><svg></svg><a class="start" href="${link(g, '')}#play" data-id="${g.id}" aria-label="${esc(g.name)}を遊ぶ">${icon('play')}遊ぶ</a></div>`;
+      <div class="shape"><svg aria-hidden="true"></svg><a class="start" href="${link(g, '')}#play" data-id="${g.id}" aria-label="${esc(g.name)}を遊ぶ">${icon('play')}遊ぶ</a></div>`;
     top.style.setProperty('--n', g.name.length);
     hero(top);
   }

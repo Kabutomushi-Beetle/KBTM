@@ -40,7 +40,7 @@ h2{font-size:22px;line-height:1.4}
 .shape{position:relative;height:min(52vw,320px);margin:12px calc(0px - var(--r)) 0 calc(0px - var(--l));overflow:hidden}
 .shape>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .pl path{fill:var(--plane)}.home .pl path{fill:var(--face)}.pl.go path{fill:var(--key)!important}
-.pl{transition:transform .25s var(--ease);animation:join .6s var(--ease) backwards}.still .pl{animation:none}
+.pl{transition:transform .25s var(--ease);animation:join .6s var(--ease) backwards}
 @keyframes join{from{transform:translate(calc(var(--ox)*100vmax),calc(var(--oy)*100vmax))}}
 .leaving .pl,.open .pl{transform:translate(calc(var(--ox)*100vmax),calc(var(--oy)*100vmax));transition:transform .4s cubic-bezier(.6,0,.9,.4)}
 .start{position:absolute;display:flex;align-items:center;justify-content:flex-end;gap:.6em;color:var(--ground);line-height:1;border-radius:0 999px 999px 0;white-space:nowrap;transition:transform .25s var(--ease)}
@@ -140,4 +140,3 @@ footer h2{font-size:16px;color:var(--key);margin-bottom:4px}footer p{color:var(-
   .search:hover,.pick:hover{border-color:var(--rim)}
 }
 .row:active .tab{background:var(--rim)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
