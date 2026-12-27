@@ -10,6 +10,9 @@
 window.KBTM = {
   genres: { puzzle: 'パズル', logic: '推理', rogue: 'ローグライク', action: 'アクション' },
   games: [
+    { id: 'master', name: 'Master', genre: 'action', hue: 163, hard: 3, minutes: 3, play: 'play.html?v=42adae11', fit: [[320, 500], [600, 320]],
+      color: { ground: '#031a10', panel: '#09281b', line: '#35604c', faint: '#163829', plane: '#1e4b38', press: '#2b614a', face: '#3e7d61', rim: '#7cbc9d', sub: '#93c2ab', ink: '#e8f8f0', key: '#a3dcbf' },
+      text: '長押しでピンを押し上げ、光った瞬間に固定。5本のピックで錠を開けていくゲームです。' },
     { id: 'tusi', name: 'Tusi', genre: 'action', hue: 205, hard: 3, minutes: 1, play: 'play.html?v=3be5d4b9', fit: [[320, 500], [600, 320]],
       color: { ground: '#011b1e', panel: '#03272b', line: '#285f65', faint: '#163d41', plane: '#12474c', press: '#24656c', face: '#3c8890', rim: '#52a0a9', sub: '#8ebcc2', ink: '#e3f2f4', key: '#8bdae3' },
       text: '画面を押して球を出すだけ。まっすぐ往復する球で、1つの円を作るゲームです。' },
