@@ -35,7 +35,8 @@
     document.body.append(s);
     $('.quit', s).onclick = close;
     if (canFull) $('.full', s).onclick = () => isFull() ? exitFull() : (s.requestFullscreen || s.webkitRequestFullscreen).call(s)?.catch?.(() => {});
-    $('iframe', s)?.addEventListener('load', fit);
+    /* 読み終えたら、キーボードでそのまま遊べるように、ゲームへ焦点を移す */
+    $('iframe', s)?.addEventListener('load', e => { fit(); if (document.activeElement === $('.quit', s)) e.target.focus({ preventScroll: true }); });
     listen('addEventListener');
     fit();
     $('.quit', s).focus({ preventScroll: true });
