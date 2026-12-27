@@ -8,8 +8,11 @@
    play     ゲーム本体のHTML（games/<id>/ からの相対パス）。書かない間は仮の画面を出す
    fit      ゲームが切れずに収まる最小の広さ [幅, 高さ]。縦長用と横長用を並べる。これより狭い画面では、全体を縮めて見せる */
 window.KBTM = {
-  genres: { puzzle: 'パズル', logic: '推理', rogue: 'ローグライク', action: 'アクション' },
+  genres: { puzzle: 'パズル', logic: '推理', rogue: 'ローグライク', rpg: 'RPG', action: 'アクション' },
   games: [
+    { id: 'ostraka', name: 'Ostraka', genre: 'rpg', hue: 303, hard: 3, minutes: 120, play: 'play.html?v=6354ddcb', fit: [[320, 500], [600, 320]],
+      color: { ground: '#180f23', panel: '#231831', line: '#5e4b78', faint: '#382c4a', plane: '#43305a', press: '#614683', face: '#7c5ca5', rim: '#a589cb', sub: '#c2b2db', ink: '#f2edfa', key: '#dfc7ff' },
+      text: 'HPはタイル。武器の形を敵の体に重ねて割り、地図を旅して魔王に挑むRPGです。' },
     { id: 'master', name: 'Master', genre: 'action', hue: 163, hard: 3, minutes: 3, play: 'play.html?v=46a545a1', fit: [[320, 500], [600, 320]],
       color: { ground: '#031a10', panel: '#09281b', line: '#35604c', faint: '#163829', plane: '#1e4b38', press: '#2b614a', face: '#3e7d61', rim: '#7cbc9d', sub: '#93c2ab', ink: '#e8f8f0', key: '#a3dcbf' },
       text: '長押しでピンを押し上げ、光った瞬間に固定。5本のピックで錠を開けていくゲームです。' },

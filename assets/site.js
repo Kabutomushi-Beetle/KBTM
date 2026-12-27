@@ -54,6 +54,7 @@
     puzzle: '<path d="M4 4h7v7H4zM13 13h7v7h-7zM4 13h7v7H4z"/><path class="f" d="M12 3h9v9h-9z"/>',
     logic: '<circle cx="7" cy="7" r="4"/><path d="M13 13l8 8M21 13l-8 8"/>',
     rogue: '<path d="M2 21h5v-5h5v-5h5V6h5"/><path class="f" d="M3 5h5v5H3z"/>',
+    rpg: '<path class="f" d="M22 2 22 7 11 18 6 13 17 2z"/><path d="M4 11 13 20M8.500 15.500 3.500 20.500"/>',
     action: '<path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle class="f" cx="12" cy="12" r="3.500"/>',
     x: '<path d="M5 5l14 14M19 5 5 19"/>',
     full: '<path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/>',
