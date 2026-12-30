@@ -32,7 +32,7 @@ header p{max-width:40em;line-height:1.65;text-wrap:pretty;word-break:auto-phrase
 .roll{transform-origin:690px 300px;animation:spin 9s linear infinite}.back{transform-origin:805.5px 351.5px;animation:spin 4.5s linear infinite reverse}@keyframes spin{to{transform:rotate(360deg)}}
 .wave{animation:wave 9s linear infinite}@keyframes wave{to{transform:translateX(400px)}}nav .mv{animation:none}
 /* 下 */
-footer{padding:112px max(36px,calc(var(--ir) + 12px)) calc(64px + var(--ib)) max(36px,calc(var(--il) + 12px))}footer p{margin:6px 0 0 54px;font-size:15px}footer .lg{margin:0 0 12px}.slot{width:48px;height:48px;border-radius:50%;flex:none;border:3px solid #bbb}
+footer{padding:112px max(36px,calc(var(--ir) + 12px)) calc(64px + var(--ib)) max(36px,calc(var(--il) + 12px))}footer .lg{margin:0}.next{position:relative;margin:0 0 0 54px;padding-top:36px;font-size:17px;font-weight:700;line-height:24px}.next::before{content:"";position:absolute;left:-32px;top:6px;width:22px;height:44px;border:solid #bbb;border-width:0 0 4px 4px;border-image:none;border-style:dashed}.slot{width:48px;height:48px;border-radius:50%;flex:none;border:3px solid #bbb}
 /* 見つからないページ */
 .lost{--t:#111;--g:#fff}.lost section{padding:40px 36px 60px 114px}.lost h1{font-weight:700;font-size:26px}.lost section p{margin-top:8px;text-wrap:pretty;word-break:auto-phrase}.lost .play{font-size:18px;padding:12px 32px}
 /* ゲームのページ */
@@ -48,7 +48,7 @@ nav{--l:#111;padding:44px 10vw 20px;background:#fff}nav div{display:grid;grid-te
   :root{--w:4px;--b:32px}
   header{display:block;padding:calc(16px + var(--it)) 18px 18px 44px}header .lg{margin-left:-26px}.lg .mark{width:42px;height:42px}.lg .word{width:128px}header p{margin-top:12px;font-size:15px}.filter{gap:0 11px;font-size:14px}
   .card{display:block;padding:30px 40px 22px}.say{padding-top:18px}.say b{font-size:16px;line-height:1.6}.say i{font-size:13.5px;margin-top:4px}.lr .say{margin-left:-20px;padding-right:4px}.rl .say{margin-right:-22px;padding-left:4px}
-  footer{padding:92px 18px calc(48px + var(--ib))}footer p{margin-left:26px;font-size:14px;text-wrap:balance;word-break:auto-phrase}.slot{width:42px;height:42px}
+  footer{padding:92px 18px calc(48px + var(--ib))}.next{margin-left:50px;font-size:16px}.next::before{left:-31px}.slot{width:42px;height:42px}
   .lost section{padding:26px 18px 40px 44px}.lost h1{font-size:21px}
   .game .say b{font-size:17px}.play{display:block;text-align:center;padding:12px;font-size:20px}.game header{padding-bottom:22px}
   .more{display:block;padding:30px 44px 40px}.lr+.more{padding-left:20px}.rl+.more{padding-right:20px}.more figure{max-width:420px}.text{padding-top:22px}
