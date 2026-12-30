@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Nine</title>
-<meta name="claude:search" content="線で輪を描く高難度のパズルゲーム。塗りのひし形で必ず曲がり、ほかの場所では限られた数だけ曲がれる。3問ずつ3組、9問が並ぶ。暗い藍色の地に、線とひし形だけで描いた最小限のデザイン。Loop drawing logic puzzle, similar in spirit to Masyu.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- タブアイコン（カブトムシゲームのロゴ） -->
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEWklEQVRYw7WXbWyTVRTHf7fb2m0MzVq6l4qLUkVAsmVkZYPglsVpxERFjYFkiWMiiAtMiAOjTh2LbuhURDBmMxD8YPigJAOJIc6hi2S8DJYSxosgQ2CvlG6Tbh1t114/lJJtz9O3MP/J8+HpOed//vecc+99KhiH2FmmJRpYBTIHmCeE0DAFkFL6gHMgTvpg11hnz5GATQDwkDFNGxO3FSlfFUKIqUgaQowEscftEpvo7rbHAmhj4r4SsJwIcxtSDMw0Z2BINQJg77dx/e+rDNgGwsbeWWCpNl5q3LBSaM2mFQL2RrqCqvoa0jNMqraeq11sWVsZRT18z2oEcmUoF11CPMXlJeiNegD0KYbglblTEb1RT3F5CbqE+HD1eEuDZE4w82NZc9jSUEv+0kJkFOuSQP7SQqrqP+GRx2eHcpyjkUKkqdmKXnqGjbXvkDwj2a81oDnEnARsAQ+90UBF3bsUPleknl+INI0A3WTDgicsvLJ6xYRk0WyOyXHL3ywma1G20g90in1uNKVS+vZqhbNP+psgZfBmBGy+ST5CCFZtWoshVTk/CgGrNq9Bq9MqHQPljaAFGhUfXYKO0oo3lDE6syma+WJHY4OqQAC3y836ZWuioSPqo3bIPhjCFv4gmozY8S/bfvyGxKRpqo676+o5fvgoF6znSTGlqvqcPdUBQO6Ti3mtQr0So04nG14uU1bAkGIImhwgJ38hAI3f/6RaBbvNzv49+wBYWJAXlCchMfHuoTZBwExzRshSZeZmM9+SxcitYWrKq+hoO82IYxjHkANrazs16z9i1DlK1qJs5lsyQ3I98PCDyhZMm55EOJRWvM7uz+o5e6qDHR9uU4rMy2alyhaejPG57gpw33aHDUy6bzrlH1fQ1nKM3w80c/ncJQDM8x6l6MWnWbDEEpYDwHXbpRTg8YQXEIClIA9LQR7rlvlXu/mL9yOOBf92DeDuDPRd742K5F7Q1XlNKaC/qw/7Dfv/nrzvWg//DgwpBQCcOWGNjk0K/xMFzrSdnvA+QUDTvkP4fL7I2YT0PxHC5/XSvL8puICbfTZam45ETBgt/jzUwuCk70bFXXDwh0acwyNTntw54uSXvT8rflcIGLQN8PUHXzLm9kxZ8jG3h+3v1ake4aq34ZULl9lVV4/P6w3NHMEQese8fLf1W/65eEXVrpGSv9QM7UdOUruxmpt9tuDsYYbwRk8/NeVVWI+2q+uX8rgGgTUYwbVLV6kuq+Twgd+iaonH7aa58VeqyyrpunI9uH6wirhZ6TkaIdrCkSbdn0Th80+RW7gYY7r/+3/dC/47f+f+BgD6u/s41tzKHwebcTpCD7KU0isFuQJAazbtEVAS6Qr1Rj2zM+dyouUYAJb8hVywnp9wwoWDT8rtns7eDf4JMplm6BLkeRAzIma4N3S5bnnmYrMNxwDgcDi9g8OfxyYnDUpEmkBqJCRO1T9lKaVPQL8UXBSST12dvctxOt0A/wGbkob8rBqBXwAAAABJRU5ErkJggg==">
@@ -12,7 +11,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&text=0123456789.:vShiftSpaceZY&display=swap">
 <style>
-/* 配色：藍。1つの色相を明暗だけで使う */
 :root{color-scheme:dark;--ground:#0e1727;--panel:#172135;--line:#425578;--faint:#2a374f;--plane:#2d3e5d;--press:#455b82;--rim:#7793c4;--sub:#a0b2d2;--ink:#e8effb;--key:#aacdfb;
   --num:"Tenor Sans","Hiragino Sans","Noto Sans JP",sans-serif;
   --st:var(--safe-t,env(safe-area-inset-top,0px));--sr:var(--safe-r,env(safe-area-inset-right,0px));--sb:var(--safe-b,env(safe-area-inset-bottom,0px));--sl:var(--safe-l,env(safe-area-inset-left,0px))}
@@ -29,13 +27,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .icon:active{background:var(--plane);color:var(--ink)}
 .icon:disabled{color:var(--line);cursor:default;background:none}
 @media(hover:hover){.icon:not(:disabled):hover{color:var(--key);background:var(--panel)}}
-/* 操作：縦長は上下、横長は左右に置く */
 .bar{position:absolute;display:flex;background:var(--ground);border:0 solid var(--faint);transition:opacity .4s}
 #top{top:0;left:0;right:0;padding:var(--st) calc(var(--sr) + 6px) 0 calc(var(--sl) + 6px);border-bottom-width:2px}#top .sp{flex:1}
 #low{bottom:0;left:0;right:0;padding:6px 0 calc(var(--sb) + 6px);justify-content:center;gap:12px;border-top-width:2px}
 @media(min-aspect-ratio:1/1){#top{bottom:0;right:auto;flex-direction:column;padding:10px 6px 10px calc(var(--sl) + 6px);border-width:0 2px 0 0}#low{left:auto;top:0;flex-direction:column;padding:0 calc(var(--sr) + 6px) 0 6px;border-width:0 0 0 2px}}
 .off{opacity:0;pointer-events:none}
-/* タイトル：線が題字になり、そのまま下のボタンへつながる */
 #home{position:absolute;inset:0;transition:opacity .45s;pointer-events:none}
 #home>svg{position:absolute;inset:0;width:100%;height:100%}
 #home button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);display:grid;place-items:center}
@@ -43,7 +39,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #home .sub{background:var(--ink)}#home .sub::before{content:"";position:absolute;inset:3px;background:var(--ground);clip-path:inherit}#home .sub .i{position:relative;width:26px;height:26px}
 #home button:is(:active,:focus-visible){background:var(--rim)}
 @media(hover:hover){#home .play:hover{background:var(--ink)}#home .sub:hover::before{background:var(--plane)}}
-/* モーダル */
 dialog{border:2px solid var(--key);margin:auto;color:var(--ink);background:var(--panel);width:min(440px,calc(100vw - 32px));max-width:none;max-height:min(760px,calc(100% - 32px));overflow:hidden}
 dialog:focus{outline:none}
 dialog[open]{display:flex;flex-direction:column;animation:in .16s ease-out}
@@ -58,6 +53,7 @@ dialog::backdrop{background:var(--ground);opacity:.86}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:50px}.row>.i{width:28px;height:28px;color:var(--key)}
 .sw{width:92px;height:46px;border:2px solid var(--rim);display:grid;grid-template-columns:1fr 1fr;padding:4px;place-items:center}
+@media(max-width:359px){.row{gap:12px}.sw{width:72px}}
 .sw i{width:26px;height:26px;border:2px solid var(--rim);transform:rotate(45deg) scale(.8)}
 .sw[aria-checked=true]{background:var(--plane);border-color:var(--key)}.sw[aria-checked=true] i{grid-column:2;background:var(--key);border-color:var(--key)}
 .how{list-style:none;display:grid;gap:14px}
@@ -66,6 +62,7 @@ dialog::backdrop{background:var(--ground);opacity:.86}
 .how .fs p{align-self:center;font-size:15px}.how .fs>div{position:relative;background:var(--ground);aspect-ratio:10/11}
 .how .fs svg{width:100%;height:100%}.how .fs .m{position:absolute;right:3px;bottom:3px;width:20px;height:20px;color:var(--key)}.how .fs .no{color:var(--rim)}
 .how p{line-height:1.55;word-break:auto-phrase}
+@media(max-width:359px){.how .fs:has(p){grid-template-columns:1fr 1fr}.how .fs p{grid-column:1/-1}}
 .keys{display:none;flex-wrap:wrap;gap:10px 22px;border-top:2px solid var(--line);padding-top:16px;color:var(--sub);font-size:14px}.keys span{display:flex;gap:6px;align-items:center}
 kbd{font:inherit;color:var(--ink);border:2px solid var(--rim);min-width:28px;padding:0 6px;line-height:26px;text-align:center}
 @media(hover:hover) and (pointer:fine){.keys{display:flex}}
@@ -79,27 +76,27 @@ kbd{font:inherit;color:var(--ink);border:2px solid var(--rim);min-width:28px;pad
 </head>
 <body>
 <h1 class="sr">Nine</h1>
-<canvas id="cv" tabindex="0" role="application" aria-label="盤面。矢印キーで点を移り、Shiftと矢印キーで線を引き、スペースキーで印を置く"></canvas>
+<canvas id="cv" tabindex="0" role="application" aria-label="9つの問題。矢印キーで点を移動し、Shiftを押しながら矢印キーで線を引き、スペースキーで◇や×を置きます"></canvas>
 <div class="bar off" id="top"><button class="icon" data-a="home" aria-label="タイトルへ戻る" title="タイトルへ戻る"></button><span class="sp"></span><button class="icon" data-a="how" aria-label="遊び方" title="遊び方"></button><button class="icon" data-a="gear" aria-label="設定" title="設定"></button></div>
-<div class="bar off" id="low"><button class="icon" data-a="undo" aria-label="1つ戻す" title="1つ戻す"></button><button class="icon" data-a="redo" aria-label="やり直す" title="やり直す"></button><button class="icon" data-a="wipe" aria-label="線を全て消す" title="線を全て消す"></button><button class="icon" data-a="zoom" aria-label="全体を見る" title="全体を見る"></button></div>
+<div class="bar off" id="low"><button class="icon" data-a="undo" aria-label="1つ戻す" title="1つ戻す"></button><button class="icon" data-a="redo" aria-label="やり直す" title="やり直す"></button><button class="icon" data-a="wipe" aria-label="線をすべて消す" title="線をすべて消す"></button><button class="icon" data-a="zoom" aria-label="全体を見る" title="全体を見る"></button></div>
 <div id="home"><svg aria-hidden="true"></svg><button class="play" data-a="play" aria-label="始める" title="始める"></button><button class="sub" data-a="how" aria-label="遊び方" title="遊び方"></button><button class="sub" data-a="gear" aria-label="設定" title="設定"></button></div>
 
 <dialog id="how" aria-label="遊び方"><div class="dh"><h2>遊び方</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db"><ol class="how" id="howl"></ol>
-<div class="keys"><span><kbd>←↑↓→</kbd>点を移る</span><span><kbd>Shift</kbd><kbd>←↑↓→</kbd>線を引く、消す</span><span><kbd>Space</kbd>◇、×を置く</span><span><kbd>Z</kbd>戻す</span><span><kbd>Y</kbd>やり直す</span><span><kbd>0</kbd>全体を見る</span></div></div></dialog>
+<div class="keys"><span><kbd>←↑↓→</kbd>点を移動</span><span><kbd>Shift</kbd><kbd>←↑↓→</kbd>線を引く、消す</span><span><kbd>Space</kbd>◇や×を置く</span><span><kbd>Z</kbd>戻す</span><span><kbd>Y</kbd>やり直す</span><span><kbd>0</kbd>全体を見る</span></div></div></dialog>
 
 <dialog id="gear" aria-label="設定"><div class="dh"><h2>設定</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db">
 <div class="row"><svg class="i" data-i="sound"></svg><span>効果音</span><button class="sw" role="switch" data-s="snd" aria-label="効果音"><i></i></button></div>
 <div class="row"><svg class="i" data-i="music"></svg><span>音楽</span><button class="sw" role="switch" data-s="bgm" aria-label="音楽"><i></i></button></div>
-<div class="row"><svg class="i" data-i="motion"></svg><span>動き</span><button class="sw" role="switch" data-s="mov" aria-label="画面の動き"><i></i></button></div>
+<div class="row"><svg class="i" data-i="motion"></svg><span>アニメーション</span><button class="sw" role="switch" data-s="mov" aria-label="アニメーション"><i></i></button></div>
 <button class="btn" data-a="ask"><svg class="i" data-i="retry"></svg>最初からやり直す</button><p class="ver" id="ver"></p></div></dialog>
 
-<dialog id="ask" aria-label="最初からやり直しますか"><div class="db"><div class="big"><svg id="askpic" aria-hidden="true"></svg><p>引いた線と、解いた印が全て消えます</p></div><div class="two"><button class="btn" data-a="close" aria-label="やめる"><svg class="i" data-i="x"></svg></button><button class="btn main" data-a="reset" aria-label="最初からやり直す"><svg class="i" data-i="check"></svg></button></div></div></dialog>
+<dialog id="ask" aria-label="最初からやり直しますか"><div class="db"><div class="big"><svg id="askpic" aria-hidden="true"></svg><p>最初からやり直しますか？<br>引いた線は、すべて消えます。</p></div><div class="two"><button class="btn" data-a="close" aria-label="やめる"><svg class="i" data-i="x"></svg></button><button class="btn main" data-a="reset" aria-label="最初からやり直す"><svg class="i" data-i="check"></svg></button></div></div></dialog>
 
-<dialog id="done" aria-label="1つの輪になりました"><div class="pic"><svg id="donepic" aria-hidden="true"></svg></div><div class="db"><p class="time"><svg class="i" data-i="clock"></svg><span id="dtime"></span></p><div class="two"><button class="btn" data-a="close" aria-label="盤面を見る"><svg class="i" data-i="eye"></svg></button><button class="btn main" data-a="fin" aria-label="タイトルへ"><svg class="i" data-i="home"></svg></button></div></div></dialog>
+<dialog id="done" aria-label="1つの輪になりました"><div class="pic"><svg id="donepic" aria-hidden="true"></svg></div><div class="db"><p class="time"><svg class="i" data-i="clock"></svg><span id="dtime"></span></p><div class="two"><button class="btn" data-a="close" aria-label="描いた輪を見る"><svg class="i" data-i="eye"></svg></button><button class="btn main" data-a="fin" aria-label="タイトルへ"><svg class="i" data-i="home"></svg></button></div></div></dialog>
 <div class="sr" id="say" aria-live="polite"></div>
 <script>
 {
-const VER='v1.0.3',SHEET='00507080a0b243b405354526567696387888b8590b6bab1c6d0f3f8g3h',STOCK='122334400',SE={"select":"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51bUlpED54tv/876W02uGOhQI36zgfCgZjVYvgZ4iI3NE//rrEJV9ZcI8BqsRD//zdvyZG83/+oWa7/lv+QqCgT9P//37wjIg8om4t9iI0P/+1LECINMNVccAvKQwXIu44R+UhgRI6jsW8N0kbYYYDEJwdZBAbZZD5Nlwvlpv/nX5r5Ms46QUImn9IL3H2Jg2GsBk5AuIxUv/+H7PU6jMRIDWFybV//yd/kWIH//VcSkr9Zp/JCAWLf///nbAyIhpFNxhV4RmAaLU/zuONqddYwACw0skwdbPOGB0y9/86+o/2OVj4Dm/1GIfRE4TxdHSCFCJKbI//esWlumgTIGNOF5f//Jr+TJFv/+wyK/6//861UQCLmv///dAE4Gm54Z7P/7UsQHAEnZRRwpbnKRLiij8K1CUAVRCIut4fllVmm6ipUcu7opRnJkkT7//Ov0Pesaxd/zgudSyio2Cygbbf/6h8P8gQBFSdS//5Z/mREf/+oevZ+sWmSSgAUMmdk1rOZu+h9zAlDzqO/wdSEwq3zvP1XgAVJm70LvjFOmg57/9fo+vF8Pb/1kdnKgxUaf/+Tf5dBOK3//mH86f//809361VBf+v/X86jSxJBNxvYCMoDwqn+dx5fkDfjwMOmHkaFDN4oXDMwNv/1v0vVkcMJ///tSxBeDyglHEgLyUME8KOIALjYY6AlFnTRKIDtIir//kEf1DnAh0eXb//K7fmBh//1E36f6QFv/+/XX3ECIcVnpkOAqQCILW8N5U1LGmUgUZHHyKHBp1b50yMT//6/b+obn+9ILJ1opGQEoISP/6sht1LKIAOC1v/+Xf6y7//5Jf/kf+pU63wBAMNnupdu9ldecCBFhqPzuhUsKAuR87y7coW6AVFMepF8zEbL54+Uf/7//Wbf50XlqSw4yh//1lH6i+B5lD//zL/Nv//Lv/5H/+1LEJYHJYUcPCG2ygTmo4EAtthgMm///9fEk7XOicC0QFKAgqe+9ljZo4cWeY0fn6aoYkKjfgkCeTB5f///pLb/OFNVFE6B6kr//1D2S1smPQEhHq3//MW9Lb//qJb/8j/1qCt///5bmnpVLDchpQuDA4Oi9TdaVQy4RfUEsR1MQJNSoZOLxkMSx3///6m/5xyshxEAsJzf/6j1u7E4A4KY7Jf//hv+n//cAIBi////40EDMpj848L8MSjs5bvSmCF9oADdYEUYlyWumy4OQXP/7UsQ2gwjk7vIBbVDBIzPaCByeGV2////X/RWOzVY7//09nEUUkCTf////////sn+ajm//+w9LTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tSxEyDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=",
+const VER='v1.0.4',SHEET='00507080a0b243b405354526567696387888b8590b6bab1c6d0f3f8g3h',STOCK='122334400',SE={"select":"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51bUlpED54tv/876W02uGOhQI36zgfCgZjVYvgZ4iI3NE//rrEJV9ZcI8BqsRD//zdvyZG83/+oWa7/lv+QqCgT9P//37wjIg8om4t9iI0P/+1LECINMNVccAvKQwXIu44R+UhgRI6jsW8N0kbYYYDEJwdZBAbZZD5Nlwvlpv/nX5r5Ms46QUImn9IL3H2Jg2GsBk5AuIxUv/+H7PU6jMRIDWFybV//yd/kWIH//VcSkr9Zp/JCAWLf///nbAyIhpFNxhV4RmAaLU/zuONqddYwACw0skwdbPOGB0y9/86+o/2OVj4Dm/1GIfRE4TxdHSCFCJKbI//esWlumgTIGNOF5f//Jr+TJFv/+wyK/6//861UQCLmv///dAE4Gm54Z7P/7UsQHAEnZRRwpbnKRLiij8K1CUAVRCIut4fllVmm6ipUcu7opRnJkkT7//Ov0Pesaxd/zgudSyio2Cygbbf/6h8P8gQBFSdS//5Z/mREf/+oevZ+sWmSSgAUMmdk1rOZu+h9zAlDzqO/wdSEwq3zvP1XgAVJm70LvjFOmg57/9fo+vF8Pb/1kdnKgxUaf/+Tf5dBOK3//mH86f//809361VBf+v/X86jSxJBNxvYCMoDwqn+dx5fkDfjwMOmHkaFDN4oXDMwNv/1v0vVkcMJ///tSxBeDyglHEgLyUME8KOIALjYY6AlFnTRKIDtIir//kEf1DnAh0eXb//K7fmBh//1E36f6QFv/+/XX3ECIcVnpkOAqQCILW8N5U1LGmUgUZHHyKHBp1b50yMT//6/b+obn+9ILJ1opGQEoISP/6sht1LKIAOC1v/+Xf6y7//5Jf/kf+pU63wBAMNnupdu9ldecCBFhqPzuhUsKAuR87y7coW6AVFMepF8zEbL54+Uf/7//Wbf50XlqSw4yh//1lH6i+B5lD//zL/Nv//Lv/5H/+1LEJYHJYUcPCG2ygTmo4EAtthgMm///9fEk7XOicC0QFKAgqe+9ljZo4cWeY0fn6aoYkKjfgkCeTB5f///pLb/OFNVFE6B6kr//1D2S1smPQEhHq3//MW9Lb//qJb/8j/1qCt///5bmnpVLDchpQuDA4Oi9TdaVQy4RfUEsR1MQJNSoZOLxkMSx3///6m/5xyshxEAsJzf/6j1u7E4A4KY7Jf//hv+n//cAIBi////40EDMpj848L8MSjs5bvSmCF9oADdYEUYlyWumy4OQXP/7UsQ2gwjk7vIBbVDBIzPaCByeGV2////X/RWOzVY7//09nEUUkCTf////////sn+ajm//+w9LTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//tSxEyDwAABpAAAACAAADSAAAAEVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=",
 "cancel":"//tQxAAACdDxEhQUAAGInGu3EtAAHwfzGMY3/Lu8A0ABgLgvBuLi4ufAu6CgpUi4NwWA0FERESRQUMRESQbgAAFA8MpEFEd3LFxcXe5d3d3vd/hK9ERET0d3d3e4Fz3P4YqBD/7f73GEJJlMDu1sWACsKEe15igl2dMAkQwowKzw95WS5DNAngOYdoDvEoZM3UwnhMJYuoObueT1kicN0jF3epNNDnEB7q8e3d0L6BkyD5kSK2srppv6zBRmP1nv5ArKA69SWaqaiWAE2DpsJ//7UsQFAAu05U38mgABZqEsvMaWNjWkXWeXnMlNgU4okFiBi8fIsshogKAhqAw2EJRwk6ix+pqKJGkQZ0UaknP0y86u/1okaKo1R7sr7C6J4rJUVpWUkk60eqrQVnyYK0GvRWGuxP6g68RMy8uAOSqOQLh4RMIScNCcHKCipK0STgSyQsMj+3E1EittelonTEUGv6kFopUVnnPooIpoGJNHaKNt/+PLI8+pktVC2V7IgqUPhMpVboptupRpDz7v3Q+HKoBJJEA0iqMn/fsuGU9///tSxAcACzkta4WM13mJpeu8bCIRDP6/QIaeUwdl8IMgAAFDgcAACAAAoGLgAIiJvxOJ289C3c//4gRK5V+J7/xC6fw3fRDCEJJhazCCZgQhGeIaIe7aIaMc+4BAAjvMwiaqYmmAGGZXcDkM5JIFIyColHDjSF085X/7VHu326pSRajMZvVqXtvXhaKE+q0Uv3zUf/zTNLNZKR8dVnDGHsVarF/81//8f/PAs0iociYkOQBQ9mvb4a1XZdm1NyJBXmjOVXiZqpmAAy1tqBoR37j/+1LEBoALCQdr5iyxcYgurrxmCtbyfoNwVHsWHL9xpdiEtUnWL/zC/gPgNNv91Oi64UY0BCWLIMm77UZpNVU6/4FZSrY5Asau79JE57U1Uieu9HFaiQsib+hgDJOFewVWHd3h2AErGkJPB+x32DMTAkAdYhRB15/2//OGb/469hwA4o3xDQRIKZ+kUmdleVX4437EdL/nsk9v/+RvQWgAAADfOhCL/IT///Y7pO9jyZ0nEKd0gYvzvV6oAEUW8p+NB9V6zMrIcQLTbU27WaNxHf/7UsQHAAvNc1nkxFDBZxnrvPGbGrETTypIThclZLRSjWspFq6Ir4qKbaiaTHJD+AAcjCsXXaZdSy1ZHKxNZs03f69P++wln//8pWMZ9P5uxn00lK3MZzIZDV/mM/LKgYUeOlvyKtEQ7Q5hQpG5gytzjzAVbOn0OXCPkcXiHKxILlgVW1fr5N+b/JggSKkc3Nrff+wtU/8u3/7dOKWacogKU5KmmX/0uKS7bLukgQibOEX/YWej+s7GqsBkKTyEKkpN/qAAKaTi6ctX9XOS6tGo//tSxAiAjEz7OYwNeMF0mqYsnS4ZBos5RFneee7a3P7yzKjUmZqzGggpXWQX+a38pgAhyfkObI6ftv336q+Q9LJH7aqnBKMzLs4wz9kpA0jsijGDZaJia/mW/7IZap4XDQo88Lf9IKSVtAgsACVs39lGMFxTBcnolmyJPwrjB1/aaMtgHJgcmq2uXs6SOQ+poehC7ELjBYm5K7bad8cRvazPKdH30vNNo9Z2pbvUNTaXMi+ncotOhEqpWZrE1N+7HwCLqgAmrMAgwQJCjP/Lz9T/+1LEBoALaNMvheTQwXAapJUMohi81JpqkeTeUk3uq4wOqObpYAMWISMi9JjWuVIk7ojGE549S2kqpdTNbMbU00xqONCaG0ukq52Kj/OySTO+/s+W5ASPGoHE7zt9bHBkJtsAoAAtQB46L3VoJTFLd1KXvDq7Sad8dPCYNotzItT/L83dfQVLDXl3vzMi6HuJkuxxNcxOQ6kk9GKUzXFm5NjaV2VHn06IZh4g0DgBwUGkjgYBaeNXWEwbCP/8suoBVsIgEIF4UdJR0iYnVl3NOf/7UsQIgAo4zykEZNDBMqCjCSyKEDvMklCgKbwiYMjfGOSu5KYjNPq3JVFZjNpDRrMTMTiyrdnp2dvLZ+S7tG92Lb13+b/j/Nbe8a5oBREw5aH1CvUkFACIEB4Y57p2OIJr0FIIM9BsORAVyHqsY4z4DSDYcRkXMK4s57sjA4cS6jJeuiMTyMi0MkxNypKCRTF+zr973et/67qkwVqPnv0f/RUAEAlRFC5HFCCiSWvVVVb3mkjktZ3gupX0FOMyICiLpRaGo1TWToNA0DUGgaTB//tSxBcDCKhLFGebA4EcHF1A3AoIoGqxEe1HvuK/7slLHed/f3NK6P9qbWpNwLkN04fU/rrRRZFbon51+i6pKY78LYBlnJrGAplM6/T/Yvp7qQCFfrT1+Y2j3X1Lo6mqFY8CrVGiMOkstUBXHeWnf/PdGhUABqEEFhLIp9WexrXaBqqmA0o2PAvhE4WmkC60VpgW/////qFU4pq8ChQ1H/iqWr7PGETNQuwyr7FMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+1LELoPHGEK+RgMGwAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==",
 "line":"//tQxAAACiF/HtQCgAl1oq33DqACAD6AAf8/zvOfkJUhCf/5yEIQhCMcOCjHOc71f/kZRMPi4gAYHdCTnfOc5zv0I3ORp3QhCZCEqc5CTnPyE+pyEJU5zzn//OeQPh8frwwAAP8PA48Hmj0mjqURBEABIJ+FMaIPGZoDx1jGGYnkgsuegFQRYlBwnICQkU8cHpOSFnKtRmQnRhXOOPkyt5hIt2OzTl/1ZXRmKa3z7mXU89OZcz///HYsls0Yp/6Hfku1at3UeIqVVWZDM8+AEP/7UsQGAAvdBXfY9AABbyDqu5gwAAFM7lj1v6We1xEoKSoDKUR8mB1AsHYBBQcKIzL0WfajR8xK86TfzCrPJ82h8xEjW//+K975mpj//5vcYYhdz/JUf///cn8WMPNXSP4nDO+5ZI7S+dbw7IRO0A04biw2EEaj8eiapFR8pC09IKxBIcQYWKFNjkY4BeBebsC2b/6GH/KrNVz4a+VRsjLv1YxeefVl/52XypfSvqq65BS43WdhR7Rj1qf3mut3ppiUbJUFaIWJZEQjAALma1na//tSxAaAC/R/QfTDAAFoHai3DtACelVemPi0JScPT0GCpjkZY1J0fVVV1X/eZmZyvT5ZLvOb+aaRLHkQaPQ7rgYChJIuJREy4SrJD1zoCne6pQVUBRCWln35UJPJMBUzIklHg0N0qLABiQSCQWywViMNBAIAfr4DGG2JCmLY4x5onEuYAX4tyouoGKqnLhLk4eDLRUn8lDpLlY46TJf5uOc3QOj3XMlp0f6ZKFw0LhmS6tTtUr/l98E3//BAE3g+UOIAbba3a2bbR6SOSSOMD///+1LEB4AMTNthuLWAEV0vrvcMUAJNNF9A4Jq0nzjZPckgkFzSpZRCD8PJCkv9E2s41Ukmh82mL4ZXWKA+LYjk+Kdxd3K/E1b2rO+uqiJ+q2P5c23POi8YbDu8wkHCzCdvves+sX9YicBdbs7VWrVY42GQiGQj//2f0QLNNLBHuRjHARUdHFA+8j6lMPJIUh7MVnFA+KocTIOXVNSTqMIVVl/ihz5zr//60zmFJfun/xAjKeOxPt////JV/yIJ/00KuZZjIiUFAP9WYhvN5BUCl//7UsQIgAykzVXc8wABbpnqtBYMrqrlUvCdPpXqRQkAowl35qOVRcL9otVeZ/ZL1VV/3mUZI1rVXIz/Xrf3n+cee1du+fc3TcOzuh5MJA0JSxEZPcjEKbeKuDR5cNleRdK4drnTywmGtA2/9sscUSBJycr1WhyLT85PTE9SiTrR9dBVI2cT7Umao3HQ4zf//VVWBq1Q9fU4BCj4YVqX+v7N6/hRMkRMyHbTxUiQYpBYRElAUgHWsOnSowS4dEoK/Ev+SRiV2fYGJDMwE5qwUZgo//tSxAYDi6lpCAAAYEk0q5lEMI/akrxtqQV1X2sbjH7GvDWHDCij7s2uUFBRmgEJL1L8KJDCv2ZZSbgplJSOqq+GZmmuv1SUvn/rSY1zq6yrV1pH9UuN7eQZ35TZVJWSXVRX/7sWA/50mWyw8gwUGjoZMrQ12pNasNf1q7WUj///vlDJgtLlJjU/mUJDXzJhy5kaa7CTTQia+Z/qUNnYTXxGfphIIOsKiokfaFMsVKywas1qTEFNRTMuMTAwqqqqqqqqqqqqqqqqqqqqqqqqqqo=",
 "cut":"//tQxAAACgEDLrQkAAFvIC//ElACBAADf5GyEIwcGhkvZAoKUQKInCIgu+ibueKGJuLi7oDcPz7hERHuETd99Eyxc8gBcG49EksXt3d3/cUTd9E0Sv9Ef+Xd4Fz7EH2l//5z/BB3eHhWdUBEUzBoJBoSSyUAu8qsrrgITWgkuT6d3QmJK2wqHyOzyuwfFyxEV85hQDuodDv+x3OhlGDxI34oMHOS40yjg7/1Rm2cmv1/bFhQwUAhRQMsUBbwP6F+Of///v9tq21Ik4xAIxQIcP/7UsQHgAxdUYW4w4AZehNq/5hQAE2z0Tb7eV6iyDGnhsKTR1VJzBIEUUs7SgPBYYIBOC1zp571kiSsacz3q5k/7NMdXLiQeY5imUTT/MPPYbllT//9FB4PKZ5lv//9huKDTRQaOoPYGvm7u9WMsJAKMdbCsQSUKACKh/QR6PiyUGHzGXDwMB1lGlQRIPSURDo/UpSlFTXR6Zu15pSlcvVkUVAQKhUBPSWPNV9mVh0NaYKqUAjxIkXCRsRedxzxnxFceUs7csBKJmeYqHZEAArc//tSxASACsihQcQkY8FNISTgMwqgEWRJqD4ZbSWJgUHlyUlRNPgmzqoncWu3NYfmJDAShjj9LI2z5HeQ6TD1goajQcMLjhxrItT/Rc/NKLGCWk6toCPNcd7eauWteqhR4kRAAq0CGuzUjWr7N9zLaM9DCqmzLEpkjGmgQC1nnsaEttbjyaqjXw65UDJNJLsSAS0bAgYComwE8vLlUvoYxflEhmUql6FLWGAx6V4lchn/O19v4aoAorSAAUJGAm1jZTLpcaXPmq1V/Zjn4ZmPjBr/+1LEDYIKxKcHQYjaAQUd0MgwGOiJjBQE2+rKJBPLb9o1Hf2SBU4BmFWeeLcllT3PIApEJAISirpUBB2xpGsJPQDQig0JQCRksKhIKiHJSzN3QFDWOjl3Z2dnaTRRZlobm07Pm5/2dtzf/uVJxZRZpRpRZR5h7tebNOzO15v//////Z6mnKLLKFhYWFxVn6hZFUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==",
@@ -119,68 +116,54 @@ qa('.icon,#home button').forEach(b=>b.innerHTML=ico({zoom:'out',close:'x'}[b.dat
 qa('[data-i]').forEach(e=>{e.setAttribute('viewBox','0 0 24 24');e.innerHTML=IC[e.dataset.i]});
 const root=document.documentElement,css=k=>getComputedStyle(root).getPropertyValue('--'+k).trim(),C=Object.fromEntries(['ground','panel','line','faint','plane','press','rim','ink','key'].map(k=>[k,css(k)]));
 
-/* ---------- 盤面 ----------
-   12×18の点が1つの格子に載っている。9つの枠と、その間のすき間は見た目だけで、線は枠を越えられる。
-   塗りの記号では必ず曲がる。ほかの点で曲がるには、その枠の◇を1つ使う */
 const GX=12,GY=18,N=GX*GY,HX=1.75,HY=2.5,EX1=9+HX*2,EY1=15+HY*2,DOTS=new Set(SHEET.match(/../g).map(q=>parseInt(q[0],36)+GX*parseInt(q[1],36)));
 const SY=Array.from({length:N},(_,i)=>{const x=i%GX,y=i/GX|0,c=x>>2,g=y/6|0;return{x,y,X:x%4+c*(3+HX),Y:y%6+g*(5+HY),g,p:g*3+c,must:DOTS.has(i)}});
-const PAN=Array.from({length:9},(_,p)=>({x:p%3*(3+HX),y:(p/3|0)*(5+HY),n:+STOCK[p]})),MUST=[...DOTS],IN=PAN.map((_,p)=>MUST.filter(i=>SY[i].p===p)),FREE=PAN.map((_,p)=>SY.flatMap((a,i)=>a.p===p&&!a.must?i:[]));   // IN: 枠ごとの塗りの記号  FREE: 枠ごとの、ほかの点
+const PAN=Array.from({length:9},(_,p)=>({x:p%3*(3+HX),y:(p/3|0)*(5+HY),n:+STOCK[p]})),MUST=[...DOTS],IN=PAN.map((_,p)=>MUST.filter(i=>SY[i].p===p)),FREE=PAN.map((_,p)=>SY.flatMap((a,i)=>a.p===p&&!a.must?i:[]));
 const KEY='nine.v3',fresh=()=>({v:3,lines:[],marks:[],put:[],got:Array(9).fill(0),open:1,time:0,end:0,cfg:{snd:1,bgm:1,mov:1}});
 let s=fresh();
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.v===3)s={...s,...d,cfg:{...s.cfg,...d.cfg}}}catch{}
 const store=()=>{s.lines=[...L.keys()];s.marks=[...M];s.put=[...P];try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
 const K=(a,b)=>a<b?a*N+b:b*N+a,A=k=>k/N|0,Z=k=>k%N;
-let L=new Map(),P=new Set(),M=new Set(),seq=0,nb=[];   // L: 引いた線→引いた順  P: 先に置いた◇  M: ×印
-const seen=i=>SY[i].g<s.open;                         // まだの組は、見えるだけで線は引けない
-/* 上下左右の隣の点。0右 1左 2下 3上 */
+let L=new Map(),P=new Set(),M=new Set(),seq=0,nb=[];
+const seen=i=>SY[i].g<s.open;
 function link(){nb=SY.map((a,i)=>seen(i)?[a.x<GX-1?i+1:-1,a.x?i-1:-1,a.y<GY-1&&seen(i+GX)?i+GX:-1,a.y?i-GX:-1]:[-1,-1,-1,-1])}
 const dist=(i,j)=>Math.abs(SY[i].X-SY[j].X)+Math.abs(SY[i].Y-SY[j].Y),flat=k=>SY[A(k)].y===SY[Z(k)].y;
-const has=(i,w)=>nb[i][w]>=0&&L.has(K(i,nb[i][w])),ways=i=>nb[i].filter(j=>j>=0&&L.has(K(i,j))),bent=i=>has(i,0)!==has(i,1)&&has(i,2)!==has(i,3);   // bent: 横と縦に1本ずつ
-/* 枠ごとに残っている◇ */
+const has=(i,w)=>nb[i][w]>=0&&L.has(K(i,nb[i][w])),ways=i=>nb[i].filter(j=>j>=0&&L.has(K(i,j))),bent=i=>has(i,0)!==has(i,1)&&has(i,2)!==has(i,3);
 const left=p=>PAN[p].n-FREE[p].filter(i=>P.has(i)||bent(i)).length;
 const turns=i=>SY[i].must||P.has(i)||bent(i)||left(SY[i].p)>0;
-/* ◇が足りない時に譲れる曲がり角：今の線とつながっていない、いちばん古いもの。引き始めた時に閉じていた輪からは、開いた後でも取れる */
 const spare=(q,path,rim)=>{const on=new Set([q,...path]),o=path.filter(i=>i!==q);for(let i=0;i<o.length;i++)for(const j of ways(o[i]))if(!on.has(j)&&!rim?.has(j)){on.add(j);o.push(j)}
   let b=-1,t=1/0;for(const i of FREE[SY[q].p])if(!P.has(i)&&!on.has(i)&&bent(i)){const v=Math.max(...ways(i).map(j=>L.get(K(i,j))));if(v<t)b=i,t=v}return b};
-/* 曲がり角を1つ取り、そこに付いていた線も消す。q: いま曲がる点。古い線を先に切り離し、引いてきた線を残す */
 const lift=(i,q,pv)=>{if(q!=null)for(const j of ways(q))if(j!==pv)L.delete(K(q,j));for(const j of ways(i))run1(K(i,j)).forEach(l=>L.delete(l))};
-/* 線を1つ引く。ぶつかる古い線は外れるので、輪を開いてつなぎ直せる */
 function tidy(q,k){const o=ways(q).map(j=>K(q,j)).filter(l=>l!==k).sort((x,y)=>L.get(y)-L.get(x)),{must,p}=SY[q];for(const l of o)L.delete(l);
-  // 残せる古い線を1つ選ぶ。◇の数は、実際につないだ形で数える（外したまま数えると、隣の曲がり角の◇を見落とす）
-  for(const l of o){const same=flat(l)===flat(k);if(same&&must)continue;L.set(l,seq-1);if(same)P.delete(q);else if(must||left(p)>=0)M.delete(q);else{L.delete(l);continue}break}}
+    for(const l of o){const same=flat(l)===flat(k);if(same&&must)continue;L.set(l,seq-1);if(same)P.delete(q);else if(must||left(p)>=0)M.delete(q);else{L.delete(l);continue}break}}
 function draw(a,b){const k=K(a,b);seq+=2;L.set(k,seq);tidy(a,k);tidy(b,k)}
-/* 今ある輪を全部調べる。輪が通った枠の塗りの記号を全部通っていれば、その輪は正しい */
 function rings(){const was=new Set(),out=[];for(let i=0;i<N;i++){if(was.has(i)||!seen(i)||!ways(i).length)continue;const o=[i];was.add(i);let shut=true;for(let q=0;q<o.length;q++){const w=ways(o[q]);if(w.length!==2)shut=false;for(const j of w)if(!was.has(j)){was.add(j);o.push(j)}}
     if(!shut)continue;const r=[i];let p=-1,c=i;for(;;){const n=ways(c).find(j=>j!==p);p=c;c=n;if(c===i)break;r.push(c)}
     const pans=[...new Set(r.map(j=>SY[j].p))].sort(),on=new Set(r),lack=pans.flatMap(p=>IN[p].filter(j=>!on.has(j)));out.push({r,pans,lack,id:r.slice().sort((a,b)=>a-b).join()})}return out}
-let now=[],lit=new Set(),good=new Set();               // lit: 今解けている問題  good: 正しい輪の線
+let now=[],lit=new Set(),good=new Set();
 function judge(){const old=new Set(now.map(o=>o.id));now=rings();lit=new Set;good=new Set;let ev=null;
   for(const o of now){if(!o.lack.length){o.pans.forEach(p=>lit.add(p));o.r.forEach((a,i)=>good.add(K(a,o.r[(i+1)%o.r.length])))}if(!old.has(o.id))ev=o}return ev}
 
-/* ---------- 音 ---------- */
 let ac,song=false,tape=null,buf=null;const bank={};
 const wake=()=>{if(!s.cfg.snd&&!s.cfg.bgm)return false;try{if(!ac){if(navigator.audioSession)navigator.audioSession.type='ambient';ac=new AudioContext()}if(ac.state!=='running')ac.resume().catch(()=>{});return true}catch{return false}};
 try{const oc=new OfflineAudioContext(1,1,44100);for(const k in SE)oc.decodeAudioData(Uint8Array.from(atob(SE[k]),c=>c.charCodeAt(0)).buffer).then(b=>{bank[k]=[b,Math.max(0,b.getChannelData(0).findIndex(v=>Math.abs(v)>.003))/b.sampleRate]}).catch(()=>{})}catch{}
 const cue=(n,rate=1)=>{if(!s.cfg.snd||!wake()||!bank[n])return;const o=ac.createBufferSource();o.buffer=bank[n][0];o.playbackRate.value=rate;o.connect(ac.destination);o.start(0,bank[n][1])};
-/* 音楽は盤面を開いている間だけ流す。[くり返しの頭, 終わり]（秒） */
 const LOOP=[8,160.8];
 function tune(on){on=on&&!!s.cfg.bgm;if(on===song)return;song=on;
   if(!on){if(tape){const{g,o}=tape,n=ac.currentTime;tape=null;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+1.6);o.stop(n+1.7)}return}
   (buf||=fetch('bgm/main.dat').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Uint8Array(b).map((v,i)=>v^[75,66,84,77][i%4]).buffer).then(b=>new OfflineAudioContext(2,1,24000).decodeAudioData(b))).then(b=>{if(!song||tape||!wake())return;const g=ac.createGain(),o=ac.createBufferSource(),n=ac.currentTime;o.buffer=b;o.loop=true;o.loopStart=LOOP[0];o.loopEnd=LOOP[1];g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.5,n+3);o.connect(g).connect(ac.destination);o.start();tape={g,o}}).catch(()=>{buf=null;song=false})}
 
-/* ---------- 画面 ---------- */
 const low=Object.fromEntries(qa('#low button').map(b=>[b.dataset.a,b])),cv=$('cv'),cx=cv.getContext('2d'),still=()=>!s.cfg.mov;
 let W=0,H=0,R=1,cam={x:6,y:10,u:20},goal=null,mode='home',focus=-1,raf=0,safe=[0,0,0,0],cur=-1,hov=-1;
 const ease=t=>1-(1-t)**3,clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),sx=x=>(x-cam.x)*cam.u+W/2,sy=y=>(y-cam.y)*cam.u+H/2,wide=()=>W>=H;
 const pad=()=>mode==='home'?homePad():wide()?[14,70+safe[1],14,70+safe[3]]:[60+safe[0],6,72+safe[2],6];
 const fit=(x0,y0,x1,y1,top=64)=>{const[t,r,b,l]=pad(),u=Math.min(top,(W-l-r)/(x1-x0),(H-t-b)/(y1-y0));return{u,x:(x0+x1)/2-(l-r)/2/u,y:(y0+y1)/2-(t-b)/2/u}};
 const whole=()=>s.end?fit(-1.5,-1.5,EX1+1.5,EY1+1.5):fit(-.85,-.85,EX1+.85,EY1+1.6),near=p=>{const q=PAN[p];return fit(q.x-.95,q.y-.95,q.x+3.95,q.y+6.6,72)};
-const title=()=>fit(-.85,-.85,EX1+.85,EY1+1.2),small=()=>whole().u<34;                            // 全体を映すと点の間が狭い画面か
-const face=p=>{const z=low.zoom,l=p<0?'問題に寄る':'全体を見る';z.innerHTML=ico(p<0?'into':'out');z.ariaLabel=z.title=l;tools()};
+const title=()=>fit(-.85,-.85,EX1+.85,EY1+1.2),small=()=>whole().u<34;
+const face=p=>{const z=low.zoom,l=p<0?'問題を大きく見る':'全体を見る';z.innerHTML=ico(p<0?'into':'out');z.ariaLabel=z.title=l;tools()};
 const go=(c,ms=420)=>{goal=still()||!ms?null:{a:{...cam},b:c,t0:performance.now(),ms};if(!goal)cam=c;ask()};
 const look=(p,ms)=>{focus=p;go(p<0?whole():near(p),ms);face(p)};
 const ask=()=>{if(!raf)raf=requestAnimationFrame(frame)};
-/* 少しずつ追いかける値：記号のつながり具合、枠の明るさ */
 const kS={},kP=Array(9).fill(0),kO=[1,0,0],born=Array(N).fill(-1e9);let fx=[],fin=null,drag=null;
 const hue={},rgb=c=>c[0]==='#'?hue[c]||=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):c.match(/\d+/g).map(Number);
 const mix=(a,b,t)=>{const p=rgb(a),q=rgb(b);return`rgb(${p.map((v,i)=>Math.round(v+(q[i]-v)*t))})`};
@@ -193,27 +176,20 @@ function frame(t){raf=0;let busy=false;
   for(const i of MUST)chase(kS,i,bent(i)?1:0);
   for(let p=0;p<9;p++)chase(kP,p,lit.has(p)?1:s.got[p]?.4:0);
   for(let g=0;g<3;g++)chase(kO,g,g<s.open?1:0);
-  // 終わりの演出：枠が内側から消え、輪だけが残る
-  let f1=s.end?1:0,f3=f1;if(fin){const e=(t-fin)/1e3;f1=clamp((e-1.5)/.9,0,1);f3=clamp((e-1.7)/1,0,1);if(e<3.4)busy=true;else fin=null}
+    let f1=s.end?1:0,f3=f1;if(fin){const e=(t-fin)/1e3;f1=clamp((e-1.5)/.9,0,1);f3=clamp((e-1.7)/1,0,1);if(e<3.4)busy=true;else fin=null}
   cx.setTransform(R,0,0,R,0,0);cx.fillStyle=C.ground;cx.fillRect(0,0,W,H);const u=cam.u,tw=clamp(u*.13,3,8);
   if(f3)rect(-1.2,-1.2,EX1+1.2,EY1+1.2,mix(C.ground,C.panel,f3),mix(C.ground,C.key,f3));
-  // 枠と、その下に並ぶ◇の残り
-  fx=fx.filter(e=>t-e.t0<e.ms);if(f1<1)for(let p=0;p<9;p++){const o=PAN[p],g=p/3|0,lv=kO[g];cx.globalAlpha=1-f1;
+    fx=fx.filter(e=>t-e.t0<e.ms);if(f1<1)for(let p=0;p<9;p++){const o=PAN[p],g=p/3|0,lv=kO[g];cx.globalAlpha=1-f1;
       rect(o.x-.6,o.y-.6,o.x+3.6,o.y+5.6,mix(mix(C.ground,C.panel,.45+.55*lv),C.plane,clamp(kP[p]*2-1,0,1)),kP[p]&&mix(C.panel,C.key,kP[p]));
       cx.fillStyle=mix(mix(C.panel,C.line,.4+.6*lv),C.rim,kP[p]*.6);const r=clamp(u*.035,1,2.2);for(let y=0;y<6;y++)for(let x=0;x<4;x++)cx.fillRect(sx(o.x+x)-r,sy(o.y+y)-r,2*r,2*r);
       const n=o.n&&g<s.open?left(p):o.n,m=fx.find(e=>e.no===p),q0=clamp(u*.2,Math.min(4,u*.26),13)*(m?1+.4*Math.sin((t-m.t0)/m.ms*Math.PI*2)**2:1);for(let i=0;i<o.n;i++){gem(sx(o.x+1.5+(i-(o.n-1)/2)*.68),sy(o.y+6.14),q0);cx.strokeStyle=mix(C.line,i<n?C.ink:C.faint,i<n?lv:1);cx.lineWidth=clamp(u*.05,1.6,2.6);cx.stroke()}}
   cx.globalAlpha=1;
-  // ×印
-  cx.strokeStyle=C.rim;cx.lineWidth=2;cx.beginPath();for(const i of M){const x=sx(SY[i].X),y=sy(SY[i].Y),r=clamp(u*.12,3,7);cx.moveTo(x-r,y-r);cx.lineTo(x+r,y+r);cx.moveTo(x+r,y-r);cx.lineTo(x-r,y+r)}cx.stroke();
-  // 線
-  cx.lineWidth=tw;cx.lineCap='square';for(const[c,want]of[[C.rim,false],[C.key,true]]){cx.strokeStyle=c;cx.beginPath();for(const k of L.keys())if(good.has(k)===want){const a=SY[A(k)],b=SY[Z(k)];cx.moveTo(sx(a.X),sy(a.Y));cx.lineTo(sx(b.X),sy(b.Y))}cx.stroke()}
+    cx.strokeStyle=C.rim;cx.lineWidth=2;cx.beginPath();for(const i of M){const x=sx(SY[i].X),y=sy(SY[i].Y),r=clamp(u*.12,3,7);cx.moveTo(x-r,y-r);cx.lineTo(x+r,y+r);cx.moveTo(x+r,y-r);cx.lineTo(x-r,y+r)}cx.stroke();
+    cx.lineWidth=tw;cx.lineCap='square';for(const[c,want]of[[C.rim,false],[C.key,true]]){cx.strokeStyle=c;cx.beginPath();for(const k of L.keys())if(good.has(k)===want){const a=SY[A(k)],b=SY[Z(k)];cx.moveTo(sx(a.X),sy(a.Y));cx.lineTo(sx(b.X),sy(b.Y))}cx.stroke()}
   cx.lineCap='butt';
-  // 引いている途中の線
-  if(drag?.tip){const a=SY[drag.at];cx.strokeStyle=drag.cut?C.line:C.key;cx.lineWidth=tw;cx.beginPath();cx.moveTo(sx(a.X),sy(a.Y));cx.lineTo(sx(drag.tip[0]),sy(drag.tip[1]));cx.stroke()}
-  // 光が輪を1周する
-  for(const e of fx){busy=true;const k=clamp((t-e.t0)/e.ms,0,1);if(e.ring){let len=0;e.ring.forEach((i,j)=>len+=dist(i,e.ring[(j+1)%e.ring.length]));len*=u;cx.beginPath();for(const i of e.ring)cx.lineTo(sx(SY[i].X),sy(SY[i].Y));cx.closePath();cx.strokeStyle=C.ink;cx.lineWidth=tw+2;const h=len*.16;cx.setLineDash([h,len]);cx.lineDashOffset=-(len+h)*ease(k)+h;cx.stroke();cx.setLineDash([])}}
-  // 記号
-  const r0=clamp(u*.31,Math.min(5,u*.4),20);for(let i=0;i<N;i++){const a=SY[i],own=!a.must&&(P.has(i)||bent(i)),x=sx(a.X),y=sy(a.Y);if(x<-30||y<-30||x>W+30||y>H+30)continue;
+    if(drag?.tip){const a=SY[drag.at];cx.strokeStyle=drag.cut?C.line:C.key;cx.lineWidth=tw;cx.beginPath();cx.moveTo(sx(a.X),sy(a.Y));cx.lineTo(sx(drag.tip[0]),sy(drag.tip[1]));cx.stroke()}
+    for(const e of fx){busy=true;const k=clamp((t-e.t0)/e.ms,0,1);if(e.ring){let len=0;e.ring.forEach((i,j)=>len+=dist(i,e.ring[(j+1)%e.ring.length]));len*=u;cx.beginPath();for(const i of e.ring)cx.lineTo(sx(SY[i].X),sy(SY[i].Y));cx.closePath();cx.strokeStyle=C.ink;cx.lineWidth=tw+2;const h=len*.16;cx.setLineDash([h,len]);cx.lineDashOffset=-(len+h)*ease(k)+h;cx.stroke();cx.setLineDash([])}}
+    const r0=clamp(u*.31,Math.min(5,u*.4),20);for(let i=0;i<N;i++){const a=SY[i],own=!a.must&&(P.has(i)||bent(i)),x=sx(a.X),y=sy(a.Y);if(x<-30||y<-30||x>W+30||y>H+30)continue;
     if((i===hov&&!drag)||(i===cur&&document.activeElement===cv&&kbd)){gem(x,y,r0+Math.max(4,u*.1));cx.strokeStyle=kbd?C.key:C.rim;cx.lineWidth=2;cx.stroke()}
     if(own){const r=r0*.76*(1-f1);if(r<.5)continue;gem(x,y,r);cx.fillStyle=C.ground;cx.fill();cx.strokeStyle=good.has(K(i,ways(i)[0]??i))?C.key:C.ink;cx.lineWidth=clamp(u*.06,1.8,3);cx.stroke()}
     if(!a.must)continue;const b=t-born[i];if(b<420)busy=true;const on=seen(i)?clamp(b/420,0,1):0;
@@ -221,37 +197,28 @@ function frame(t){raf=0;let busy=false;
     gem(x,y,r);cx.fillStyle=mix(C.press,mix(C.ink,C.key,kS[i]),on);cx.fill()}
   if(busy||drag?.on)ask()}
 
-/* ---------- 操作 ---------- */
 let past=[],next=[],lock=0,kbd=false;
 const snap=()=>JSON.stringify([[...L],[...M],[...P]]),back=q=>{const[a,b,c]=JSON.parse(q);L=new Map(a);M=new Set(b);P=new Set(c);seq=Math.max(0,...L.values())};
 const push=q=>{if(q===snap())return;past.push(q);if(past.length>400)past.shift();next=[]};
-/* ゴミ箱の相手：1問に寄っている時はその枠だけ、全体を見ている時は全部（-1） */
 const aim=()=>{if(focus>=0)return focus;const c=goal?.b||cam;if(focus!==-2||c.u<near(0).u*.75)return -1;const[t,r,b,l]=pad(),x=c.x+(l-r)/2/c.u,y=c.y+(t-b)/2/c.u,d=PAN.map(o=>Math.hypot(o.x+1.5-x,o.y+2.5-y));return d.indexOf(Math.min(...d))};
 const inside=p=>[[...L.keys()].filter(k=>p<0||SY[A(k)].p===p||SY[Z(k)].p===p),[...M].filter(i=>p<0||SY[i].p===p),[...P].filter(i=>p<0||SY[i].p===p)];
-const tools=()=>{const p=aim();low.wipe.ariaLabel=low.wipe.title=p<0?'線を全て消す':'この枠の線を消す';low.undo.disabled=!past.length||s.end;low.redo.disabled=!next.length||s.end;low.wipe.disabled=!inside(p).some(o=>o.length)||s.end};
+const tools=()=>{const p=aim();low.wipe.ariaLabel=low.wipe.title=p<0?'線をすべて消す':'この問題の線を消す';low.undo.disabled=!past.length||s.end;low.redo.disabled=!next.length||s.end;low.wipe.disabled=!inside(p).some(o=>o.length)||s.end};
 const tell=m=>$('say').textContent=m;
-/* 遊んでいる間だけ、少し後で行う */
 const later=(ms,f)=>setTimeout(()=>mode==='play'&&f(),still()?ms/4:ms),view=p=>!drag&&look(p);
-/* 線が変わった後：解けた輪があれば祝い、次へ進める */
-function after(ev){if(ev){const t0=performance.now(),n=ev.pans.length;if(ev.lack.length){fx.push({t0,ms:still()?1:900,lack:ev.lack});cue('miss');tell('輪は閉じましたが、通っていない塗りの記号があります')}
+function after(ev){if(ev){const t0=performance.now(),n=ev.pans.length;if(ev.lack.length){fx.push({t0,ms:still()?1:900,lack:ev.lack});cue('miss');tell('輪になりましたが、まだ通っていない◆があります')}
     else{const first=ev.pans.some(p=>!s.got[p]);ev.pans.forEach(p=>s.got[p]=1);fx.push({t0,ms:still()?1:n===9?1500:900,ring:ev.r});if(n===9)finish();else{cue(n>1?'join':'solve');tell(`問題${ev.pans.map(p=>p+1).join('と')}が解けました`);lock=t0+300;if(first)onward(n>1)}}}
   tools();store();ask()}
-/* 3問とも解けたら次の組を開く。スマホでは、次に解く問題へ寄る。7の後は、全体を見せる */
 function onward(many){const g=s.open-1,rest=[0,1,2].map(i=>g*3+i).filter(p=>!s.got[p]);
-  if(!rest.length&&s.open<3){s.open++;link();const t0=performance.now()+(still()?0:1300);SY.forEach((a,i)=>{if(a.g===s.open-1)born[i]=t0+(still()?0:(a.x+a.y%6)*45)});kO[s.open-1]=0;tell('次の3問に線を引けるようになりました');
+  if(!rest.length&&s.open<3){s.open++;link();const t0=performance.now()+(still()?0:1300);SY.forEach((a,i)=>{if(a.g===s.open-1)born[i]=t0+(still()?0:(a.x+a.y%6)*45)});kO[s.open-1]=0;tell('次の3問を遊べるようになりました');
     later(1000,()=>{cue('open');if(many||small())view(-1)});if(small())later(3400,()=>focus===-1&&view((s.open-1)*3))}
   else if(small()&&focus>=0)later(1000,()=>view(many||rest[0]>6?-1:rest[0]))}
-function finish(){s.end=1;for(const k of L.keys())if(!good.has(k))L.delete(k);M.clear();P.clear();s.time+=lap();mark=0;past=[];next=[];fin=performance.now();tune(false);cue('one');look(-1,900);tell('全ての記号が1つの輪になりました');later(4200,result)}
+function finish(){s.end=1;for(const k of L.keys())if(!good.has(k))L.delete(k);M.clear();P.clear();s.time+=lap();mark=0;past=[];next=[];fin=performance.now();tune(false);cue('one');look(-1,900);tell('すべての◆が、1つの輪につながりました');later(4200,result)}
 const lap=()=>mark?(performance.now()-mark)/1e3:0;let mark=0;
 const run=on=>{if(on&&!s.end){if(!mark)mark=performance.now()}else if(mark){s.time+=lap();mark=0;store()}};
 const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]},grid=([x,y])=>[(x-W/2)/cam.u+cam.x,(y-H/2)/cam.u+cam.y];
-/* 押した所の点。枠の外は -1 */
 const hit=q=>{const[x,y]=grid(q),p=PAN.findIndex((o,p)=>(p/3|0)<s.open&&x>o.x-.62&&x<o.x+3.62&&y>o.y-.62&&y<o.y+5.62);if(p<0)return -1;const o=PAN[p];return(p/3|0)*6*GX+p%3*4+clamp(Math.round(y-o.y),0,5)*GX+clamp(Math.round(x-o.x),0,3)};
-/* 押した所にいちばん近い線 */
 const near1=q=>{const[x,y]=grid(q);let b=-1,d=Math.max(.36,14/cam.u);for(const k of L.keys()){const a=SY[A(k)],c=SY[Z(k)],e=Math.hypot(x-clamp(x,a.X,c.X),y-clamp(y,a.Y,c.Y));if(e<d)d=e,b=k}return b};
-/* 曲がり角から曲がり角までの、まっすぐな1本 */
 const run1=k=>{const o=[k];for(const e of[A(k),Z(k)]){let c=e,p=k;for(;;){const w=ways(c);if(w.length!==2||bent(c))break;const n=w.map(j=>K(c,j)).find(l=>l!==p);if(!n||o.includes(n))break;o.push(n);c=A(n)===c?Z(n):A(n);p=n}}return o};
-/* 指の位置まで線を伸ばす。まっすぐを優先し、横へはっきり外れた時だけ曲がる */
 const deny=p=>{if(fx.some(e=>e.no===p))return;fx.push({t0:performance.now(),ms:still()?1:520,no:p})};
 function pull(){const d=drag;for(let n=0;n<60;n++){const[gx,gy]=grid(d.q),a=SY[d.at],dx=gx-a.X,dy=gy-a.Y,m=[Math.abs(dx),Math.abs(dy)],w=[dx>0?0:1,dy>0?2:3],pv=d.path.at(-2),ax=pv==null?-1:flat(K(pv,d.at))?0:1;let j=-1,stub=null;
     for(const h of(ax<0?m[0]>=m[1]:!ax)?[0,1]:[1,0]){const t=nb[d.at][w[h]];if(t<0)continue;const k=K(d.at,t),D=dist(d.at,t),free=ax<0||t===pv||L.has(k)||(h===ax?!a.must:turns(d.at)||spare(d.at,d.path,d.rim)>=0);
@@ -259,16 +226,14 @@ function pull(){const d=drag;for(let n=0;n<60;n++){const[gx,gy]=grid(d.q),a=SY[d
     if(j<0){d.tip=stub;return}
     const k=K(d.at,j);d.cut??=L.has(k);
     if(pv===j){back(d.path.log.pop());d.path.pop();d.at=j;judge();if(d.path.length<2)d.cut=null;tools();continue}
-    // 消しながら線のない所へ進んだら、消すのではなく続きを引くつもりと見て、なぞった分を引き直す
-    if(d.cut&&!L.has(k)){const o=d.path;back(d.was);d.cut=false;d.path=Object.assign([o[0]],{log:[]});for(let i=1;i<o.length;i++){d.path.log.push(snap());draw(o[i-1],o[i]);d.path.push(o[i])}judge()}
+        if(d.cut&&!L.has(k)){const o=d.path;back(d.was);d.cut=false;d.path=Object.assign([o[0]],{log:[]});for(let i=1;i<o.length;i++){d.path.log.push(snap());draw(o[i-1],o[i]);d.path.push(o[i])}judge()}
     d.path.log.push(snap());const was=bent(d.at);if(d.cut){L.delete(k);if(d.path.length===1||SY[d.at].must)cue('cut')}else{const fresh=!L.has(k);if(fresh&&pv!=null&&flat(K(pv,d.at))!==flat(k)&&!turns(d.at)){const o=spare(d.at,d.path,d.rim);if(o>=0)lift(o,d.at,pv)}draw(d.at,j);if(fresh&&(d.path.length===1||bent(d.at)&&!was))cue('line',2**([0,2,4,7,9,12][Math.min(5,d.turn=(d.turn??-1)+1)]/12))}
     d.path.push(j);d.at=j;cur=j;d.tip=null;const ev=judge();if(ev&&!d.cut&&good.has(k)){end(ev);return}if(ev)d.ev=ev;tools()}}
 function end(ev){const d=drag;drag=null;if(!d)return;push(d.was);after(ev||(d.ev&&now.some(o=>o.id===d.ev.id)?d.ev:null));ask()}
-/* 線を引きながら画面の端へ寄ると、盤面が動く */
 function slide(){const[x,y]=drag.q,[t,r,b,l]=pad(),m=46,v=(p,a,z)=>p<a+m?-(a+m-p):p>z-m?p-(z-m):0,vx=v(x,wide()?l:0,W-(wide()?r:0)),vy=v(y,t,H-b);if(!vx&&!vy)return false;goal=null;const k=.16/cam.u,ox=cam.x,oy=cam.y;move(cam.x+clamp(vx,-70,70)*k,cam.y+clamp(vy,-70,70)*k);if(ox===cam.x&&oy===cam.y)return false;focus=-2;pull();tools();return!!drag}
 const move=(x,y)=>{const w=whole();cam.x=cam.u<=w.u*1.02?w.x:clamp(x,0,EX1);cam.y=cam.u<=w.u*1.02?w.y:clamp(y,0,EY1)};
 const zoom=(u,q)=>{const w=whole(),g=grid(q);u=clamp(u,w.u,72);cam.u=u;goal=null;move(g[0]-(q[0]-W/2)/u,g[1]-(q[1]-H/2)/u);if(u<=w.u*1.02){if(focus!==-1)look(-1,0)}else if(focus!==-2){focus=-2;face(0)}else tools();ask()};
-const read=()=>{const a=SY[cur];tell(`問題${a.p+1}、${a.must?'塗りの記号':P.has(cur)||bent(cur)?'置いた◇':M.has(cur)?'×印':'点'}、${a.x%4+1}列${a.y%6+1}段、線${ways(cur).length}本、残りの◇${left(a.p)}個`);const m=70,x=sx(a.X),y=sy(a.Y);if(x<m||y<m||x>W-m||y>H-m){if(focus!==-1)focus=-2;go({...cam,x:a.X,y:a.Y},200);tools()}ask()};
+const read=()=>{const a=SY[cur];tell(`問題${a.p+1}、${a.must?'◆':P.has(cur)||bent(cur)?'◇':M.has(cur)?'×の印':'点'}、${a.x%4+1}列${a.y%6+1}段、線${ways(cur).length}本、残りの◇${left(a.p)}個`);const m=70,x=sx(a.X),y=sy(a.Y);if(x<m||y<m||x>W-m||y>H-m){if(focus!==-1)focus=-2;go({...cam,x:a.X,y:a.Y},200);tools()}ask()};
 const pts=new Map();let pin=null;
 cv.addEventListener('pointerdown',e=>{if(mode!=='play'||fin||e.button>1)return;kbd=false;hov=-1;wake();const q=at(e);pts.set(e.pointerId,q);try{cv.setPointerCapture(e.pointerId)}catch{}
   if(pts.size===2){if(drag){if(drag.on){back(drag.was);judge();tools()}drag=null}const[a,b]=[...pts.values()];pin={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,u:cam.u,c:[(a[0]+b[0])/2,(a[1]+b[1])/2]};goal=null;ask();return}
@@ -283,8 +248,7 @@ const up=e=>{if(!pts.delete(e.pointerId))return;if(pin){if(!pts.size)pin=null;dr
   const[x,y]=grid(d.q),p=PAN.findIndex(o=>x>o.x-.8&&x<o.x+3.8&&y>o.y-.8&&y<o.y+6.4);
   if(cam.u<34&&small()){if(p>=0){cue('select');look(p)}return}
   if(performance.now()<lock)return;touch(hit(d.q),near1(d.q))};
-const free=()=>{if(drag?.on&&!drag.pan)end();drag=pin=null;pts.clear()};   // 引いている途中で画面が変わる時
-/* 押した時：◇は拾い上げ、線は角から角までを消し、何もない点には◇、×の順に印を置く */
+const free=()=>{if(drag?.on&&!drag.pan)end();drag=pin=null;pts.clear()};
 function touch(i,k=-1){const q=snap(),own=i>=0&&!SY[i].must;if(own&&bent(i)){lift(i);P.delete(i);cue('cut')}else if(k>=0){run1(k).forEach(l=>L.delete(l));cue('cut')}
   else if(!own)return;else if(P.has(i)){P.delete(i);M.add(i);cue('cut')}else if(M.delete(i))cue('cut');else if(left(SY[i].p)>0){P.add(i);cue('line')}else{M.add(i);cue('line',.8)}push(q);after(judge())}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{if(hov>=0){hov=-1;ask()}});
@@ -298,8 +262,6 @@ addEventListener('keydown',e=>{if(mode!=='play'||document.querySelector('dialog[
   else if(k===' '&&cur>=0&&document.activeElement===cv){e.preventDefault();kbd=true;touch(cur);read()}
   else if(k==='z'){e.preventDefault();e.shiftKey?step(next,past):step(past,next)}else if(k==='y'){e.preventDefault();step(next,past)}else if(k==='0')look(-1);else if(k==='escape')act.home()});
 
-/* ---------- タイトル ----------
-   nine の n の足が開始ボタンへ、e の尾が下の◇へつながる */
 const hs=qa('#home svg')[0],hb=qa('#home button');
 function homeLay(){const land=wide(),g=land?Math.min(W*.6/20,H/27):Math.min((W-90)/20.5,H/40),w=20*g,x=(W-w)/2+(land?0:9),y=land?H*.13:H*.15,b=Math.min(Math.round((H*(land?.86:.84)-safe[2]/2-y)/g),Math.floor((H-50-y)/g));return{g,x,y,b,land}}
 const homePad=()=>{const{g,x,y,b,land}=homeLay(),m=land?1.4*g:2.2*g,z=land?1.6*g:3.6*g;return[y+6*g+m,W-(x+20*g)+m,H-(y+b*g)+z+(land?30:24),x+m]};
@@ -310,16 +272,15 @@ function homeDraw(){const{g,x,y,b,land}=homeLay(),X=v=>(x+v*g).toFixed(1),Y=v=>(
 function scene(m){free();mode=m;safe=edges();const h=m==='home';$('home').classList.toggle('off',!h);$('home').inert=!h;for(const b of['top','low'])$(b).classList.toggle('off',h),$(b).inert=h;$('low').classList.toggle('off',h||!!s.end);cv.tabIndex=h?-1:0;hov=-1;cv.style.cursor='';run(!h);tune(!h&&!s.end);
   if(h){focus=-1;go(title(),650)}else{const n=s.got.findIndex((v,p)=>!v&&(p/3|0)<s.open);look(small()&&!s.end&&n>=0&&n<7?n:-1,650);cv.focus({preventScroll:true})}}
 
-/* ---------- 小さな図とモーダル ---------- */
 const svgGem=(x,y,t,r)=>`<path d="M${x} ${y-r}l${r} ${r} ${-r} ${r} ${-r} ${-r}z" fill="${t?C.ground:C.ink}" stroke="${C.ink}" stroke-width="2"/>`;
-/* 図：[線の点, 記号[列,段,◇か], ◇の残り[ある,ない], 正しいか]。1マス=24 */
 const pic=([ln,sy2,st,ok])=>{const P=v=>v*24+24;let o='';for(let y=0;y<4;y++)for(let x=0;x<4;x++)o+=`<path d="M${P(x)-1} ${P(y)-1}h2v2h-2z" fill="${C.line}"/>`;for(const l of ln)o+=`<path d="M${l.map(p=>P(p[0])+' '+P(p[1])).join('L')}" fill="none" stroke="${ok===0?C.rim:C.key}" stroke-width="4"/>`;if(st)for(let i=0,n=st[0]+st[1];i<n;i++)o+=`<path d="M${60+(i-(n-1)/2)*18} 114l6 6-6 6-6-6z" fill="none" stroke="${i<st[0]?C.ink:C.line}" stroke-width="2"/>`;return`<div><svg viewBox="0 0 120 132" aria-hidden="true">${o}${sy2.map(q=>svgGem(P(q[0]),P(q[1]),q[2],q[2]?7:9)).join('')}</svg>${ok==null?'':`<svg class="i m ${ok?'':'no'}" viewBox="0 0 24 24">${IC[ok?'check':'x']}</svg>`}</div>`};
 const EX=[[0,0],[3,0],[3,1],[1,3]],RING=[[0,0],[3,0],[3,1],[1,1],[1,3],[0,3],[0,0],[1,0]];
-$('howl').innerHTML=[['塗りの記号を全て通る、1つの輪を描く。',[[[],EX,[2,0]],[[RING.slice(1,5)],[...EX,[1,1,1]],[1,1]],[[RING],[...EX,[1,1,1],[0,3,1]],[0,2],1]]],
- ['塗りの記号では、必ず曲がる。',[[[[[0,1],[2,1],[2,3]]],[[2,1]],,1],[[[[0,1],[3,1]]],[[2,1]],,0]]],
- ['ほかの点で曲がると、枠の下の◇が1つ減る。',[[[[[0,1],[2,1],[2,3]]],[[2,1,1]],[1,1],1],[[[[0,1],[2,1],[2,3]]],[],[0,2],0]]],
- ['◇は余ってもよい。線は交わらない。',[]],
- ['点からなぞると線を引ける。線を押すと消える。点を押すと◇を先に置け、もう一度押すと×印になる。2本の指で広げると大きくなる。',[]]].map(([t,f])=>`<li>${f.length===2?`<div class="fs"><p>${t}</p>${f.map(pic).join('')}</div>`:`<p>${t}</p>${f.length?`<div class="fs">${f.map(pic).join('')}</div>`:''}`}</li>`).join('');
+$('howl').innerHTML=[['◆をすべて通る、ひとつながりの輪を描きます。',[[[],EX,[2,0]],[[RING.slice(1,5)],[...EX,[1,1,1]],[1,1]],[[RING],[...EX,[1,1,1],[0,3,1]],[0,2],1]]],
+ ['◆では、必ず曲がります。',[[[[[0,1],[2,1],[2,3]]],[[2,1]],,1],[[[[0,1],[3,1]]],[[2,1]],,0]]],
+ ['◆のない点で曲がると、下の◇が1つ減ります。',[[[[[0,1],[2,1],[2,3]]],[[2,1,1]],[1,1],1],[[[[0,1],[2,1],[2,3]]],[],[0,2],0]]],
+ ['◇は余ってもかまいません。線は交わってはいけません。',[]],
+ ['点からなぞると線を引けます。線を押すと消えます。点を押すと◇を先に置けます。もう一度押すと、メモ用の×に変わります。',[]],
+ ['2本の指で広げると（PCはホイールを回すと）、問題を大きく見られます。',[]]].map(([t,f])=>`<li>${f.length===2?`<div class="fs"><p>${t}</p>${f.map(pic).join('')}</div>`:`<p>${t}</p>${f.length?`<div class="fs">${f.map(pic).join('')}</div>`:''}`}</li>`).join('');
 const VB=`0 0 ${EX1*12+40} ${EY1*12+40}`,mini=ring=>{const Q=v=>(v*12+20).toFixed(1);let o='';if(ring)o=`<path d="M2 2h${EX1*12+36}v${EY1*12+36}H2z" fill="none" stroke="${C.key}" stroke-width="2"/><path d="M${ring.map(i=>Q(SY[i].X)+' '+Q(SY[i].Y)).join('L')}Z" fill="none" stroke="${C.key}" stroke-width="3"/>`;else PAN.forEach((p,i)=>o+=`<path d="M${Q(p.x-.5)} ${Q(p.y-.5)}h48v72h-48z" fill="${s.got[i]?C.plane:C.ground}" stroke="${s.got[i]?C.key:C.line}" stroke-width="2"/>`);return o};
 const open=id=>{const d=$(id);if(!d.open){d.showModal();run(false)}},shut=()=>{const l=qa('dialog[open]');l.at(-1)?.close();if(l.length<2&&mode==='play')run(true)};
 const clock=t=>{t=Math.floor(t);const h=t/3600|0,m=(t/60|0)%60,q=v=>String(v).padStart(2,'0');return h?`${h}:${q(m)}:${q(t%60)}`:`${m}:${q(t%60)}`};
@@ -336,12 +297,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&
 qa('dialog').forEach(d=>d.addEventListener('cancel',e=>{e.preventDefault();act.close()}));
 document.addEventListener('visibilitychange',()=>{const h=document.hidden;run(!h&&mode==='play'&&!qa('dialog[open]').length);if(ac)h?ac.suspend().catch(()=>{}):ac.resume().catch(()=>{});if(h)store()});
 addEventListener('pagehide',()=>{run(false);store()});
-/* 画面の端の、切り欠きなどを避ける幅。ホームページの枠の中では --safe-* で渡される */
 const edges=()=>['st','sr','sb','sl'].map(k=>parseFloat(css(k))||0);
 function size(){const b=cv.getBoundingClientRect();W=b.width;H=b.height;R=Math.min(3,devicePixelRatio||1);cv.width=Math.round(W*R);cv.height=Math.round(H*R);safe=edges();
   if(mode==='home'){goal=null;cam=title()}else if(focus>=-1){goal=null;cam=focus<0?whole():near(focus)}else move(cam.x,cam.y);homeDraw();ask()}
 s.lines.forEach(k=>L.set(k,++seq));M=new Set(s.marks);P=new Set(s.put);for(let g=0;g<3;g++)kO[g]=g<s.open?1:0;link();
-// v1.0.1 までは◇を多く置けることがあった。その続きは、多い分の曲がり角を外して開く
 if(!s.end)for(let p=0;p<9;p++)while(left(p)<0){const i=FREE[p].find(bent);i==null?P.delete(FREE[p].find(i=>P.has(i))):lift(i)}
 judge();sws();$('ver').textContent=VER;root.toggleAttribute('data-still',!s.cfg.mov);
 new ResizeObserver(size).observe(cv);size();scene('home');

@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Biscuit</title>
-<meta name="claude:search" content="Biscuit は、ビスケットに並んだ点を白と黒の線で結ぶ論理パズルのゲーム。マスの数字がそのマスを囲む線の本数を示し、白どうし、黒どうしをそれぞれ1つにつなげると解ける。番号順のステージと毎日の1問があり、濃い茶色の地に焼き色のビスケットが並ぶ。スリザーリンクに近いペンシルパズル。">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- タブアイコン（カブトムシゲームのロゴ） -->
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEWklEQVRYw7WXbWyTVRTHf7fb2m0MzVq6l4qLUkVAsmVkZYPglsVpxERFjYFkiWMiiAtMiAOjTh2LbuhURDBmMxD8YPigJAOJIc6hi2S8DJYSxosgQ2CvlG6Tbh1t114/lJJtz9O3MP/J8+HpOed//vecc+99KhiH2FmmJRpYBTIHmCeE0DAFkFL6gHMgTvpg11hnz5GATQDwkDFNGxO3FSlfFUKIqUgaQowEscftEpvo7rbHAmhj4r4SsJwIcxtSDMw0Z2BINQJg77dx/e+rDNgGwsbeWWCpNl5q3LBSaM2mFQL2RrqCqvoa0jNMqraeq11sWVsZRT18z2oEcmUoF11CPMXlJeiNegD0KYbglblTEb1RT3F5CbqE+HD1eEuDZE4w82NZc9jSUEv+0kJkFOuSQP7SQqrqP+GRx2eHcpyjkUKkqdmKXnqGjbXvkDwj2a81oDnEnARsAQ+90UBF3bsUPleknl+INI0A3WTDgicsvLJ6xYRk0WyOyXHL3ywma1G20g90in1uNKVS+vZqhbNP+psgZfBmBGy+ST5CCFZtWoshVTk/CgGrNq9Bq9MqHQPljaAFGhUfXYKO0oo3lDE6syma+WJHY4OqQAC3y836ZWuioSPqo3bIPhjCFv4gmozY8S/bfvyGxKRpqo676+o5fvgoF6znSTGlqvqcPdUBQO6Ti3mtQr0So04nG14uU1bAkGIImhwgJ38hAI3f/6RaBbvNzv49+wBYWJAXlCchMfHuoTZBwExzRshSZeZmM9+SxcitYWrKq+hoO82IYxjHkANrazs16z9i1DlK1qJs5lsyQ3I98PCDyhZMm55EOJRWvM7uz+o5e6qDHR9uU4rMy2alyhaejPG57gpw33aHDUy6bzrlH1fQ1nKM3w80c/ncJQDM8x6l6MWnWbDEEpYDwHXbpRTg8YQXEIClIA9LQR7rlvlXu/mL9yOOBf92DeDuDPRd742K5F7Q1XlNKaC/qw/7Dfv/nrzvWg//DgwpBQCcOWGNjk0K/xMFzrSdnvA+QUDTvkP4fL7I2YT0PxHC5/XSvL8puICbfTZam45ETBgt/jzUwuCk70bFXXDwh0acwyNTntw54uSXvT8rflcIGLQN8PUHXzLm9kxZ8jG3h+3v1ake4aq34ZULl9lVV4/P6w3NHMEQese8fLf1W/65eEXVrpGSv9QM7UdOUruxmpt9tuDsYYbwRk8/NeVVWI+2q+uX8rgGgTUYwbVLV6kuq+Twgd+iaonH7aa58VeqyyrpunI9uH6wirhZ6TkaIdrCkSbdn0Th80+RW7gYY7r/+3/dC/47f+f+BgD6u/s41tzKHwebcTpCD7KU0isFuQJAazbtEVAS6Qr1Rj2zM+dyouUYAJb8hVywnp9wwoWDT8rtns7eDf4JMplm6BLkeRAzIma4N3S5bnnmYrMNxwDgcDi9g8OfxyYnDUpEmkBqJCRO1T9lKaVPQL8UXBSST12dvctxOt0A/wGbkob8rBqBXwAAAABJRU5ErkJggg==">
@@ -11,7 +10,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
 <style>
 @font-face{font-family:"Tenor Sans";src:url(data:font/woff2;base64,d09GMgABAAAAABJkAAsAAAAAIQwAABITAAEAQgAAAAAAAAAAAAAAAAAAAAAAAAAAG4IYBmAAgVIKsWimbwE2AiQDgiALgRIABCAFhUwHIBs+GqOijpJW7GR/dWAbotahPdAYB2MsL1eXi4WthKaYnJ+rv3XN5v/qLQ8ZZYTx2F4zjZBkdnja5j8U54KVoEQdHChSrRwltAitU1AM7FqnfxUFq/qLHx26SP/Xpn6B6X/JdlMFEKeWV6ADJ2p6Ab7XCVddx3oNYCfAlXhlni8u9vbvgSTxgZ1ZENQEUYEcasCRNpNA8f5tP6E+ri+JW1wzDaF7+qYzh/nfZvx3DfL8XvfWzNIlbUWMofLRbeATEehfbvCXvFxbkIatBfz0TriA+r/9vtW5q5Y2It48ayJxCMlKuf+++XLn7VsRn7ei2mgQGo0GbT5iEi1aJCQiIW6kE0LETyfUjK/7XB7c2r2lDTZYxpdjGU6r7OrMc0ppMPv9EQEKgNGa8KGet64WMJIE9cAFqMe9YzcNNmpInECWm0B8eooVQsFcSpx32U14hHtDQhrSitLgpMOTkspZKElkTnkVPZvxwRejtJmb0ikJP8ctmMf6BhKnEHlcqDXTmBmkmZMPBrA5E5AFHMgGLvNiWWC0aC4SY7V0FjKBGSyMEvbex67HJcnO5ositIoYxj1UOrpnuHFS/VgDUkDSO4sBsLTpivqQesEG8ubwmUCyK7btHZ3AAFqxyetnBMBBrDEAtQr1y2cKmmrdQzLjrM1WyWhfX55ggmRZLdh4FHLZlZjskk9ajg8PAwd3FVIycqgYMvydcXIyoePLNGrxtH6HAeUmdQKCBJaP0UhLR89ASkhkBE6QUmqRCJjQUJFR0EH4WNhgDGYWTDwSYlk4snFlAgAA+yUMXKAaSP2B0SdtAoaDGg/mWBi36OSHpg/6ugzBFMwZqYsJJEPw+tr3QCgcUFrLKpUuqipzrFBXN6gnsi3ZYh6z3ZU1lb2VDQ3NOamMMqa6QU5ms0VVPaU6arTubqjPSrOgckUla0ym7RSKnnyfKfaal8xuU6vK2yAqI9siqZkStWDIDhHDbQSC92tguyTh7voTN2epQPtNtxBYIwm5zV0Rd3UgqzmlkCuBkigVhEhCbp0Fu4bAVN7GmxJJSsXcUWbUNwWQAOmuajA8RCxcphWLSwKhpYYIAzWtU0xXV1zD+xLvbQfukmMXzWDzkizORD3fsqRy0epJJ0Z9ifhYvJ9fHmg7xJlRH+iGboXBrxl85pw2HFzwH7fNpjNBqYZzXjGVK7J+6O/pfgVTzLHNDxRBgcWfdK1kq9i7nXEAtZcUNioPJKyyhEcqS9KRfnCNcNS4XnrUfCwedqv+v5GT/jYyU9QpzfKgZcTdxMGD3OG4dvAZvqvYS0gQYKJ1ivEG3oxmKSIiam12xuUlsjRt2c4ljKY5iZfzzESg1wpMxata1XBkzxdzbVCnZWggalfOFnA9LX9tRw17i21FCVC8yEScHlcwa6FRiojTQRrWLN7/AgFDZ8WDNmZkaP0C9FPS5t3de5u6siX7Ay1OAPjI6qVpYu/KHsrnuc+jt8ji5oR1ZkRfpxFOoo+Wux0bBoUFeikkhrFJ5L9apxdOv1zwOPDu103afc89z40aPjxltPFcGchyEoGTMVVQBUW6lQ7HJRSleOHFgNhTdniB1Luhk8VGYNyFyJYH+Z4hRiTSlDhGDdPPnN8WFtTOOU4g0yJhmhQ+1XMYwlHpyI31MsKT3q8pbU1qNGapR1C6R3nchkHwRgLOZ0EvaaZW7TT5l54donSfFPr07OgF6Hu0OIPT3q6EEhS9FxXM0HBKEZZWE5iCqu9jbkBIGKA8T3QiQJw1cV1Q3CalVAb9V8MxR/4t01x2XXD14sPtxx3R32uhkx5Vk1WK+qH3a1KOuLghVh4pZSKmRZkV8b7L7EPkTVh5iacG7fVRP/Z0WO7oBnd+d+1qAsoRTAx4zb0nkABjGTECAuTu91fGNEon/2t1TzaYRZ82cI3CRWUpSth0hBpGE2i4dLTMY4oqa7IJ6PuTa/gTS1h5N/JOHtcwjrkGxVEopkWYqLZYRlxa8bNfWX3Ud7Xw/aHFs168sacRS5TXm/9+JCmvL6SCCl/tDmHVy9OoPCaTLdKv42lb7l0NLZuBidEkaft4kNES7NQ1UFmZ2Pg669cP/u1Dx+ueHvt+pYS81kmAgEzFtETCPsvtiLcnElz+lux/nxWrRzBWoEsIVCJLDO3bYR2RKslgthTgzURDlBHS1Wk9y2E5DH12UI3i7ibirNg/jT4ZaQ9gJ8PZ0YQ4YwynZtfz2pyTftA3d3lYXC2+GDeKlfz5vYKdv0dP8bwPg270eD8jUKqEO6PYs3DiLN0U4mw/xsgW3da0nRVY/j5y3E8+eAJ3yyUBBYmgdOVyjWvtP4NPgvZiv3KCqnuGDP2cp+pGM6epEXQ2cKPA3chzk12fEyPvP1BtCVFDtffHAZcXnPC9k6F/OggtihNVIc2vYbyuwoPUMEATFE7C85gYYYg54HTE4Vp04JHv740nbqrq2Uqh8mW9Cjh54Qh9f4ZUt7PbzjwoJSOeblFBMLPLamF1OgINApvIhx1eeGaft9chaoKcoeWi2uKc2QEbf26kboUult8JBbILwfvhXZFwIizdJT2+A2B24ufAInllRDnDWaCeWVk6R5a/ltfi71A6ihhNSiSrxRVslzhbwLZ4IpwAyvhzAkc8M5Oxb87+CUUoVzRQbvFwWkY5oCegL/ykrW9US53q8Otx0p5Fi8OgLxGeV68C8bg5wdeg5dY0TR5aFU5YTJPQ4FAcj+YyU+4Kx7cHJKVq7vRw4zJrlakJKlTp7RwvzsdWC6ZHG1daY1XLLOEG7owKtZXb5QxUCxFNndAdEHRZrYQ9cqYGkehD/ycL3ofXnmdpSxm/0118Ltm1MMTI/T0RHqjnvh5w0ajcba8FdLkN7CzKJ5VVYiwuXgAbzMzhTy9rWGmprRmwROp5M3KcqjnVlUtzQkzjyBe8jb9a7RuUZFUVN9/P78638btc/lqBRlsvKPDzu2xYF94uLfggNH8KCj7F8ckasrvr51ukY7SMU5+wDQMp6S/PDny4WWDfhzqzGv2/GT6jo5E9mUUs0wJedeats9UQ2br5PqcWsI6TOBarOErKyY2QjTLYIdBp3RF5ExzJ+oBHcCw/mWUsUU42Bzc+8+L4Qj/+L5ZFoNHYSkT1jBLuJbmxTOPR50PT3gVgyjyMqlOFmQc88aPZ4ys1wW51jaEyK8/CiCju8vdlUDbnK5TFZAnXQLxX1XsWj7sHqHFWHCHH5b/q0f/oHfG03WVmynmm5n4y4SMb+rqNd9uMfmgGy+JtE8rGRJR/q9GD6nbh7KtK8X5aSvC/kv9OjgqnPT6g/KgNfb8NKOOqfVfmlqkexueC1DcOD4dlTAkJJvok94shAc9IvRKmQzP+t9AFAi9zG88v9hgpW0ae/lj29V93vt6qzhd9tZpKfYKeSIZaxFdw2GbOiTnAEw+R0BuS1vxGkAZYiIkR1SCMcsQcYEl7WRG0LxS8w3CWcKj0+W8RPOocgmdnD52SEWnNBqezhdFaI01hUByuqPvyy6FsVylXZkuLSP8IudEX3EKDLMDSmKCoBoHKNWY/S6b288aj53FbwxlkQvlftECele3nucYzEIjOBJ54IsTAFe8pFDMXFtfSZCGnmm59uowEu0jpR9AYQB3kFD0IPejn9AcxEzabsIRfVl/uzYJIE2P9WQgY80O6iV1h0IfoYlmIqc+DyxAprUznLOfnGRr5/cPGi4HFRMq3YbhAy+FMcGb72TZ3SwVoHRyaDJVvyRjOuLtj0Dboxedem4MjLjiQEdkFZYgSFLcejupx/+CvWP0PUD2Tw2V5trJsDVLOtZpVJpOzXOQiRFMG9GNvtlILhwdK5IHxtEKrhdR4GhiWf7vAMzg0EWZzPtBPxDcvpS5ZsTAvhTuNMsIL/jenlWFs/LyrNgJzGN0JDYUUWUUhFIn7br5mtAOcj4cSIbCHmlayUC1iFpBFaYYQNWPqmhQu3WeqYhpCpfj14Fv5+O5T8/5Ojbzk7xjj164yJdC+0BCABzkC5P4ZTi5yH2AH3xlE7g2KdgyM2DsAsIOHB5WdbvQst+jMoHxBN3pZN252H3pWH3j8aP2jmvsT932Xu/jiwovVF19feKwBE7sOTw9/85d81vz72DT0HJ4f+gZH2fSq5+B/fsnm6WD5LPIlYEhjw9durIbF54wMF85IOMMYt6xvAOLUMX/AnKWsdrgIskjEmye+Z2K60034a/Sxm/vaaLTjn341FnZr+BeQ2Hj3SdsL2eUrxsdPkTOLlZcupnk1WkaQ+TFFaBLttKy6vNQwmqaPcowWqFShhsvzrKUcTV4lj3iLbyaBvpemMLOXYGXliE0m2DbGi4Y///08ROkf76LJX5SskLZIbMQ/6iF43prZ0EDpiMlZ1fBrPLVijokGbs6sji519yo8xZxug5nbVuBrEOh5VmwrJ+b87jdLdikeKVouqY6oZvus/LmlNW/pqg0xvJOJfwQ8g5a0Foqdn3fV7D1oC2WU/L/n+rYxd7QTUO9zijaGNvZz+l0Y2kYjljC4+h+gi913RA5ePYw+rLDEpVlxYdFDE1+ywosGmmziU21LVtZ07VMi5GwsZjCKw04DnfXvtAcYnZj2Lyt9CvZnAv5neMqIw6RnumlRW07TPSPR7Q3Xb7AbaazhZSEGc3/aMKuqGW6+3LSl9NkfaGZ+AD6/o8vh55i15lx+rg54uNGf+dMdHSx3oglTR7pwXmYBYmOLxXa2Cy5wUFyBqidPz60tMeh0kww5tWyq0slSWynhsFA05cDBIJOntlMiU0XCCBD/i4IvQmUuz6Glb4lB0oPE+8vUFlEBPcC32H05zHtvfyqMcRmOWz6aWBmiraFZsyRpFo7BYHtv1mIV+HdReh0mhU/+9ucnjPTiz/Xy4tHOfwtoGqWbxsSb2HKVYcGu1B1osVtN4dDyP4/AuuMFxKMCZixVgPqQijg9wbROYGFowaYvo4roft9+wSQsW/T1N8Xg+NWLb1PEPtrbTJ9Mx4lajWVMpdBFmjY+2TFax8RC1LXfU9xqT6AiiLOk7pmkFCn/BUPxT1QtbemtvLLZpsBsUw0vBD7rg0X8ZBKlFOthaHK9DGwzhZTMF2FTjNtnl9LZFPuGIlijKYQXke1semnHdqN9AvHbPD/M3Tv9ARabaFnLhf3SdztoGZxMyG0Pa/WOsBvKVGeCkw3+wkzpa9iP6bSi588XnkolMO3Ec5lBRMIo0hgDmTJnxCitnThLbybNQmJRxMK49PJVy90uI9qmswjYvzaQnYiaYJ/yHZ6IW0q0gwu+nb+IfrMDv/l0r15KDEsUQWKkWWbDxJnS2ojRKQuwNUZGkRRhh845SWydU4I6i7ZiOmH/a2lmof9Fu5xoX4ojZvw3heBQIWTnhr+wBNZ0og30/nRcfxyM+TSJ72FHlTgPCPVUep6HXEmRyVDuRL+E9ju87DHttNGMf+ddvJhI1MQT8UQ14ZLZfcn5auNgOlsSfTjs8yiLJ8iXqGVLfAfHdNi8v5e5tJE4W9uwW7Nth1xirvC/es/EccQjdd9dx2Gn5zRobVT/Os9ta+WH1wLyz9b2rwAAb+cwEQCAX/zXE4ZvzgiZlHQXAKNwDvmfZCZ6VaIAupx4c267GIC6AElnffcdWgJpB1/4tQe1yfaMBpgPD2ctSRr7ra4gTbXV0xnzyF65HTub4PIuby6gLZCJzjswAzZqCk4i4JIcncNbjQiuIy25WMFzMw3M0zW2GE0V6/C11e9w9YbJVYJFq2ewvsUIIWYgRJo1+vIUxK570fIlDfwZ0n1ihdEZ7YpQTenRWFlnGWaWA7ApDkiuH58H9XZ9iZCqaLWiLq/lTm+xC0px5hQ3A0dakYwto97BS9L1jKmD67l8XV4vnKoH8yW8PqUqo9enVQR62ryJSJm0atOvQ71adbpAOKpkX1pKTEIZfBoq2dqsWot6nUUFKgzXVbpDqx5RgYhBhxJqLjGovcQBmrgK6LDu0QIJqhPHVo/dogQHDNc87F5erhYSxDyoJwTuPDgmuJshBh0lXerYdICDqy7xaGsnCF3o4ga+XcjJnYbgJoiE8N5SampMnyJlFXqMwQMq6SD31qQCXRJmiZGPooRccjHW3MYsWks6Vbme2ypyl9PpGG4F12pdPaxcgpi0S0bZFfjsNyW1ulHndYRkUkJ4U/POyw3qdEz3c/jI7Kudk+zmWMNnSAEAAA==) format("woff2")}
-/* 配色：焼き色。1つの色相を明暗だけで使い、白と黒は線の色として使う */
 :root{color-scheme:dark;--ground:#201504;--panel:#2c1f09;--line:#67512f;--faint:#43341b;--plane:#4e3b1b;--press:#6f562e;--rim:#ad8c5a;--sub:#c4b08f;--ink:#f3eee3;--key:#f0cc83;
   --dough:#a77d40;--crust:#6b461f;--hole:#775124;--white:#f3e7cd;--black:#3a2214;--milk:#fbf7ee;
   --num:"Tenor Sans","Hiragino Sans","Noto Sans JP",sans-serif;
@@ -31,22 +29,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .icon:disabled{color:var(--line);cursor:default;background:none}
 @media(hover:hover){.icon:not(:disabled):hover{color:var(--key);background:var(--panel)}}
 
-/* 図形：盤面、タイトル、遊び方の図で共通 */
 .face{fill:var(--dough);stroke:var(--dough);stroke-linejoin:round}.crust{fill:var(--crust);stroke:var(--crust);stroke-linejoin:round}
 .hole{fill:var(--hole)}
-/* 線はホワイトチョコとブラックチョコ。出会う点では、ミルクチョコの色に混ざる */
 .ice{fill:none;stroke-linecap:round}.ice.w{stroke:var(--white)}.ice.b{stroke:var(--black)}.fork.w{fill:var(--white)}.fork.b{fill:var(--black)}.fork.mw{fill:url(#mixw)}.fork.mb{fill:url(#mixb)}
 .ice.mw{stroke:url(#mixw)}.ice.mb{stroke:url(#mixb)}#mix{position:absolute;width:0;height:0}
 .num{font-family:var(--num);text-anchor:middle;dominant-baseline:central;font-variant-numeric:tabular-nums}.num.w{fill:var(--white)}.num.b{fill:var(--black)}
 .num.met{opacity:.36}.slash{fill:none;stroke-width:2.5}.slash.w{stroke:var(--white)}.slash.b{stroke:var(--black)}
 .no{fill:none;stroke:var(--crust);stroke-width:2}
 .cur{fill:none;stroke:var(--ink);stroke-width:2}
-/* 解けた時：線が、つながりの順にふくらむ */
 .flow{animation:flow .42s ease-out both}@keyframes flow{0%{stroke-width:0}45%{stroke-width:calc(var(--w)*1.75)}100%{stroke-width:var(--w)}}.fork.flow{animation-name:in}
-/* 牛乳 */
 #milk{position:fixed;inset:0;z-index:9;overflow:hidden}#milk path{fill:var(--milk)}#milk.full{background:var(--milk);pointer-events:none}
 
-/* 遊ぶ画面：縦長は上から、横長は左から並べる */
 #play,#home{position:absolute;inset:0}#play.off,#home.off{visibility:hidden}
 #play{display:grid;grid-template:"top" auto "tray" minmax(0,1fr) "bag" auto "low" auto/minmax(0,1fr);padding:var(--st) var(--sr) var(--sb) var(--sl)}
 #top{grid-area:top;display:flex;align-items:center;padding:0 6px}#top .sp{flex:1}
@@ -55,7 +48,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #tray{grid-area:tray;position:relative;overflow:hidden;touch-action:none;cursor:crosshair;outline:none}
 #tray>svg.map{position:absolute;transform-origin:0 0}
 [data-a=skip]{position:relative}.spare{position:absolute;left:0;right:0;bottom:3px;display:flex;justify-content:center;gap:4px}.spare i{width:6px;height:6px;background:var(--faint)}.spare .on{background:var(--key)}
-/* 線を選ぶ3つのボタン。生地の上に色を置く。選んだものは、色が大きくなり、外に枠がつく */
 #bag{grid-area:bag;display:flex;justify-content:center;gap:20px;padding:10px 16px 12px}
 .pen{width:56px;height:56px;background:var(--dough);display:grid;place-items:center}
 .pen>*{width:46%;height:46%;transition:width .12s,height .12s}.pen .w{background:var(--white)}.pen .b,.pen .i{color:var(--black)}.pen .b{background:currentColor}.pen .i{stroke-width:4}
@@ -67,7 +59,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   #bag{align-items:center;gap:14px;padding:12px 12px 12px 0}#low{gap:0;padding:8px 14px 8px 0}
 }
 
-/* タイトル：1皿に10枚。解いたビスケットには、引いた線が残る */
 #home svg.shelf{position:absolute;inset:0;width:100%;height:100%}
 #home button{position:absolute}#home .cake:disabled{cursor:default}
 .shut .face{fill:var(--ground);stroke:var(--ground)}.shut .crust{fill:var(--faint);stroke:var(--faint)}.shut .hole{fill:var(--faint)}
@@ -76,7 +67,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #home g[data-g]{transform-box:fill-box;transform-origin:50% 50%;transition:transform .14s}#home g.hot{transform:scale(1.045)}
 .next .crust{fill:var(--key);stroke:var(--key)}
 
-/* モーダル */
 dialog{border:2px solid var(--key);margin:auto;color:var(--ink);background:var(--panel);width:min(440px,calc(100vw - 32px));max-width:none;max-height:min(760px,calc(100% - 32px));overflow:hidden}
 dialog:focus{outline:none}
 dialog[open]{display:flex;flex-direction:column;animation:in .16s ease-out}
@@ -90,7 +80,6 @@ dialog::backdrop{background:var(--ground);opacity:.86}
 @media(hover:hover){.btn:hover{background:var(--line)}.btn.main:hover{background:var(--ink)}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:50px}.row>.i{width:28px;height:28px;color:var(--key)}
-/* 入切：1本の辺が、黒い点から白い点へ動く */
 .sw{width:92px;height:46px;border:2px solid var(--rim);display:grid;grid-template-columns:1fr 1fr;padding:6px;align-items:center;justify-items:center}
 .sw i{width:100%;height:100%;background:var(--faint)}
 .sw[aria-checked=true]{border-color:var(--key)}.sw[aria-checked=true] i{grid-column:2;background:var(--key)}
@@ -105,7 +94,7 @@ dialog::backdrop{background:var(--ground);opacity:.86}
 .keys{display:none;flex-wrap:wrap;gap:10px 22px;border-top:2px solid var(--line);padding-top:16px;color:var(--sub);font-size:14px}.keys span{display:flex;gap:6px;align-items:center}
 kbd{font:inherit;color:var(--ink);border:2px solid var(--rim);min-width:28px;padding:0 6px;line-height:26px;text-align:center}
 @media(hover:hover) and (pointer:fine){.keys{display:flex}}
-.best{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 18px;align-items:center;font-variant-numeric:tabular-nums}.best>*{min-height:34px;display:flex;align-items:center;gap:8px}.best .i{width:20px;height:20px;color:var(--rim)}
+.best{display:grid;grid-template-columns:auto minmax(max-content,1fr) auto;gap:6px 14px;font-size:15px;align-items:center;font-variant-numeric:tabular-nums}.best>*{min-height:34px;display:flex;align-items:center;gap:8px}.best .i{width:20px;height:20px;color:var(--rim)}
 .moon{display:flex;align-items:center;justify-content:space-between;border-top:2px solid var(--line);padding-top:10px}.moon b{font-weight:400;font-size:19px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal .hd{display:flex;justify-content:center;align-items:center;gap:3px;height:14px}.cal .hd i{width:5px;height:5px;background:var(--rim)}
@@ -113,9 +102,9 @@ kbd{font:inherit;color:var(--ink);border:2px solid var(--rim);min-width:28px;pad
 .cal button:disabled{border-color:transparent;color:var(--line);cursor:default}
 .cal button.now{border-color:var(--key)}.cal button.half{background:var(--plane)}.cal button.done{background:var(--dough);border-color:var(--crust);color:var(--black)}.cal button.done.now{border-color:var(--key)}
 @media(hover:hover){.cal button:not(:disabled):not(.done):hover{background:var(--press)}}
-.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{display:flex;align-items:center;justify-content:center;gap:6px;min-width:60px;height:48px;padding:0 12px;border:2px solid var(--rim);font-size:20px;font-variant-numeric:tabular-nums;transition:background .12s}.chip:active{background:var(--plane)}.chip .i{width:20px;height:20px;color:var(--key)}
+@media(max-width:359px){.row{gap:12px}.sw{width:72px}.best{font-size:13px;gap:6px 8px}.best>*{gap:5px}}
+.chips p{width:100%;font-size:15px}.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{display:flex;align-items:center;justify-content:center;gap:6px;min-width:60px;height:48px;padding:0 12px;border:2px solid var(--rim);font-size:20px;font-variant-numeric:tabular-nums;transition:background .12s}.chip:active{background:var(--plane)}.chip .i{width:20px;height:20px;color:var(--key)}
 @media(hover:hover){.chip:hover{background:var(--line)}}
-/* 1皿の10枚の並び */
 .plate{width:100%;max-width:290px;margin:0 auto;height:auto;fill:none;stroke:var(--faint);stroke-width:2}.plate .on{fill:var(--dough);stroke:var(--dough)}.plate .at{fill:var(--key);stroke:var(--key)}.plate .left{stroke:var(--sub)}
 #done .pic{border-bottom:2px solid var(--line);padding:20px;display:grid;place-items:center;flex:0 1 auto;min-height:0;background:var(--ground)}#done .pic svg.map{height:min(42vh,330px);width:auto;max-width:100%}
 .fact{display:flex;align-items:center;justify-content:center;gap:10px 26px;flex-wrap:wrap;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}.fact span{display:flex;align-items:center;gap:10px}.fact .i{color:var(--rim)}.fact .new{color:var(--key)}.fact .new .i{color:var(--key)}
@@ -130,43 +119,39 @@ kbd{font:inherit;color:var(--ink);border:2px solid var(--rim);min-width:28px;pad
 
 <main id="play" class="off">
   <div id="top"><button class="icon" data-a="home" aria-label="タイトルへ戻る"></button><span id="rank" role="img"></span><span class="sp"></span><button class="icon" data-a="how" aria-label="遊び方"></button><button class="icon" data-a="gear" aria-label="設定"></button></div>
-  <div id="tray" tabindex="0" role="application" aria-label="盤面。矢印キーで点を移り、Shiftと矢印キーで線を引く"></div>
+  <div id="tray" tabindex="0" role="application" aria-label="ビスケット。矢印キーで点を移動し、Shiftを押しながら矢印キーで線を引きます"></div>
   <div id="bag" role="radiogroup" aria-label="引く線"><button class="pen" role="radio" data-p="2" aria-label="白い線"></button><button class="pen" role="radio" data-p="4" aria-label="黒い線"></button><button class="pen" role="radio" data-p="1" aria-label="×の印"></button></div>
-  <div id="low"><button class="icon" data-a="undo" aria-label="1つ戻す"></button><button class="icon" data-a="redo" aria-label="やり直す"></button><button class="icon" data-a="wipe" aria-label="線を全て消す"></button><button class="icon" data-a="skip" aria-label="次のステージへ"></button></div>
+  <div id="low"><button class="icon" data-a="undo" aria-label="1つ戻す"></button><button class="icon" data-a="redo" aria-label="やり直す"></button><button class="icon" data-a="wipe" aria-label="線をすべて消す"></button><button class="icon" data-a="skip" aria-label="次のステージへ"></button></div>
 </main>
 
 <div id="milk" hidden></div>
 
 <dialog id="how" aria-label="遊び方"><div class="dh"><h2>遊び方</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db"><ol class="how" id="steps"></ol>
-<div class="keys"><span><kbd>右ボタン</kbd>反対の色で引く</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>白、黒、×を選ぶ</span><span><kbd>←↑↓→</kbd>点を移る</span><span><kbd>Shift</kbd><kbd>←↑↓→</kbd>線を引く、消す</span><span><kbd>Z</kbd>戻す</span><span><kbd>Y</kbd>やり直す</span></div></div></dialog>
+<div class="keys"><span><kbd>右ボタン</kbd>もう一方の色で引く</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>白、黒、×を選ぶ</span><span><kbd>←↑↓→</kbd>点を移動</span><span><kbd>Shift</kbd><kbd>←↑↓→</kbd>線を引く、消す</span><span><kbd>Z</kbd>戻す</span><span><kbd>Y</kbd>やり直す</span></div></div></dialog>
 
-<dialog id="log" aria-label="記録"><div class="dh"><h2>記録</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db"><div class="best" id="best"></div><div class="chips" id="rest" aria-label="残したステージ"></div><div class="moon"><button class="icon" data-a="prev" aria-label="前の月"></button><b id="month"></b><button class="icon" data-a="next" aria-label="次の月"></button></div><div class="cal" id="cal"></div></div></dialog>
+<dialog id="log" aria-label="記録"><div class="dh"><h2>記録</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db"><div class="best" id="best"></div><div class="chips" id="rest"></div><div class="moon"><button class="icon" data-a="prev" aria-label="前の月"></button><b id="month"></b><button class="icon" data-a="next" aria-label="次の月"></button></div><div class="cal" id="cal"></div></div></dialog>
 
 <dialog id="gear" aria-label="設定"><div class="dh"><h2>設定</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db">
 <div class="row"><svg class="i" data-i="sound"></svg><span>効果音</span><button class="sw" role="switch" data-s="snd" aria-label="効果音"><i></i></button></div>
 <div class="row"><svg class="i" data-i="music"></svg><span>音楽</span><button class="sw" role="switch" data-s="bgm" aria-label="音楽"><i></i></button></div>
-<div class="row"><svg class="i" data-i="motion"></svg><span>動き</span><button class="sw" role="switch" data-s="mov" aria-label="画面の動き"><i></i></button></div>
+<div class="row"><svg class="i" data-i="motion"></svg><span>アニメーション</span><button class="sw" role="switch" data-s="mov" aria-label="アニメーション"><i></i></button></div>
 <p class="ver" id="ver"></p></div></dialog>
 
-<dialog id="ask" aria-label="残したステージ"><div class="dh"><h2>残したステージ</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db"><p>残せるのは3つまで。どれかを解くと、先へ進める。</p><div class="chips" id="stay"></div></div></dialog>
+<dialog id="ask" aria-label="あと回しは3つまで"><div class="dh"><h2>あと回しは3つまで</h2><button class="icon" data-a="close" aria-label="閉じる"></button></div><div class="db"><p>どれかを解くと、次へ進めます。</p><div class="chips" id="stay"></div></div></dialog>
 
-<dialog id="done" aria-label="解けました"><div class="pic" id="donepic"></div><div class="db"><div class="fact" id="fact"></div><div id="strip" role="img"></div><div class="two"><button class="btn" data-a="close" aria-label="盤面を見る"><svg class="i" data-i="eye"></svg></button><button class="btn main" data-a="onward" id="onward"></button></div></div></dialog>
+<dialog id="done" aria-label="解けました"><div class="pic" id="donepic"></div><div class="db"><div class="fact" id="fact"></div><div id="strip" role="img"></div><div class="two"><button class="btn" data-a="close" aria-label="解いたビスケットを見る"><svg class="i" data-i="eye"></svg></button><button class="btn main" data-a="onward" id="onward"></button></div></div></dialog>
 <div class="sr" id="say" aria-live="polite"></div>
 <script>
 {
-const VER='v1.0.1',SE={"select":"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",
+const VER='v1.0.2',SE={"select":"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",
 "cancel":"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",
 "line":"//tQxAAACcT/LXQTAAGMoC1/ElAAKcBAAABAzHJQLIAEMgg97BAhhiEZ+0Rd+I93aER7PT2CZNPWiIi9aI9378RzyaZgDC9iHtPbu7v/3Ee98Z4j///N//u7Y8Po/Lv///4IXVXdvEsoIjEQIAgICW6T0DZsqsruCRUtlLhvTv0JiSl2FQ+R2eV2D4uWIivnMKAd1Dod/2O50MoweJG/FBg5yXGmUcHf+qM2zk1VnSvazYsKGCgEKKBligLeB/QFyA0/Hfiz1ZmZmZiJeHZiEf/7UsQEgAuRTXH4goAJe5Nqf5hgAC4QmRAIhQJwLY6nd4nxQZDWLCJSqovIKCIiztGAACEChoCzXD71cWFlYpme9XFGD/2aR1dwRyOSlE/+Q52D45U///RQAElJ5Lf//7C4gVRAtQ9iV83e3qxlhIBRjrYViCShQARUH5RHo+LJQYfMZ0kOC38losbC28mkV/vMzKNfW3t/X/z768zOz/3xnRAQKhUBPSWPNV9mVh0NaYKqUAjxIkXCRsRedxzxnxFceUs7csBKJjZ1mIZEAArc//tSxASACpihPcQkZYFLISRgEwpoEWaVD5LtUTCA0uSkpETPgmzqoncWu3NYfmJDAShjj9LI2z5HeQ6TD1goajQcMLjhxrItT/Rc/NKLGCWk6toCPNcd7eauWteqhR4kRAAZkCBHEI0wmHIWd8hXOSeNmWJTJGNNAgFrPPY0Jba3Hk1VGvh1yoGSaSXYkAlo2BAwFRNgJ5eVJVL6GMX5RIZlKpehS1hgMeleJXIZ/ztfb+GqAKK0gAFCRgJtY2Uy6XGlz5qtVf2Y5+GZj4waiYz/+1LEDoIKxKcDQYjaAQUd0EgwGOgUBNvqyiQTy2/aNR39kgVOAZhVnni3JZU9zyAKRCQCEoq6VAQdsaRrCT0A0IoNCUAkZLCoSCohyUszd0BQ1jo5d2dnZ2k0UWZaG5tOz5uf9nbc3/7lScWUWaUaUWUeYe7XmzTszteb//////2eppyiyyhYWFhcVZ+oWRVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==",
 "win":"//tQxAAACh2tChQzgAl0Li0/HqAC0RE3cDAABN3cwgPyaDg0ZXQbk31Peee/////////////////////Pfz5g3JzGU9xwH4lnoYZ55543G43JnmDg0IGKPg/AeAAAAAwBgPAeDQQqK6G6AyK6tEOAAOABqACh8KBJktT6EKgcc8jnh4K4Xgp7F2AoCYNTzEi2CAaAEDESjHPgJhqLZh6Kb/////Lf////6nC2f9B8c9///////3//UoRE7bOz//9X/8udaYCid2+hAFrKNS76v/7UsQGgAwVs1O9g4ARYqPuNKwLVsppZbVqsBMHGJRaXXaUFxLoTCUanHZrTjmbfvzDDPG5hQbi0VC0ShoNwJkHZDAWg4acRH2bo7PrtrX9L//////1/////88VhUSG///5qu3jp4PBpR/0N9xtbAAH849FaYM8s6GL5Cu//9B4PHuouAKDjs29Yv/NRSvUrRiihuF3rTDHhMjjcJtZHYzwzw//+UXrkpcehrSly5fG7f/OdX/////0YOBs/////+QqY+yF8A1jZAW/+KEoH0ib//tSxAeADAmzX6TEU5F2tip88x3TDYifx9iZdSeekEv//cPWEAeiPsyPeozJcghLah1CORWiVRNgjQWsBtLP/1C4hGIriSlkOHeJOKM/7HHN/pT///xSiI//////Wdjt////8GwZiBmUwV0jpAAALf/xARKSeqlyFtHI62gFt4IFmfsgGQUesWL9Gb6nk/NB035E340K8qCAOhj/8aiYXtoD8bmfyhVy39Ut//W1uoCR4A0bi7/////qRMt////+aJA6EVB4gxmXn1kAhw/zpPj/+1LEBoALmWlb6DztUX2kK73WCTLfIaSQ6o3Ag05c1YAhEnm3XsJ3C52cFXGi6+Ke//v+Pl944LC35xH1KEvHwHFv/x5W8maW/lCqFv9P///yhcXicYd/V////vUWhVP/qdxOTZmkyBXV60AACzAwAHZcNm7JTCMVTiNRTGRRF0Ovd4FvkqAcNSediWjpMIZvL7kgeTOOndPvP8ED/snwreABBv/wYAX2AS859FI3/////DHMCdhgHHf/QLvo/iwbAB/IqmZ5QQRkXxgAAALAmP/7UsQGAEuRH2PuvEfRXbPr9POWWmAiw1CSXpMOFxOnfWNZScP8W62HGvZsxYT6zF7Q9/Vst4BwPUopdW94T6X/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"},READY={"s":["0jodo37g87","1jq9uq4q98o37","2od773qd74eid54gg","1gggool6dl06o","2qqll549k416oa16o","34aoj13ll78egoo00ocjg","2q0q45ge340c18qi6","e0oqia2e95fii13g3qd24i","449p0oqe0c6fq1215ii0422eg5","7u0i743066023e62012lil494ojk43luidfed","5347d444l103ed20ilck083go","33dcoiq1i09e232eg1018","4pkfffddekpj78kdk78e7a8987","5qf410k803oc0iiiild7i3c37","ldvfjjqffggpf98de878ef877ae77","5o0o56c0400e0002e288e503i","epvjgfjd7gkd78gpd89lf9","j89jc1iei00ie60jf10ff4a312il9","6ouql46i0k906cd966cjeeiij3aei20","9ujoodoqkouelfe0e20234322de1233oc0003c01024","613031ceqj3kg0o06344006d0k6i3fc","486ekfcedjpkfdpja97jdb9777","hg9fapjkkkdlefedd8777","fgkuu0kkjijik4lkl7626i433403948oo","578lli3kpec0p6a8j887pa87j","627ii26kpj93ig94fee622ji601ic00","86ouiccii0opjdo4a6400328if110ii133e3","elei00616k8300ik911l54","jj2ookkgfefaff348e0100ie206d9","9f0goui6feoid478ie2i3f0k6kfedd2042002q90001","l353q544gjd3eioiiiice8106pf00","706ojoq00jlic0io4246cogc01ipc34aif5eo","fj6720e7122e91022ol30320ji6gfikei","4ie227kc17i2i0cilicoi682ko","872e20cid62uo602i0ic3uoopaejij4f3480","6dqf20cue001k3309f431kela40j1ff","h07jckcle2103fqe0lpif","j3ceicke4fj3kdok006j820002420","f778b8886flgcacjj43a3pdfvkejdjd1d","aci3e7co31cc6dcko2dcicipoicj04kioeeefc093828103411","6ukq450g033i8i0060io0006df06i0d","861021c8943c2l02i22d61ffed340l1fak3i","500dg22c432e240edfoqckuui","6779872e867ff68dik0dj00e1vleekp","jodci4flk2o42af264210128p008f","n1833ckfa2gioopc03doc04kdk","f04i03ojjlof3qcdce0f000pk4100g410","f77450ce36l7c03fi0ec9cccdfkqd13i0","7453cg33lpo3lejupq3200iek8cc6079dc000","biceeccc70210218367i43412if3032ope444iigcc20ofld0","e7el777ek889aklkffpjqe","8i0cioc06i3c0690c6133oi182pj900qk920","mg99jfiooi62iiff74ef320od60eid60","850g6ao0k2pcjli0019kp008kf000o4008l0","6ije70c6300c82dci2ik1kfkfgifa05","iouc72e06ckk3i02kllfg1084fli13c238","jjfeppdflk7j7f888f8a88ef887dk","n03fil36c7g3k9901oi032de16","7kjff0c9236fe22220f6706cf0cco1l6iokf3","c922epc63061dc7g977c06kkc11dcf1odj0jfkpvujekekkie9a3c3653","f0i2i7ikf2l82e3f6ekcfe2d258004431","m710c630eqeeff3eqdkkk063a6i135ei","7pqocjg63i0ui023ii0014lkl0028kf0001f0","80u0cjkk88fea0450ff44o0c41ck82019200","i6gk3cujke2oeil0e4c375i33010900220","9100iol288cc3fe2fkcpocce4u0ckg5ioii24ooc132","l003g062fkj1k2je03f3ef0fdji70","ndjpa4kq04120elfl600l46dfd","geouklj0oo996jc6k4326111g32333g4202520","djp22iu0acf06jj6ff183f3kf44affko33262cj8902c00ic02icc1612icc6123","6i9216e206cic0dik3eei954f25349o","7fiifqvck1pd283ii89a0e688ak17778ljjd7","k10066306ccco37c0gc6cgpc00k4f0eo2c3k4","6000jo007fk023c21fifffo0003ak0u","m20836jifd6i2fii0pe6ikqe183ll403","a2101ed120120oi2026fip338c2il30i1ok93eojc24g2ciukf","47327o444ii5353ki3g3kegeo0","9fk33d04kc3cu6pd2812o028iff9229fk6102koj601","b1100060270cceec7iik2ioioccek0o4cki0523pk33aoe305","do6coe2300u0ge2iiijkeeic1kk46286if053fa4433ui22223id00002id60013","ja9bgb08liqfdkfdid96dd0d807pp","i0001120003426c0df38k0iiii400ffkf0","g1600kc003eqi001uqf0823okieeekf0oid5l3","f300ppffe98a4cf30504200o3le10qe01","na9fflfo2c0d0iokgc067f0616","k006ou0016kko16fo11fpedkj3dfce3l90480","ha76989fcedg4qkjjjp7d","a00012do0002fuu0002ckf212c0kc424f2c43e3fl999ok0o2o","aa8dc600e80c600i0d0666qooi0ciff10jij0e23lif54caf4f","d18c2ie629edpc233e0pd326ecid47837dc9dd00oj2joeijjea39eppv5a9kujd","fjf871c26887dj88aipj8961eke36lgki","7gf943aj0f32eee90ci3o0iccfoic662io600","9g9f38gf6g04c0ikl02ic0uqe66cje000d03206ie80","88luc63ou0ofojic0ke713qe13ooi733i330","m87ek7ck384e003280k006fje87p12kj","gjdde0ekj22ofaej7c2f09660f3e411fff3jq4","5773k61kecccaj0d4dvkf4c3q","k4348cof4cl2j0oc6ik003g00k437000lf600","g1ce07jkf820ekfe9262kfedjcjo20of3ef542","djuuoiolj0i0iaek1vc7a098i203022cf3aa010023871ef6e601ckqk306c0k20","8qf900ok4216i20300j956ik45ikf65i1pff","i012662kd1d820k2ij0cdfckoiepfpl0c9","a310cc00928ci07ie3kok8de23kqf662004gdc8iee9cioooj8","710014o3280005il4foo0eg0luo6239oc0142","n3e2dikll26ifaaff723ko0eid","900dqji00c0ec0cokc0c01fkdq0g9i3fc64f50q3320","e17o16dqo710f4928fg9fk","g8ag3e0ifdd1ek2986890e89896gpd7eoivppp","blouuuokk02i7if00347233j4229fi22202c006cie800iue2","df055ej439lick6f0kqooflfkioidki0oo06keioi70c26did0e800660f210000","6549k0ilj14jci1f660jk006de06cje","7f30dpk6fie0i80ec036cdiq860c2440ci622","k0i0lgffeca320f225l28ou20ui600220cc72","6o66250ioi4o0dkii6094odc024loe3","m1lkockf39e2ipc1142uc0fkc0004100","ap0o8200fa3386133k0323e8ie3eee6e0oddii9i1890i8fc92","lvqjjggfie7aaf378ef777dd977jd","93fc2f20iicocikop0d16kf3i02932e20326c2349di","a00014aq00004f1066jok0701ik8ec62543fe390443kk0e30k","d00082cc000ce0c00dooo660c3ge0okpc443233f9342kci444oc23535oe004c5"],
 "d":["4ia434e3212f3001e2d6c0kuio","jfkoo1ie6663c013523uk0302o410","fkeekee89ff777ekf779lka778el977dv","7uke0i6k9092ol0328eof0e22uoed603i3100","aoloe043fipc5442pok5a8ioiie330cocccec0c0178c000130","k1126l22293fc222e11k306kf67ifaeojippo","40ck4k6if037c44f3gj3k29eji","51j84kj83f934c233cd78oook","j8433o8212206100fcdjf2dplec2i","8ii1pf0ddckcc0ckcdc0cc71d2e4acca48ef","712e04160dg32c0if02c6iof00cci35cci1ol","k4fkql1fkupe8ul702i00k400ef8010163320","9ed0qko39fe3e49ic963a2k21020kd0d83ce0qfckqd","4if2ki4e0g46pof29jc0110600","euk40ifcgp3eijef860480","69qe330kga40kkkjg20die1o662ci60","8iujl8u0oieciieg0i1846jd243f2935gkc5","icjei32k363flje6ke3490c0c145c01000","kce2o63odcoc0fu606101cq22ckg3224qe001","97fi3647fff326j2kl90cjoe40cooi0ccjje4cipf32","4889fk778fp778gd989ldfkqp7","ekfkk99effa878jd779jd7","62cki430e9a2cjcd31c0if420cqfcci","f4ec7fff222qkkiefeliicd441i609qi6","n0d272kc6ek2ffe24icpjccj9d","g16da20ee0433222f399cj644ej0o63iuicojo","af631000e221066e0816ci23ed0oikiki1oof9apijf480fkk3","570di7jlkp164el4a3ci7fji6","44dd16i1j11ffecj9fe8j6ej76","64266j800cj28iijeepdekkpe6k9283","fi949gkl0282j0eeecoke24dvi795id13","i94g8efd620f92c8g033fi0kjijpf0o476","g93g02i9342i26cldoogiiddklec000e600occ","a0fedcice3200cic20006ik0ccdii4cjoqek5393f4f5435g2i","l03oo53ki66eqc1ie10jf3822cq24","hg20kggfoi0iji0o64810","8100063206c5312e4e204fki4e9kc4jpolf0","j9gk024iffc9fpkjjukc06ck00007","n6j000c011gfe2224ffc8820ol","k02u0jc08iklg4454fk210000oge600080000","acc25aefic0kkqc8dpei1e4ek4af08ee33ke016280o012327o","57010c723k984pkc90jjil4l0","44gkc4oeu2eoipe0ioe0206120","819kip29fig422e408c1fff2iioek06c6jc0","6uioodc60kg00c252eif332kf29d133","mdeoo0k2c6cealc00f49112cf43pki93","alu12fl44ff449f50k3f1iekokfdc1c66310oc129276001330","g0071006k6ddceep2ki2k3k4ke646fqpe23ue3","lkgplfffkkl88kk87jda87dd777j7","5kga8pf99d79apd99vj79jpdj","fkofdicf0cof4218jk33304cik6250c01","60cc24ii0ikuc0ccqe1c2eg4ekic346","7130akf1323u2030a2u034cku337e1ifdcio6","affpike4efc03cl1233f1u070340o01219qj0002fpk0002flf","9cjko45ee9090ke63330jk2860iic3doocfci6ie08c","l7799779ald7fkvjkkpplgfkedea8","50000171143e3ick3ofi1o3kl","jakk3kej0e9iokf77ic10cue80co4","fc0egodio0q382c0f3288a33100eu16ci","7pod000af386603ic1d3fk3e20dk5g012fce1","kd0c1cfe0eec049e2100f66cc06ol9ffc1kfk","al3e76609ef00604022ciifk1cccckuoci604i0op010eooka4","5217i332c327ca8i0gkpui2kk","l77qv77kkag8g299fd8lkkd77ll77","jeg940okekf3oidki069dc600oc60","j06jc107kikc000pdo8fjef13fff3","i1062kc068lici0243jip124l2iag0ig31","kf4f0e3930f3249d012c062c6de2iocofkoii","900234j02044fc02ecfok0ci0jk82f12828li33eeki","lvqj7jkkpj7f9d7fa98glb988aj77","54ei6fld0ki000ec7q2j2kf6f","j0001700109c8ajlla2ei0pfkio0f","8u4200i0000e2210ie300uo3d6qoiqofgaf3","nq2f0e9lqo7220f36007fc66e1","k40kl3ejcqk92oo21uc30ii380cd0iek0292c","kg1icc3ciicc1gki6k270cf00cc226103fcf9","h0077jiic77a42kf3lgq9","elfa1f0focjic460674661","6pa945oile0cid09cc0egiciooiiod3","60612f0079e07cfk22il0akk2qc0e09","m6c61oo0cf5kccikqli6840k033lk620","a43ljic00f1ic0d323f08ee2c433aije2024c000201i6ii410","92kokffiffifgjke1eedc679ajf8668jgf977dl0j77","484201of6221f082jqo1d9ffpu","eo0c97ci6320i1gfjd2lk0","jikkkokoj2u4la1236j0120260128","f30593f0f4lfqkkiikke776koo600ui00","n2886qce1ckfce1oc03d063fdg","g33kf1diikfkllkof334942e02449i0011c006","9cf3kk94fekpk4a2cjj2266ic3760dia167cofdccci","l777777ee898fe9ekpkjfkpfkpgfa","5kkg9alk342d0826o036o121c","8gli609aloc3lk0c91ii036cd742e3f48k2i","6gg9244e222fi0100i7663g8iiuoioi","mqaf092oe9jk0i8f6oijj266c2600122","a0d3f545339409ef53332cf92331d200070ie216iijkc0cioo","kg30232921012e4600fi7f00o4j0j0cuf9ic6","56di80cd30cd2cok0j0pgl4o0","4luuc6fjoij62ckf48e2338jd1","f00jf0ccoe46ok0ck1ea3ko223gpi34ic","6kk8450f303f1002pc6020ic18u0dce","iqul0006fikqe733koijc222d006ec6fd0","g07e0062k6002a3fdc0ec2o1kkff0ue64ap54k","9ulfkk4jggclfii2p2jjfff3c83430c20200c42006i","5lpl06kf320040cio06eq60cd","l10fo6069ecid3kidf0cif9f0dq84","8i0d61dde80c0e877i0ii9p0kq03eef3f36a","f26koe3f23gijp1c261kkd277e68673b3","i6id3kidefckkk002a2ag6008e0k6c26jf","k1021443454i313f0010ucce0cccoofo60col","g481kf60654438cd4cf02eiqk22jojl24iu8ep","l03ic523iio208id2ejoce3e8ic35","52387deeiiekp006ac8if0c23","j99ele68ef9jafadce7jkood1jvp7","85206i3300i0326o12282800l23e02ui2uuu","mefe7fkjppkekppd798jd799dd7aafe8","94ic9djpi2kpkouokoeid2g0372304401203f0002eo","keie829ec826371227d40d1efoijjckkdklfj","hap4i1ekkjd0ci4iq7301","l1jpfp7ik2icaaad697dja977dj87","6uo600flc004fj0005kc133oocfolf2","f6le3333f3142f310o0a216ukkj60ffoj","ii61c000f228228cfale93defoiecki3ko","g6i1d11effflkf368064c8f0280kfi226co316","k23eui029joi610c004c0deocfgi0ff15gke4","e8a8jpkecjjpq377dq6783","h11386ef3fq1eeji1e06l","f0kko4ji9kc9deaoc90f4f1fke620c600","8i2ki6c336014420c2037e05ei46fk02fcf3","70ffffqckiffd3k2cldjcike0661e0100ck80","96f2d93f5f2f840lqid4gkpcclfii16kkj000i63110","k039i22053afe34kf17ok6ik30c0cckl0006o","hka3g06i01l0dk3eg6200","e13a229f0322ae97ikioic","fkfj0e39i0c2036oudg33iocf32846101","6fi600ki060fpooc9qo0i2fdku45f0f","i02a02e49206klklf3ckegquiji1j6cc6c","g72ao62383oe2flkl2flleiec48216pf800ied","aiiod28367cd7cc220011k92ec4fod60e422icikfifcc1flo0","e06667ijke9jpkk3jiafkf","l0306g980iokcdof3c21223a1009p","8c2224e8396d11130cc020cjicc73kk0o4a0","83003a222cp222du182cic0ciooifijuqae3","np7ce7733a772f0eq833103fdk","9uoco24kojjlc3864fg3224if126fp2023ei7018fji","kiuid206ouq9006fc002k10ig31d0ie56ffk0","l7p61jk6328d2991eeda0fedi25p1","h01130c14al6oi3fk2ei4","ffpc0ff2e6203229021coq336iiou16ci","64cfglej0koi0e4f8d03l200du3100c","i7622j9oi0i220plcec61fg6ee20kic31o","aikloipo09407ic6321cci3338jio328282l3220ei3116cpea","g0eiu0lfq60cpc80161e21244ec3203fe220e7","5g2eif229ej24oia3ikf760d0","460011icd34e1j3096f45gfi0o","jf700if11112344f933kffi7eio0i","62486i0ee1j7eceq1834i834c2ieff1","mg0kk3ekk08ecij1c7di0l06jo86ioc0","9jlgaeelq26fe0e2fkp42cipi206o00206iii3700cu","k33100e952000i266pc10io43o3ff0fgi13ou","l01fo0029ec112e23ac9fe0gjljko","5778977deddjekkk99fllalkp","6e3433j8201l0c000io60fj06c41ico","j14fi023ed612c7131k9alkoik3kk","ioc0ie89202l93jocoe0ecciqfclceg073","95434kq2344fk113ao0c1e2iji0f0coc7320ck9027c","kuoi3kfooki3o2c3610440c916ic1430ii621","5229k012c603eidfi0c3eud4a","l6760e2jo60fo06aflj14fff2450k","ji600gj60000o01ff290cokie5fpi","6od223cid086cjik7d2cf93kff89gfp","m6k7024000ck49100l9lk304c24okkif","ag1e38015f1232203c408353ikk0eoioc0deuii0190u00cc84","gc84ee02130330108d442cdfj03flo0c0fooj1","hkbkglgglqj98889k7777","e2ddq0dckkc779i2779686","j10dl022ef073k6i8i5uce0732kjc","6000940024k6eaako236fouk2koefeo","npqc82lf98laf2889add77dd7j","aijcc0846i0c0k86cd6ok400icjef1io1oig8edlfq029f34f4","9ciiil66c0j3306cok30cojfc10i2932dk28032ci89","59ejj977dfedjkekqe99ak988","hk9f4kkf937jpffd6dd06","fqf81q00d60fa8666la2c0do2jdekf229","643410a4i60qkk200ie060kfeiie4lu","i0kfoq9cdi2200if2f0104ei0310oe4a22","g728o629jk0je49043if40312ekelu0ci2ecd3","9kc6006kpc06ifkjjip33331i500cc063388efeff0k","h7777k8789akf99keffkk","l0dc7ck3d60k3d6fk1i93iqki31ka","63if44f409jpk2eoc23jo0030601320","f11071081do03fkffefkk34qkuog8kj35","ngafe4f4k3gkokid70ic00j606","g0fo332ip235gkea7248cefcifdiojqeccc200","a6ik9222o062221ud22221o360901ff03808pk44je90jek1ef","l00u4002eo016acdk2p1ck3cl6i4k","h4qlei40oc043fj007000","812fj7a3ed869c2399lik4ae0id337dpffc1","fjjpkdddjqe77djfk77ekaa79ffbb9epq","7uc0100qd2910c0ili1a0kkj83eclo33eieie","9kioo608fke018i341330e3344e344ageidip22ocoi","kc0001cc10012jg19k4cge92f2ff3keipefk1","h6i3f7f3i2f6jkecpd660","lkf99plfkj9qlkdqaa7jq9a777e77","f106o220ci680c00o3lkipf54f3d0ek43","677211diaa4ek3f4eoo39pi0ecu0ule","700ekfk030e0i29dokilo3ifkee3ckc3380c0","a006cika00dojok018e7o3010kop4669eopfjd2kpff3kif344","g6616001fjc16ckgle62pk2kf44jif364efqi2","l5406324eci8f2ci0c8ik3o211q60","5ifl1628cb90p296k794e078f","fcceaiiijd4777io422ckof28i34070jl","6eg3doe4ioia63c222ce378l0e108jf","7cfg4fkkielio9004lo2112fo00026f0008lq","akcii0f14ei0jfc0526cie2320cic0011c222232ckk44420c9","a882246fd67199fc11dc9l1170e3lc66ec40jcdi4cquvojlkk","41ep2f76ed96efe96ik23cope3","e7cu480ic3180df44fe3k0","je0ei3ic29iei258c0431c6e8d0ok","jlj6dgiiiikcj99kj21fe8300e941","n778ddcfp1ddcfkkq986fe89ka","9u02ff0o6d3efic7320ic6172p1dc32e2eca4ek8845","kjd3k1kfa69ec8e3j7d3i60kd17kif062a261","llpqkb9kk9a9fke89dj78977j78dj","5i602i013j603f3243ac4iek1","88777j8777j87djk8djpf9eekffkfefllafp","688777887djf62kikck26pplf8p8699","i9p0eiiokko262ce2d433ceec321ec8ce3","g6820e20c014fikp0204afk68403klokakioeq","90010060242cd0cf4ffdoo3ffqioeioekjeli4044ip","h8adeiqkqfpqcfc2c8211","l77j7988ee79ekfdjfajppkfgvvdf","87ii6030700ck06dkojoqeikkl3cef30kd96","jqoegfj1pcf8d792c3303c822di60","ifpufoke0kifefee1ieij42622ic08k007","k52006552066i43ijf4fke34jlckl0e0kodco","9uoo733uic010uc600eoccijkfji2ofeopkl3cia009","llk77ledd77fekkbaekabadjp7add","h060c110doj32clffif3p","j0i70gkf37e54433kfjjc0eed0723","8odee0i2j0e32eol43e083dic0epi00lk100","n100682223kfgfecqdfci047of","kikoi6cof49012i20ke20u310ik32617q6023","g138103ii5434fek924ag03jef0kpcodccj700","e017120ep3cepq5cl2l3el","h006606iio306coigo33c","jop30639a44423k21uj27cic66cic","8oiik4juje33ecf442eg836df0201ee37cjo","n87897772e7ejjqfdgkp09l2al","kjjii0f98eoqe03kf34oe23c71458cd024eic","kg3dou0ffeik71392ki22f422i116024idc72","40dll12350c033729716dfe1ci","e9ej89epoa0i28ji02ad61","j8kkl4fkqk9ioodeuoifk4476g320","6ee21332f34eouc2gkoc031d06ficci","mvfjpkeekefka9ekkf97dja97dd89877","g0351294l000c3fj032ko6l73ku00ke3i009qk","9c0ccd4oic1cfc0ci0o1671ki022lle7080gf33048c","ek3lgf393kid673pc06jd7","hk30g6e4kg3008okf0c00","fep7162k20709ff86eiqe011dof99ijff","j00062006iu91ckl434uooi3ieffo","i606icc8dc1cjj32899al28f0ffklcfkf9","giifc7i326iii43g0cpe34201kj0ei03e2i249","9lcifffu1oecjiiikcc710ii43280f822fle107koi6","43jccde10180c208okg391je95","e4aa0ke77l31j7jf2d7i97","fjfooiefud7kf2jc23e7898fe2221la92","fqei1qf60eil9390e33fc2318edid0766","i321370l233106iccf2cioocfii08lp20a","koefgc60uu2of06ff00ff11eo22223ej3245k","9bgf0ka94ck0e502cijafc166831cciecj0cckkd060","4jf923la2010a260pkc1c9ffeo","e821lgf00ekij1eopk84lf","f6cj106ddde61die2i7ioffk00baa02kg","jcuf3o0uq3c6ikf0c437cc821fc92","iu1fji2lkfekf68800ckl0010eoq08f00e","k7ic60c2k0c601fc0p6idf3kk20638cf5kici","9pijk26ec7jolfe2ec3fc9fk4060dpe26cj069dji60","e9d7a8j172d1jjfiijkel6","hj7j7fppd77glf977g9g9","688k13639cfffkied2kid763pi173ei","82kjccck060ekd21ee236ffc21i9442p9354","mq9iq0ekiiofe2jq8a9ejo427ii10060","901083o06ikee60ikc206c0kiioi0ecoi2e45kf0433","g1iqioj1f8kiodee3cji2938ec7334cc202k62","euo3lj70k3022e1209i020","4jqf977pk987dkga78ff878fjj","fei5faii2e123ki2f033eg4007jfe00jo","8kea41kfff3ceejl080ol08kof00dj8006io","7oc66jfcc0cik0iii2370e9f0234f0e29q2fa","a10000cc4e006cc4oi00c00kic6iicgpooip0ekkoco539g0oq","9fkee2g2e0235dd7109k22820ie6286j0d1ce0idk2f","l0k40u2ea23c0f360ck0008ci00ap","hpa03kqi3e698ef311902","825c4q03ccp0e3fi6c3201827i4330003cdi","j1iqljklke7a6d02400102cc641cc","m8jlefkceofk232qqd78cl678cf067jf","934gci04352io49426cdefpjicefikj60343q00034f","g2410092c0068gf2c0icca3pjje1lkkdkkc4lf","hc3gocljic03oc600ic66","e35k0249i7628eiei1je4e","f13c3223dlo9833cke1c2iiocci3k601a","60163a0024k0119i340ijf3lp0oefou","ij84ol3kjlei70f0c20604k2kc003e0620","95fi700i1c160k00cc09cqijd36el3i3efilq4k0kc8","k70140ge02332qo33i034uufeciod2d3oi030","56c820il51ej49foffi0ik0if","lo639id8387kfiikiopl98jdi697d","fif700iic60fj2e00jjc310iil442i1f5","66ccdi6083d7iiio3jkej0e03e9kk89","7fj600c2i667dei61200jcc3k53ecfp428ff0","ak9033ekk3ekocdfgiii604eo0060449kjc644goic0i3ki066","gie410iefkeg3ff032944fq20018ee007cj00c","ef86i8011f33063klecffq","4f9211f0221f0292p39jjukfio","6fkk1oki4idjjkcac6if3d063360145","8fuo6ofi0okkceifc4340d2222c2212i6113","7iicdqkcijik8idc064e21613f62734kkf434","9c0i73giijjk3qeff45e9a444ok4334i29311i62310","gkc02e706eeec700fe0iee63flkfc12ila5od3","4lpjd7fd1pdlqjkdag3cjba87d","5k987e877e877fa98lfffqfeq","jf394f2uj2l46co376o3316ci26ci","61233d00ejiekuuok3fjce0038f5222","mgi91if382k2a0867f44d1e39cc3iiic","g1fg16ikl0cookag8330kf4ifkc805ki601d60","96iplfk08i3qo2455fq54230o220090000cee006d2k","e021ck3003o4864elkiqqe","400ioi1io006oofi0jlc58ef35","8io331uila2e3c52co3030dqui00j3060ckf","j38kd41d0oi0ioifk66lpi611f622","ioi6cc1cdcje20e213g929fk4934e69o3e","g6303fife2399kk007ioof400iij986ioe36jk","a6772387ie32076iifcfei7cejkc108fe3eoiklli2fof40f92","lluoc4di0c04kqe4ffa11ce930007","hl6c9die821fk3kc0i1cc","826iuo21io626ii120e02034k9af3uk3dppf","85eo603di00332220ic35fj1c3ei0cukodiu","n623k003cq0023iol029qi8e1q","9k38282k0ccc1lecouc360ii0fijoo65il3ld0933fi","gqfi2e348fk0e610i0jic11fcld7760fe21fkf","hdkde06014906iiiqpf43","ljce4iciikf6264029f113kpi33uu","jccic060cc8c0d2qjie9ilckia34o","80cd841cc789d06302c34cecaijdpkkocokg","nl3do42coj0ff2ff8kiid8j616","k06fc3623f34qlqkjoiecd270cke610070601","k60f38qfkkfiqjcoj78c000010232ee9238kk","l915332eka222f9dicioci2eic61i","h77eefjfqpd99akle9f7d","6uoc12j0l99dkf332f0od34fjc02afq","6df2e11493j690gi0139e0704fcid32","m6210f4310qle2611kli831k4360dfkg","a3kc55531j44341oif3032idc2601c0oi6060dkedci0ckkj0c","gjd0oj887fqjc277ku1le17lpp0k923ecf9g49","ek3djkooul9icif4287943","hkdfeaale88pkqd77jj7d","jce33kcd24077f30cl5060ief0cij","ff3ilief2eq60343o00019l6062g0oci3","n0cl9fkq341kkijideid067000","gk3idf0gecid40iqic03fqki6192eg60223135","9f31001l80002201012u34220oc09f4kioouofouioi","h77e8jiia87afefcd0kjf","e977897ddpf8d2vi2jikfc","6ffiqpje3kfo04fccod080ic1200723","fof49pef344icc732e2jdedacccdo7666","7pkc0c90kfl09e2k0qfcdd1dcd17662i60679","a060133eci00290c0j0cej0jkjececifp0k97eq33ki94i3444","k94koo3e2kll3edq6870410k80006id606cic","l77p17777eijd1kd1qea86g2a9bkf","h1239f09200kliad6qf02","j778g778a3k779k7dao8ke3f2o0kv","869luoecfqc0cioo867c2216je260oe328ic","7pkjf4i240594e82809ie1cd3kkjcc8f86760","a0cpoikaid2pplgie9fjf4e82foe49330c80302ce22316ic60","g07300ik8c1c0i06oeq0fecjl20ffp9lk49353","57d71e001iod19ei7c32oikk3","47pkkp7jkcd780ed99a0f878fc","jeoo622dc01i222k822i4963232l6","f0iiidedc85ifc020o60e02e3gd003fi6","nqf27f2kedckcf0ef03882kc66","gu0lqokfl4fe44f4a2kekf8eiccc70c0000000","k4e0ek54ic2c0gldfi20dfk608kuc000fk700","5ijp9gfkf8ekf0c20024e13gj","lpo00ff9100f9011k94coijl40c4g","6244q2940oipkqoudffi01337c3326i","f0fo65fp060a31ic6eoi0c0kkje116ec9","m006600eip70744il3834kkc4akdpll0","g0cp06jif007e4e682330e9ggfkek6jci1ko0u","k6iiii208ekkj349c220i02ek2216e4338j0k","laf77gklj77kfj7kejddefkekjd8a","500610jj9eie0gi3ffoeqpo8k","6101062007i260933dkf23ell2alqek","8i0o48c7i0gf4ki443kf220ol806jke01cki","72334l41323ff23122e0108ce60dkkpoic2k0"]};
-/* 問題を作る所と解く所。画面とは別の仕事場（Web Worker）でも動くので、この関数の外にあるものは使わない。
-   辺の状態は 1 塗らない、2 白、4 黒。まだ決まっていない辺は、ありうる状態を足した数で表す */
 function forge(){
   const NONE=1,WHITE=2,BLACK=4,ALL=7;
 
-  /* マスの並び rows（# がマス）から、点と辺の表を作る。
-     cells[i]=[x,y]、ce[i] はマス i の辺を上、右、下、左の順に、ends[e] は辺の両端の点、at[v] は点に集まる [辺, 向こうの点] */
-  function plate(rows){
+    function plate(rows){
     const H=rows.length,W=rows[0].length,on=(x,y)=>rows[y]?.[x]==='#',cells=[],dots=[],ends=[],ce=[],at=[],vid=new Map(),eid=new Map();
     const dot=(x,y)=>{const k=y*(W+1)+x;if(!vid.has(k)){vid.set(k,dots.length);dots.push([x,y]);at.push([])}return vid.get(k)};
     const edge=(x,y,v)=>{const k=2*(y*(W+1)+x)+v;if(!eid.has(k)){const a=dot(x,y),b=v?dot(x,y+1):dot(x+1,y);eid.set(k,ends.length);at[a].push([ends.length,b]);at[b].push([ends.length,a]);ends.push([a,b])}return eid.get(k)};
@@ -174,17 +159,14 @@ function forge(){
     const sides=ends.map(()=>[]);ce.forEach((q,i)=>q.forEach(e=>sides[e].push(i)));
     return{W,H,cells,dots,ends,ce,at,sides,E:ends.length,V:dots.length,N:cells.length}}
 
-  /* ---------- 解く ---------- */
-  /* 1マスの4辺について、数字に合う塗り方だけを残した時の、辺ごとのありうる状態。0 なら合う塗り方がない。数字は 0〜4、書かれていなければ -1 */
-  const TABLE=[];
+      const TABLE=[];
   function table(w,b){
     const k=(w+1)*6+b+1;if(TABLE[k])return TABLE[k];const t=TABLE[k]=new Uint16Array(4096),S=[1,2,4],ok=[];
     for(const p of S)for(const q of S)for(const r of S)for(const s of S){const a=[p,q,r,s],nw=a.filter(v=>v===2).length,nb=a.filter(v=>v===4).length;if((w<0||nw===w)&&(b<0||nb===b))ok.push(p|q<<3|r<<6|s<<9)}
     for(let d=0;d<4096;d++){let u=0;for(const m of ok)if((m&d)===m)u|=m;t[d]=u}
     return t}
 
-  /* 問題 p を解く道具。d は辺ごとのありうる状態 */
-  function solver(g,w,b){
+    function solver(g,w,b){
     const{E,V,N,ce,at,sides}=g,tab=[],disc=new Int16Array(V),low=new Int16Array(V),term=new Uint8Array(V),dirty=new Uint8Array(N),stack=[];
     const set=()=>{for(let i=0;i<N;i++)tab[i]=table(w[i],b[i])};set();
     let clock=0,d=null,bit=0,moved=false,steps=0,terms=0;
@@ -194,60 +176,48 @@ function forge(){
     const local=()=>{while(stack.length){const i=stack.pop();dirty[i]=0;const[p,q,r,s]=ce[i],k=d[p]|d[q]<<3|d[r]<<6|d[s]<<9,m=tab[i][k];
       if(!m){clear();return false}
       if(m!==k){steps++;put(p,m&7);put(q,m>>3&7);put(r,m>>6&7);put(s,m>>9&7)}}return true};
-    /* 同じ色のありうる辺をたどる。戻り値は、その先にある「もう塗られた点」の数 */
-    const walk=(v,via)=>{disc[v]=low[v]=++clock;let n=term[v];
+        const walk=(v,via)=>{disc[v]=low[v]=++clock;let n=term[v];
       for(const[e,q]of at[v]){if(e===via||!(d[e]&bit))continue;
         if(disc[q]){if(disc[q]<low[v])low[v]=disc[q];continue}
         const m=walk(q,e);if(low[q]<low[v])low[v]=low[q];n+=m;
         if(low[q]>disc[v]&&m&&d[e]!==bit)force.push(e)}
       return n};
     const force=[];
-    /* 色のつながり：離れて届かない辺はその色ではない。そこを通らないとつながらない辺は、その色に決まる */
-    const joined=c=>{const was=moved;moved=false;bit=c;term.fill(0);terms=0;let root=-1;for(let v=0;v<V;v++)for(const[e]of at[v])if(d[e]===c){term[v]=1;terms++;root=v;break}
+        const joined=c=>{const was=moved;moved=false;bit=c;term.fill(0);terms=0;let root=-1;for(let v=0;v<V;v++)for(const[e]of at[v])if(d[e]===c){term[v]=1;terms++;root=v;break}
       if(root<0){moved=was;for(let e=0;e<E;e++)if(d[e]&c)return true;return false}
       disc.fill(0);clock=0;force.length=0;if(walk(root,-1)<terms)return false;
       for(let e=0;e<E;e++)if(d[e]&c&&!disc[g.ends[e][0]])put(e,d[e]&~c);
       for(const e of force)put(e,c);
       if(moved)steps++;else moved=was;return true};
-    /* 分かることを、これ以上なくなるまで進める。矛盾したら false。max は、決めた数の上限 */
-    const run=(D,max=1e9)=>{d=D;steps=0;for(;;){if(!local())return false;if(steps>max)return true;moved=false;if(!joined(WHITE)||!joined(BLACK)){clear();return false}if(!moved)return true}};
+        const run=(D,max=1e9)=>{d=D;steps=0;for(;;){if(!local())return false;if(steps>max)return true;moved=false;if(!joined(WHITE)||!joined(BLACK)){clear();return false}if(!moved)return true}};
     const all=()=>{for(let i=0;i<N;i++)if(!dirty[i]){dirty[i]=1;stack.push(i)}};
     const open=D=>{for(let e=0;e<E;e++)if(D[e]&D[e]-1)return true;return false};
     const T=new Uint8Array(E);
-    /* 「もしこの辺が v なら」と仮に置き、max 個先までに矛盾するか。戻り値は矛盾までに決まった辺の数、しなければ 0 */
-    const test=(D,e,v,max)=>{T.set(D);d=T;T[e]=v;touch(e);const ok=run(T,max);clear();return ok?0:steps+1};
+        const test=(D,e,v,max)=>{T.set(D);d=T;T[e]=v;touch(e);const ok=run(T,max);clear();return ok?0:steps+1};
     return{set,
-      /* 答えまで進めるか。depth は仮置きで読む深さ（0 なら仮置きなし） */
-      solve(depth){const D=new Uint8Array(E).fill(ALL);all();if(!run(D))return null;
+            solve(depth){const D=new Uint8Array(E).fill(ALL);all();if(!run(D))return null;
         while(depth&&open(D)){let hit=false;
           for(let e=0;e<E;e++)for(const v of[2,4,1])if(D[e]&v&&D[e]!==v&&test(D,e,v,depth)){D[e]&=~v;d=D;touch(e);if(!run(D))return null;hit=true}
           if(!hit)break}
         return D},
       open,
-      /* 覚え書きなしで、見れば決まる所だけを塗っていく。1マスとその隣の数字と、もう決まった辺だけを使い、「白ではない」のような途中の分かり方は次へ持ちこさない。
-         links なら、線を1つにつなぐために通るしかない所も使う */
-      glance(links){const K=new Uint8Array(E).fill(ALL);
+            glance(links){const K=new Uint8Array(E).fill(ALL);
         const see=A=>{const B=A.slice();for(let i=0;i<N;i++){const[p,q,r,s]=ce[i],m=tab[i][A[p]|A[q]<<3|A[r]<<6|A[s]<<9];B[p]&=m&7;B[q]&=m>>3&7;B[r]&=m>>6&7;B[s]&=m>>9&7}return B};
         const take=A=>{let hit=false;for(let e=0;e<E;e++)if(K[e]&K[e]-1&&!(A[e]&A[e]-1)){K[e]=A[e];hit=true}return hit};
         for(;;){const A=see(see(K));if(take(A))continue;
           if(links){d=A;joined(WHITE);joined(BLACK);clear();if(take(A))continue}
           return K}},
-      /* 人の解き方に近い順で解き、手間を数える。いつも、いちばん短い読みで決まる所から進める。
-         戻り値は、仮置きの長さの並び。長さの合計が limit を超えたら、そこでやめて null */
-      grade(depth,limit=1e9){let sum=0;const D=new Uint8Array(E).fill(ALL),reads=[];all();if(!run(D))return null;
+            grade(depth,limit=1e9){let sum=0;const D=new Uint8Array(E).fill(ALL),reads=[];all();if(!run(D))return null;
         while(open(D)){let best=0,be=0,bv=0;
           for(let e=0;e<E;e++)for(const v of[2,4,1])if(D[e]&v&&D[e]!==v){const n=test(D,e,v,best?best-1:depth);if(n&&(!best||n<best)){best=n;be=e;bv=v}}
           if(!best||(sum+=best)>limit)return null;reads.push(best);D[be]&=~bv;d=D;touch(be);if(!run(D))return null}
         return reads}}}
 
-  /* ---------- 作る ---------- */
-  function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+    function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
   const mix=(a,R)=>{for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
   const counts=(g,S,c)=>g.ce.map(q=>q.filter(e=>S[e]===c).length);
-  /* 色 c の線が、1つにつながっているか */
-  const linked=(g,S,c)=>{const a=[];let n=0;for(let e=0;e<g.E;e++)if(S[e]===c){n++;if(!a.length)a.push(g.ends[e][0])}if(!n)return false;const seen=new Set(a);let m=0;for(const v of a)for(const[e,q]of g.at[v])if(S[e]===c){m++;if(!seen.has(q)){seen.add(q);a.push(q)}}return m===2*n};
-  /* 答えになる白と黒の網を、でたらめに伸ばす。fill は塗る辺の割合 */
-  function nets(g,R,fill){
+    const linked=(g,S,c)=>{const a=[];let n=0;for(let e=0;e<g.E;e++)if(S[e]===c){n++;if(!a.length)a.push(g.ends[e][0])}if(!n)return false;const seen=new Set(a);let m=0;for(const v of a)for(const[e,q]of g.at[v])if(S[e]===c){m++;if(!seen.has(q)){seen.add(q);a.push(q)}}return m===2*n};
+    function nets(g,R,fill){
     const S=new Uint8Array(g.E),pick=a=>a[R()*a.length|0],dots=g.dots.map((_,i)=>i),cnt=g.ce.map(()=>0),goal=g.E*fill/2,net=[0,0],tip=[pick(dots),0],way=[-1,-1];
     do tip[1]=pick(dots);while(tip[1]===tip[0]);
     const inn=[new Set([tip[0]]),new Set([tip[1]])];
@@ -258,16 +228,13 @@ function forge(){
       const dir=q=>+(g.dots[q][0]===g.dots[v][0]),same=o.filter(([,q])=>dir(q)===way[c]),[e,q]=same.length&&R()>.35?pick(same):pick(o);
       S[e]=c?4:2;net[c]++;for(const i of g.sides[e])cnt[i]++;inn[c].add(q);way[c]=dir(q);tip[c]=q}
     return S.map(v=>v||1)}
-  /* 白と黒がどれだけ入り組んでいるか（0〜1）。両方の線が通る点の割合と、狭い方の網の広がり */
-  function weave(g,S){
+    function weave(g,S){
     const see=c=>g.at.map(a=>a.some(([e])=>S[e]===c)),A=see(2),B=see(4),both=A.filter((v,i)=>v&&B[i]).length/g.V;
     const wide=T=>{const p=g.dots.filter((_,i)=>T[i]),r=k=>{const v=p.map(q=>q[k]);return Math.max(...v)-Math.min(...v)};return r(0)/g.W*r(1)/g.H};
     const lump=g.ce.filter(q=>q.every(e=>S[e]===S[q[0]]&&S[e]>1)).length/g.N;
     return Math.min(1,both*1.7)*.5+Math.min(wide(A),wide(B))*.5-lump*1.5}
-  /* 問題の種類に合わせて解く。plain は make を見る */
-  const reckon=(s,plain,deep)=>plain?s.glance(plain>1):s.solve(deep);
-  /* 数字を全て書いても答えが決まらない所を、少しずつ塗りかえて、決まる網にする */
-  function settle(g,S,R,deep,plain){
+    const reckon=(s,plain,deep)=>plain?s.glance(plain>1):s.solve(deep);
+    function settle(g,S,R,deep,plain){
     const see=S=>{const o=[];reckon(solver(g,counts(g,S,2),counts(g,S,4)),plain,deep).forEach((v,e)=>{if(v&v-1)o.push(e)});return o};
     let o=see(S);
     for(let n=0;o.length&&n<400;n++){
@@ -275,19 +242,15 @@ function forge(){
       if(!linked(g,N,2)||!linked(g,N,4))continue;
       const p=see(N);if(p.length<=o.length+(R()<.05?2:0)){S=N;o=p}}
     return o.length?null:S}
-  /* 数字を全て書いた所から、答えが決まる間は1つずつ消していく。deep は、仮置きで読む長さの上限。rich があれば、消した数字を、1マスあたりその数になるまで戻す。cap があれば、仮置きの長さの合計がそれを超えない所でやめる */
-  function carve(g,S,R,deep,plain,rich,cap){
+    function carve(g,S,R,deep,plain,rich,cap){
     const w=counts(g,S,2),b=counts(g,S,4),s=solver(g,w,b),sure=n=>{s.set();if(n&&cap)return!!s.grade(n,cap);const D=reckon(s,plain,n);return D&&!s.open(D)};
-    // 0 と 4 はそれだけで4本が決まるので、先に消してみる
-    const list=mix(w.flatMap((_,i)=>[[w,i],[b,i]]),R),big=([a,i])=>+(a[i]%4===0);list.sort((p,q)=>big(q)-big(p));
+        const list=mix(w.flatMap((_,i)=>[[w,i],[b,i]]),R),big=([a,i])=>+(a[i]%4===0);list.sort((p,q)=>big(q)-big(p));
     const gone=[];for(const n of plain?[0]:[0,deep])for(const[a,i]of list){const v=a[i];if(v<0)continue;a[i]=-1;if(!sure(n))a[i]=v;else gone.push([a,i,v])}
     if(rich)for(let n=2*g.N-gone.length;gone.length&&n<rich*g.N;n++){const[a,i,v]=gone.pop();a[i]=v}
     s.set();return{w,b,s}}
-  /* 1問作る。形 rows、fill 塗る割合、deep 読みの長さの上限、goal 手間の目安、tries 候補の数。
-     plain は、見れば決まる所だけで解ける問題（1 数字だけ、2 つながりも使う）、rich は残す数字の量、cap は仮置きの長さの合計の上限。候補の中で、手間が目安に近く、よく入り組んだものを選ぶ */
-  function make(seed,{rows,fill=.5,deep,goal,tries=6,plain=0,rich=0,cap=0}){
+    function make(seed,{rows,fill=.5,deep,goal,tries=6,plain=0,rich=0,cap=0}){
     const g=plate(rows),R=rng(seed);let best=null;
-    for(let n=0,k=0;n<tries&&(k<tries*6||!best);k++){   // 1つもできないうちは、やめない
+    for(let n=0,k=0;n<tries&&(k<tries*6||!best);k++){
       let S=null,m=-1;for(let j=0;j<24;j++){const T=nets(g,R,fill),q=weave(g,T);if(q>m){m=q;S=T}}
       S=settle(g,S,R,deep,plain);const mesh=S&&weave(g,S);if(!S||mesh<.4)continue;
       const p=carve(g,S,R,deep,plain,rich,cap),reads=p.s.grade(deep);if(!reads)continue;n++;
@@ -297,7 +260,6 @@ function forge(){
     return best}
   return{plate,solver,counts,linked,make}}
 
-/* ビスケットの形。# がマス */
 const box=(w,h=w)=>Array(h).fill('#'.repeat(w)),cut=t=>t.split('/');
 const SHAPE={
   s3:box(3),f34:box(3,4),s4:box(4),f45:box(4,5),s5:box(5),f46:box(4,6),f56:box(5,6),s6:box(6),f57:box(5,7),f67:box(6,7),s7:box(7),f68:box(6,8),f78:box(7,8),f79:box(7,9),
@@ -312,9 +274,6 @@ const SHAPE={
   h7:cut('...#.../..###../.#####./#######/.#####./.#####./.#####.'),
   d7:cut('...#.../..###../.#####./#######/.#####./..###../...#...')};
 const ids=Object.keys(SHAPE);
-/* 難しさの段階。shapes の中から番号で選ぶ。deep、goal、tries、plain、rich、cap は forge.js の make を見る。
-   p〜l と 6、7 は入門の20問。p は数字だけ、q と n はつながりも使い、見れば決まる所だけで解ける。m と l で、短い仮置きが少しずつ入る。
-   その先も急に難しくしない。a は仮置きの要らない息抜きで、b から f へ、仮置きの長さの合計（cap）を少しずつ増やす。1〜7 は 10問ごとの大きなビスケット */
 const KIND={
   p:{shapes:['s3','f34','s4'],plain:1,rich:1.6,deep:0,goal:0,tries:10},
   q:{shapes:['f34','s4','f45'],plain:2,rich:1.4,deep:0,goal:0,tries:10},
@@ -334,23 +293,17 @@ const KIND={
   3:{shapes:['f68'],deep:4,cap:38,goal:25,tries:4},
   4:{shapes:['f78'],deep:5,cap:48,goal:32,tries:3},
   5:{shapes:['f79'],deep:5,cap:60,goal:40,tries:2}};
-/* 10問を1皿とし、難しさに波をつける。皿の終わりが大きなビスケットで、次の皿はやさしめに始まる。はじめの2皿が入門 */
 const TRAY=['pppqqqnnn6','nmmnmlmll7','abbabcabc1','bacbccbcc2','acbccdacd3','bcdacdcdd4','cdacdebde5','cdeadebef5'];
 const course=n=>TRAY[Math.min(TRAY.length-1,(n-1)/10|0)][(n-1)%10],big=n=>n%10===0;
-/* 毎日の1問の [段階, 大きさ]。日曜から順に。月火が小、水木金が中、土日が大 */
 const DAY=[['e',3],['b',1],['b',1],['c',2],['c',2],['d',2],['e',3]];
 const hash=t=>{let h=0x811C9DC5;for(const c of'biscuit'+t)h=Math.imul(h^c.charCodeAt(0),0x01000193);return h|0};
-/* k は s12（ステージ12）か d2026-12-27（毎日の1問） */
 const spec=k=>{const n=+k.slice(1),day=k[0]==='d',kind=day?DAY[new Date(k.slice(1)+'T12:00').getDay()][0]:course(n),q=KIND[kind],h=hash(day?'/'+k:'/t'+n),i=day?(h>>>8)%q.shapes.length:0;
   if(day)return{id:q.shapes[i],seed:h,...q};
-  // 同じ段階の形を、番号の順に1つずつ回す
-  let m=0;for(let j=1;j<n;j++)m+=course(j)===kind;return{id:q.shapes[m%q.shapes.length],seed:h,...q}};
-/* 1マスの数字2つを1文字にする */
+    let m=0;for(let j=1;j<n;j++)m+=course(j)===kind;return{id:q.shapes[m%q.shapes.length],seed:h,...q}};
 const pack=(id,w,b)=>ids.indexOf(id).toString(36)+w.map((v,i)=>((v+1)*6+b[i]+1).toString(36)).join('');
 const idOf=t=>ids[parseInt(t[0],36)],unpack=t=>{const q=[...t.slice(1)].map(c=>parseInt(c,36));return{id:idOf(t),w:q.map(v=>(v/6|0)-1),b:q.map(v=>v%6-1)}};
 const $=i=>document.getElementById(i),qa=(q,r=document)=>[...r.querySelectorAll(q)],clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),range=n=>Array.from({length:n},(_,i)=>i),fix=v=>Math.round(v*100)/100;
 
-/* ---------- アイコン ---------- */
 const IC={x:'<path d="M5 5l14 14M19 5 5 19"/>',check:'<path d="M3 12l6 6L21 6"/>',home:'<path d="M2 12 12 3l10 9M5.5 9.5V21h13V9.5"/><path class="f" d="M10 14h4v7h-4z"/>',
   how:'<path d="M3 3h18v18H3zM9 10V7.5h6V11l-3 1.5V14"/><path class="f" d="M11 15.5h2v2h-2z"/>',gear:'<path d="M2 7h11M19 7h3M2 17h3M11 17h11M13 4h6v6h-6zM5 14h6v6H5z"/>',clock:'<path d="M3 3h18v18H3zM12 7v5h4.5"/>',
   eye:'<path d="M2 12 8 6h8l6 6-6 6H8z"/><path class="f" d="M9.5 9.5h5v5h-5z"/>',wipe:'<path d="M3 6h18M9 6V3h6v3M5.5 6v15h13V6M10 10v7M14 10v7"/>',undo:'<path d="M9 4 4 9l5 5M4 9h16v10H9"/>',redo:'<path d="M15 4l5 5-5 5M20 9H4v10h11"/>',
@@ -360,35 +313,24 @@ const IC={x:'<path d="M5 5l14 14M19 5 5 19"/>',check:'<path d="M3 12l6 6L21 6"/>
   piece:'<path d="M4 4h16v16H4z"/><path class="f" d="M8 8h2v2H8zM14 8h2v2h-2zM8 14h2v2H8zM14 14h2v2h-2z"/>',tin:'<path d="M2 3h20v18H2z"/><path class="f" d="M6 7h2v2H6zM11 7h2v2h-2zM16 7h2v2h-2zM6 11h2v2H6zM11 11h2v2h-2zM16 11h2v2h-2zM6 15h2v2H6zM11 15h2v2h-2zM16 15h2v2h-2z"/>'};
 const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 
-/* ---------- ビスケット ----------
-   辺の状態は 0 まだ、1 ×の印、2 白、4 黒。並びは plate() の辺の番号の順 */
 const FORGE=forge(),plates={},plateOf=id=>plates[id]||=board(FORGE.plate(SHAPE[id]));
-/* 盤面の表に、画面で使うものを足す。hop[v] は点 v から 右、左、下、上 の [辺, 向こうの点]、mid は辺の中央、rim は縁の線 */
 function board(g){
   const at=new Map(g.dots.map((d,i)=>[d.join(),i]));
   g.hop=g.dots.map(([x,y],v)=>[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>g.at[v].find(([,q])=>q===at.get([x+a,y+b].join()))||null));
   g.mid=g.ends.map(([a,b])=>[(g.dots[a][0]+g.dots[b][0])/2,(g.dots[a][1]+g.dots[b][1])/2]);
   g.near=(x,y)=>at.get([x,y].join())??-1;
-  // 縁：マスが片側にしかない辺を、右回りにつなぐ
-  const on=new Set(g.cells.map(c=>c.join())),next=new Map();
+    const on=new Set(g.cells.map(c=>c.join())),next=new Map();
   for(const[x,y]of g.cells)for(const[a,b,p,q,r,t]of[[0,-1,0,0,1,0],[1,0,1,0,1,1],[0,1,1,1,0,1],[-1,0,0,1,0,0]])if(!on.has([x+a,y+b].join())){const k=[x+p,y+q].join();next.has(k)?next.get(k).push([x+r,y+t]):next.set(k,[[x+r,y+t]])}
   g.rim=[];g.lip=[...next.keys()].map(k=>k.split(',').map(Number));
   while(next.size){const s=next.keys().next().value;let p=s,o=[];do{o.push(p.split(',').map(Number));const a=next.get(p),q=a.pop();if(!a.length)next.delete(p);p=q.join()}while(p!==s);g.rim.push(o)}
   return g}
-/* 生地の外へのはみ出し（マスの大きさを1とする） */
 const LIP=.5;
-/* 生地。縁の点ごとの丸みが並んで、ビスケットの縁になる。平らな面と縁の線だけで描く。x、y は左上の点の位置 */
 function dough(g,u,{x=0,y=0,cls='',line=2}={}){
   const P=(p)=>`${fix(x+p[0]*u)} ${fix(y+p[1]*u)}`,body=g.rim.map(r=>'M'+r.map(P).join('L')+'z').join(''),dots=r=>g.lip.map(([a,b])=>`M${fix(x+a*u-r)} ${fix(y+b*u)}a${fix(r)} ${fix(r)} 0 1 0 ${fix(2*r)} 0a${fix(r)} ${fix(r)} 0 1 0 ${fix(-2*r)} 0z`).join('');
   const layer=(c,r,w)=>`<g class="${c}"><path d="${body}" stroke-width="${fix(w)}"/><path d="${dots(r)}" stroke="none"/></g>`,r=u*LIP,w=u*.72;
   return`<g class="dough ${cls}">${layer('crust',r+line,w+2*line)}${layer('face',r,w)}</g>`}
-/* 線。太さ BOLD、曲がり角の弧 BEND、枝分かれの角の丸み ROUND（マスの大きさを1とする） */
 const BOLD=.16,BEND=.28,ROUND=.1,fine=v=>Math.round(v*1e3)/1e3;
-/* 点ごとの、そこから出る線。[辺, 横の向き, 縦の向き, 色] */
 const fan=(g,S)=>g.at.map((o,v)=>o.filter(([e])=>S[e]&6).map(([e,q])=>[e,g.dots[q][0]-g.dots[v][0],g.dots[q][1]-g.dots[v][1],S[e]])),square=(a,b)=>!(a[1]*b[1]+a[2]*b[2]),bent=a=>a.length===2&&square(...a);
-/* 線を、点ごとに、辺の真ん中までの腕に分けて描く。形は色によらず、曲がり角は弧でつなぎ、枝分かれは角を丸める。
-   白と黒が出会う点では、どちらの腕も、点に近づくほどミルクチョコの色に混ざる（page.html の mixw、mixb）。
-   混ざる向きは腕に沿う。曲がり角では、弧の真ん中を境に両側へ混ざるよう、45度傾ける。F は fan の結果、flow は辺ごとの、ふくらみ始める時間 */
 function lines(g,F,u,x=0,y=0,flow=null){
   const w=Math.max(2,u*BOLD)/u,h=w/2,f=ROUND+h,k=BEND*(1-Math.SQRT1_2),plain={2:'',4:''},forks={2:'',4:''};let one='',mix='';
   const wait=(ms,z)=>flow?` flow" style="--w:${fine(z)}px;animation-delay:${ms}ms`:'';
@@ -397,8 +339,7 @@ function lines(g,F,u,x=0,y=0,flow=null){
     const a=F[v];if(!a.length)return;
     if(a.some(m=>m[3]!==a[0][3])){
       a.forEach(([e,p,q,c],i)=>{const[,s,t]=a[1-i]||[],[A,B]=bent(a)?[(p-s)*Math.SQRT1_2,(q-t)*Math.SQRT1_2]:[p,q],P=(m,n)=>`${fine(m*A+n*B)} ${fine(n*A-m*B)}`,n=c===2?'w':'b',pose=`transform="matrix(${[A*u,B*u,-B*u,A*u,x+X*u,y+Y*u].map(fix).join(' ')})"`;
-        // 角の丸みは、両どなりの腕と半分ずつ受け持つ。継ぎ目が出ないよう、真ん中を少し越えて描く
-        const z=.6,far=(1-z)**2,d=a.length<3?'':a.filter(m=>square(m,a[i])).map(([,s,t])=>{const D=(m,n)=>P(m*p+n*s,m*q+n*t);return`M${D(0,0)}L${D(f,0)}L${D(f,h)}Q${D(f+(h-f)*z,h)} ${D(far*f+(1-far)*h,z*z*f+(1-z*z)*h)}z`}).join('');
+                const z=.6,far=(1-z)**2,d=a.length<3?'':a.filter(m=>square(m,a[i])).map(([,s,t])=>{const D=(m,n)=>P(m*p+n*s,m*q+n*t);return`M${D(0,0)}L${D(f,0)}L${D(f,h)}Q${D(f+(h-f)*z,h)} ${D(far*f+(1-far)*h,z*z*f+(1-z*z)*h)}z`}).join('');
         mix+=`${d&&`<path ${pose} class="fork m${n}${wait(flow?.[e],w)}" d="${d}"/>`}<path ${pose} class="ice m${n}${wait(flow?.[e],w)}" stroke-width="${fine(w)}" d="${arm(P,BEND,a,i)}"/>`});return}
     const c=a[0][3],n=c===2?'w':'b',P=(p,q)=>`${fix(x+(X+p)*u)} ${fix(y+(Y+q)*u)}`;
     a.forEach(([e],i)=>{const d=arm(P,fix(BEND*u),a,i);if(flow)one+=`<path class="ice ${n}${wait(flow[e],w*u)}" stroke-width="${fix(w*u)}" d="${d}"/>`;else plain[c]+=d});
@@ -407,108 +348,80 @@ function lines(g,F,u,x=0,y=0,flow=null){
     if(flow)one+=`<path class="fork ${n}${wait(Math.max(...a.map(m=>flow[m[0]])),w)}" d="${d}"/>`;else forks[c]+=d});
   const all=c=>{const n=c===2?'w':'b';return(plain[c]&&`<path class="ice ${n}" stroke-width="${fix(w*u)}" d="${plain[c]}"/>`)+(forks[c]&&`<path class="fork ${n}" d="${forks[c]}"/>`)};
   return all(4)+all(2)+one+mix}
-/* 点。線が曲がって通る所では、線の脇からのぞくので描かない */
 const holes=(g,u,x=0,y=0,F=null,skip=()=>false)=>{const r=Math.max(1.3,u*.06);return`<path class="hole" d="${g.dots.filter((d,v)=>!skip(d)&&!(F&&bent(F[v]))).map(([a,b])=>`M${fix(x+a*u-r)} ${fix(y+b*u)}a${fix(r)} ${fix(r)} 0 1 0 ${fix(2*r)} 0a${fix(r)} ${fix(r)} 0 1 0 ${fix(-2*r)} 0z`).join('')}"/>`};
-/* 点と線 */
 const web=(g,S,u,x=0,y=0,flow=null)=>{const F=fan(g,S);return holes(g,u,x,y,F)+lines(g,F,u,x,y,flow)};
-/* 数字。合ったものは薄くし、超えたものには斜めの線を引く。0 は大事な手がかりなので、4辺が全て決まるまで薄くしない。2つある時は、白を左上、黒を右下に置く */
 function digits(g,p,T,u){
   return g.cells.map(([x,y],i)=>{const a=p.w[i],b=p.b[i],two=a>=0&&b>=0,one=(n,m,c,s)=>{if(n<0)return'';const X=fix((x+.5+s*.19)*u),Y=fix((y+.5+s*.19)*u),z=u*(two?.4:.52),k=z*.42;
       return`<text class="num ${c}${m===n&&(n||T.full[i])?' met':m>n?' over':''}" x="${X}" y="${Y}" font-size="${fix(z)}">${n}</text>${m>n?`<path class="slash ${c}" d="M${fix(X-k)} ${fix(Y+k)}L${fix(X+k)} ${fix(Y-k)}"/>`:''}`};
     return one(a,T.w[i],'w',two?-1:0)+one(b,T.b[i],'b',two?1:0)})}
 const crosses=(g,S,u)=>{const k=Math.max(2.6,u*.075),d=g.mid.map(([x,y],e)=>S[e]===1?`M${fix(x*u-k)} ${fix(y*u-k)}l${fix(2*k)} ${fix(2*k)}m0 ${fix(-2*k)}l${fix(-2*k)} ${fix(2*k)}`:'').join('');return d&&`<path class="no" d="${d}"/>`};
 
-/* 引いた線を調べる。w、b はマスごとの本数、full は4辺が全て決まったマス、done は、数字が全て合い、それぞれの色が1つにつながったか */
 function survey(g,p,S){
   const w=FORGE.counts(g,S,2),b=FORGE.counts(g,S,4),fit=(q,m)=>q.every((v,i)=>v<0||v===m[i]);
   return{w,b,full:g.ce.map(q=>q.every(e=>S[e])),done:fit(p.w,w)&&fit(p.b,b)&&FORGE.linked(g,S,2)&&FORGE.linked(g,S,4)}}
 
-/* 盤面の全体。u マスの大きさ、nums は digits の結果（解けた後は無し）、cur はキーボードの位置。
-   下から、生地、数字（low）、点と線（high）。引いている間は、数字と線だけを差し替える */
 const PAD=u=>Math.ceil(u*LIP+3);
 const high=(g,S,u,cur=-1,flow=null)=>web(g,S,u,0,0,flow)+crosses(g,S,u)+(cur<0?'':`<rect class="cur" x="${fix(g.dots[cur][0]*u-u*.18)}" y="${fix(g.dots[cur][1]*u-u*.18)}" width="${fix(u*.36)}" height="${fix(u*.36)}"/>`);
 function plaque(g,S,{u=40,nums=[],cur,flow}={}){
   const o=PAD(u),w=g.W*u+2*o,h=g.H*u+2*o;
   return`<svg class="map" width="${w}" height="${h}" viewBox="${-o} ${-o} ${w} ${h}" aria-hidden="true">${dough(g,u)}<g class="low">${nums.map(t=>`<g>${t}</g>`).join('')}</g><g class="high">${high(g,S,u,cur,flow)}</g></svg>`}
-/* 道 t（「横,縦 横,縦…」、続かない所は ;）の辺を、色 c にする。題字と、遊び方の図に使う */
 function trace(g,S,t,c){
   for(const w of t.split(';')){const q=w.split(' ').map(a=>a.split(',').map(Number));let[x,y]=q[0];
     for(const[a,b]of q)while(x!==a||y!==b){const v=g.near(x,y);x+=Math.sign(a-x);y+=Math.sign(b-y);const m=g.near(x,y);S[g.at[v].find(([,z])=>z===m)[0]]=c}}}
-/* ---------- 記録 ----------
-   cfg 設定、runs 途中の問題（t 問題、S 辺の状態、time 秒）、stock 先に作った問題、days 解いた毎日の問題（時間と、その日のうちに解いたか）、read 遊び方を見たか
-   done 解いたステージと、いちばん早い時間（秒）、pic 解いた時の線、far 開いた中でいちばん先のステージ、last 最後に開いたステージ */
 const KEY='biscuit.v1',FIRST='2026-12-01',stamp=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,today=()=>stamp(new Date()),date=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)},dayNo=k=>Math.round((date(k)-date(FIRST))/864e5);
 let s={c:3,cfg:{snd:1,bgm:1,mov:1},runs:{},stock:{},done:{},pic:{},far:0,last:0,days:{},read:0,pen:2};
-/* c は問題の版。版の違う記録は、今の問題と合わないので使わない */
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d?.c===s.c)s={...s,...d,cfg:{...s.cfg,...d.cfg}}}catch{}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
-/* 解いていないステージを SPARE 個まで残して、先へ進める。10問目の大きなビスケットは数えない */
 const SPARE=3,LEFT=n=>range(Math.max(0,n-1)).map(i=>i+1).filter(m=>!s.done[m]&&!big(m)),can=n=>n>0&&LEFT(n).length<=SPARE;
 const nextOf=n=>{let m=n+1;while(s.done[m])m++;return can(m)?m:0},now=()=>s.last&&!s.done[s.last]?s.last:nextOf(s.last)||nextOf(0),stage=k=>k[0]==='s'?+k.slice(1):0;
 const streak=()=>{const d=new Date();let n=0;if(!s.days[stamp(d)]?.[1])d.setDate(d.getDate()-1);while(s.days[stamp(d)]?.[1]){n++;d.setDate(d.getDate()-1)}return n};
 const clock=t=>{t=Math.round(t);const h=t/3600|0,m=(t/60|0)%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(t%60).padStart(2,'0')};
 
-/* ---------- 問題を用意する ----------
-   はじめの120問と、1年あまりの毎日の問題は READY に入れてある。その先は、番号から同じ作り方で、画面の裏で作っておく */
 const orders=[],waits={};let smith=null,busy=null;
 const ready=k=>stage(k)?READY.s[stage(k)-1]:READY.d[dayNo(k.slice(1))],problem=t=>{const p=unpack(t);return{...p,g:plateOf(p.id)}},shapeOf=k=>{const t=s.runs[k]?.t||ready(k)||s.stock[k];return t?idOf(t):spec(k).id};
 const tool=()=>{if(!smith){smith=new Worker(URL.createObjectURL(new Blob([`const F=(${forge})();onmessage=e=>postMessage(F.make(...e.data))`],{type:'text/javascript'})));smith.onmessage=e=>{const{k,id}=busy;busy=null;s.stock[k]=pack(id,e.data.w,e.data.b);store();waits[k]?.();delete waits[k];turnOn()}}return smith};
 function turnOn(){if(busy||!orders.length)return;busy=orders.shift();tool().postMessage(busy.job)}
 function order(k,first){if(s.stock[k]||busy?.k===k||ready(k))return;
-  if(first&&busy){smith.terminate();smith=null;orders.unshift(busy);busy=null}      // 待っている人がいる問題を先に作る
+  if(first&&busy){smith.terminate();smith=null;orders.unshift(busy);busy=null}
   const i=orders.findIndex(o=>o.k===k),q=spec(k),o=i<0?{k,id:q.id,job:[q.seed,{...q,rows:SHAPE[q.id]}]}:orders.splice(i,1)[0];first?orders.unshift(o):orders.push(o);turnOn()}
-/* これから行けるステージと、その2つ先まで、今日の問題を用意しておく */
 function ahead(){const d='d'+today(),o=[];for(let m=nextOf(0),more=2;m&&(can(m)||more--);m++)if(!s.done[m])o.push('s'+m);
   o.splice(2,0,d);for(const k of o)if(!s.runs[k]&&(k!==d||!s.days[today()]))order(k);
   for(const k in s.stock)if(k[0]==='d'?k!==d:s.done[stage(k)])delete s.stock[k]}
 
-/* ---------- 音 ---------- */
 let ac,song=false,tape=null,buf=null;const bank={};
 const wake=()=>{if(!s.cfg.snd&&!s.cfg.bgm)return false;try{if(!ac){if(navigator.audioSession)navigator.audioSession.type='ambient';ac=new AudioContext()}if(ac.state!=='running')ac.resume().catch(()=>{});return true}catch{return false}};
 try{const oc=new OfflineAudioContext(1,1,44100);for(const k in SE)oc.decodeAudioData(Uint8Array.from(atob(SE[k]),c=>c.charCodeAt(0)).buffer).then(b=>{bank[k]=[b,Math.max(0,b.getChannelData(0).findIndex(v=>Math.abs(v)>.003))/b.sampleRate]}).catch(()=>{})}catch{}
-/* n 音の名前、vol 大きさ。線を1本ずつ伸ばす間は小さくする */
 const cue=(n,vol=1)=>{if(!s.cfg.snd||!wake()||!bank[n])return;const o=ac.createBufferSource(),v=ac.createGain();o.buffer=bank[n][0];v.gain.value=vol;o.connect(v).connect(ac.destination);o.start(0,bank[n][1])};
-/* 音楽は盤面を開いている間だけ流す。[くり返しの頭, 終わり]（秒） */
 const LOOP=[57.6,115.2];
 function tune(on){on=on&&!!s.cfg.bgm;if(on===song)return;song=on;
   if(!on){if(tape){const{g,o}=tape,n=ac.currentTime;tape=null;g.gain.cancelScheduledValues(n);g.gain.setValueAtTime(g.gain.value,n);g.gain.linearRampToValueAtTime(0,n+1.6);o.stop(n+1.7)}return}
   (buf||=fetch('bgm/main.dat').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Uint8Array(b).map((v,i)=>v^[75,66,84,77][i%4]).buffer).then(b=>new OfflineAudioContext(2,1,24000).decodeAudioData(b))).then(b=>{if(!song||tape||!wake())return;
     const g=ac.createGain(),o=ac.createBufferSource(),n=ac.currentTime;o.buffer=b;o.loop=true;[o.loopStart,o.loopEnd]=LOOP;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.3,n+3);o.connect(g).connect(ac.destination);o.start();tape={g,o}}).catch(()=>{buf=null;song=false})}
 
-/* ---------- 遊ぶ画面 ---------- */
 const tray=$('tray'),still=()=>!s.cfg.mov,tell=m=>$('say').textContent=m;
 let mode='home',key='',run=null,p=null,g=null,S=null,past=[],next=[],drag=null,cur=-1,kbd=false,U=40,org=[0,0],shown='',nums=[],glaze=null,over=false,mark=0;
 const btn=Object.fromEntries(qa('#low button').map(b=>[b.dataset.a,b])),pens=qa('#bag button');
 const lap=on=>{if(mark&&run&&!over){run.time+=(performance.now()-mark)/1e3}mark=on&&!over?performance.now():0};
 const keep=()=>{if(!run||over)return;lap(!!mark);run.S=S.join('');store()};
-/* 盤面を描く。大きさや問題が替わった時だけ全体を作り、あとは、変わった数字と、線だけを差し替える */
 function paint(Q=S,T=survey(g,p,Q)){
   const w=tray.clientWidth,h=tray.clientHeight,at=kbd&&document.activeElement===tray?cur:-1,same=[key,w,h,over].join(),map=same===shown&&tray.firstChild,was=nums;
   if(!map)U=Math.max(14,Math.floor(Math.min((w-14)/(g.W+1),(h-14)/(g.H+1),104)));
   nums=over?[]:digits(g,p,T,U);
   if(map){const[low,top]=[...map.children].slice(-2);nums.forEach((t,i)=>{if(t!==was[i])low.children[i].innerHTML=t});top.innerHTML=high(g,Q,U,at);return}
   shown=same;tray.innerHTML=plaque(g,Q,{u:U,nums,cur:at});place(w,h);seen=frame()}
-/* org は、画面の中での左上の点の位置 */
 function place(w,h){const m=tray.firstChild,o=PAD(U);org=[Math.round((w-g.W*U)/2),Math.round((h-g.H*U)/2)];m.style.left=org[0]-o+'px';m.style.top=org[1]-o+'px'}
-/* 線を選ぶボタン。色そのものを見せ、選んだものだけに枠をつける */
 const INK={2:'<i class="w"></i>',4:'<i class="b"></i>',1:ico('x')};
 const bag=()=>{for(const b of pens)b.ariaChecked=s.pen===+b.dataset.p};
 const tools=()=>{const live=g&&!over;btn.undo.disabled=!live||!past.length;btn.redo.disabled=!live||!next.length;btn.wipe.disabled=!live||!S.some(v=>v);btn.skip.hidden=!stage(key)};
-/* 飛ばすボタンの下に、あと何問残せるかを示す。大きなビスケットは数えないので出さない */
 function spare(){const n=stage(key);if(!n)return;const left=SPARE-LEFT(s.far).length;btn.skip.innerHTML=ico('skip')+(big(n)?'':`<span class="spare">${range(SPARE).map(i=>`<i${i<left?' class="on"':''}></i>`).join('')}</span>`);
-  btn.skip.ariaLabel=btn.skip.title='次のステージへ'+(big(n)?'':`。あと${Math.max(0,left)}問残せる`)}
-/* 盤面が変わるたびに通る所 */
+  btn.skip.ariaLabel=btn.skip.title='次のステージへ'+(big(n)?'':`。あと回しにできるのは、あと${Math.max(0,left)}つ`)}
 function change(N){if(N.every((v,e)=>v===S[e]))return paint();past.push(S);if(past.length>500)past.shift();next=[];settle(N)}
 function settle(N){S=N;const T=survey(g,p,S);if(T.done)return win();paint(S,T);tools();keep()}
 const turn=(a,z)=>{if(!a.length||over||drag)return;z.push(S);cue('line');settle(a.pop())};
 
-/* いまの画面の大きさ。seen は、最後に描いた時のもの */
 const frame=()=>[mode,innerWidth,innerHeight,tray.clientWidth,tray.clientHeight].join();let seen='';
-/* 指の位置（点の並びの座標） */
 const spot=e=>{const r=tray.getBoundingClientRect();return[(e.clientX-r.left-org[0])/U,(e.clientY-r.top-org[1])/U]};
-/* いちばん近い点 */
 const dotAt=([x,y])=>{let b=-1,d=.9;g.dots.forEach(([a,c],v)=>{const k=Math.hypot(a-x,c-y);if(k<d)d=k,b=v});return b};
-/* 指の位置まで、点から点へ道を伸ばす。来た道を戻ると短くなる。道が変わったら true */
 function reach([x,y]){const P=drag.P;let hit=false;
   for(let n=0;n<60;n++){const v=P.at(-1),[a,b]=g.dots[v],dx=x-a,dy=y-b,ax=[[Math.abs(dx),dx>0?0:1],[Math.abs(dy),dy>0?2:3]].sort((q,r)=>r[0]-q[0]);let go=null;
     for(const[d,w]of ax){if(d<.6)break;go=g.hop[v][w];if(go)break}
@@ -516,49 +429,40 @@ function reach([x,y]){const P=drag.P;let hit=false;
     if(go[1]===P.at(-2)){P.pop();drag.es.pop();continue}
     P.push(go[1]);drag.es.push(go[0])}
   return hit}
-/* 道 es を色 c で引いた盤面。はじめの辺がもうその色なら、その色を消す */
 const draw=(es,c)=>{const N=S.slice(),off=S[es[0]]===c;for(const e of es)if(!off)N[e]=c;else if(N[e]===c)N[e]=0;return N};
 tray.addEventListener('pointerdown',e=>{
   if(glaze)return glaze();
   if(!g||over||e.button&&e.button!==2)return;
-  if(drag){drag=null;paint();return}                                              // 2本目の指が触れたら、引きかけの線をやめる
+  if(drag){drag=null;paint();return}
   kbd=false;wake();const q=spot(e),v=dotAt(q);if(v<0)return;
   drag={id:e.pointerId,P:[v],es:[],c:e.button===2?({2:4,4:2,1:2})[s.pen]:s.pen,q,xy:[e.clientX,e.clientY],on:false,n:0};try{tray.setPointerCapture(e.pointerId)}catch{}});
 tray.addEventListener('pointermove',e=>{if(!drag)return point(e);if(e.pointerId!==drag.id)return;if(!drag.on&&Math.hypot(e.clientX-drag.xy[0],e.clientY-drag.xy[1])<8)return;drag.on=true;
-  // 速く動かした時に、間引かれた通り道もたどる
-  let hit=false;for(const q of[...e.getCoalescedEvents?.()||[],e])hit=reach(spot(q))||hit;if(!hit)return;
+    let hit=false;for(const q of[...e.getCoalescedEvents?.()||[],e])hit=reach(spot(q))||hit;if(!hit)return;
   const n=drag.es.length;if(n>drag.n)cue('line',n>1?.5:1);drag.n=n;paint(n?draw(drag.es,drag.c):S)});
-/* マウスを乗せた時に、引き始める点を示す */
 const point=e=>{if(e.pointerType!=='mouse'||!g||over||kbd)return;const v=dotAt(spot(e)),h=tray.querySelector('.high');if(!h)return;let c=h.querySelector('.cur');if(v<0)return c?.remove();
   if(!c){c=document.createElementNS('http://www.w3.org/2000/svg','rect');c.setAttribute('class','cur');c.setAttribute('width',U*.36);c.setAttribute('height',U*.36);h.append(c)}c.setAttribute('x',(g.dots[v][0]-.18)*U);c.setAttribute('y',(g.dots[v][1]-.18)*U)};
 tray.addEventListener('pointerleave',()=>{if(!drag&&!kbd)tray.querySelector('.cur')?.remove()});
 const drop=e=>{const d=drag;if(!d||e.pointerId!==d.id)return;drag=null;if(e.type==='pointercancel')return paint();
   if(d.es.length)return change(draw(d.es,d.c));
-  // 押しただけの時は、いちばん近い辺を塗る。少しだけ動かした時は、その真ん中の辺
-  const[a,b]=spot(e),x=(a+d.q[0])/2,y=(b+d.q[1])/2;let hit=-1,k=.42;g.mid.forEach(([m,n],i)=>{const q=Math.abs(m-x)+Math.abs(n-y);if(q<k)k=q,hit=i});
+    const[a,b]=spot(e),x=(a+d.q[0])/2,y=(b+d.q[1])/2;let hit=-1,k=.42;g.mid.forEach(([m,n],i)=>{const q=Math.abs(m-x)+Math.abs(n-y);if(q<k)k=q,hit=i});
   if(hit<0)return paint();cue('line');change(draw([hit],d.c))};
 tray.addEventListener('pointerup',drop);tray.addEventListener('pointercancel',drop);tray.addEventListener('contextmenu',e=>e.preventDefault());
 for(const t of['gesturestart','dblclick'])document.addEventListener(t,e=>e.preventDefault());
 function choose(c){if(s.pen===c)return;s.pen=c;cue('select',.6);bag();store()}
 
-/* ---------- 牛乳 ----------
-   画面を替える時、ゆるく波打つ牛乳が下から上がって、ビスケットを浸す。画面が白くなったら swap で中身を替え、牛乳は薄れて消える */
 const milk=$('milk');let pouring=false,ebb=null;
 async function pour(swap){
   if(pouring)return;if(mode==='play'){drag=null;lap(false);keep()}
   if(still()){swap();return greet()}
-  pouring=true;ebb?.cancel();milk.classList.remove('full');milk.hidden=false;   // 薄れる途中でも、新しい波から始める
+  pouring=true;ebb?.cancel();milk.classList.remove('full');milk.hidden=false;
   const W=milk.clientWidth,H=milk.clientHeight,L=Math.max(400,W*.8),A=L*.045,w=W+L,h=H+2*A+2;
   milk.innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="M0 ${h}${range(Math.ceil(w/8)+1).map(i=>`L${8*i} ${fix(A+A*Math.sin(16*Math.PI*i/L))}`).join('')}V${h}z"/></svg>`;
   const sea=milk.firstChild;sea.firstChild.animate([{transform:'none'},{transform:`translateX(${-L*.55}px)`}],{duration:700,fill:'both'});
   await sea.animate([{transform:`translateY(${H}px)`},{transform:`translateY(${-2*A}px)`}],{duration:700,easing:'cubic-bezier(.45,.05,.45,1)',fill:'both'}).finished;
   milk.innerHTML='';milk.classList.add('full');swap();pouring=false;
   ebb=milk.animate([{opacity:1},{opacity:0}],{duration:350,easing:'ease-in-out'});ebb.onfinish=()=>{milk.hidden=true;milk.classList.remove('full');greet()}}
-/* はじめて盤面を開いた時は、遊び方を見せる */
 function greet(){if(mode==='play'&&!s.read&&!dlg()){s.read=1;store();show('how')}}
 
-/* 問題を開く。まだできていなければ、できるまで待つ */
-/* 牛乳が上がる間に、まだない問題は作り始めておく */
 const visit=k=>{if(!k||pouring)return;if(!s.runs[k])order(k,true);pour(()=>start(k))},go=n=>visit(n&&'s'+n);
 function start(k){
   mode='play';key=k;shown='';mark=0;run=p=g=S=null;over=false;glaze=null;drag=null;past=[];next=[];cur=-1;
@@ -576,17 +480,15 @@ function open(){
   if(!dlg())lap(true);if(document.activeElement===document.body||document.activeElement?.closest('#home'))tray.focus({preventScroll:true})}
 function leave(){if(mode!=='play')return;drag=null;lap(false);keep();glaze=null;g=p=run=null;mode='home';leg=(now()-1)/10|0;tune(false);$('play').classList.add('off');$('home').classList.remove('off');title();ahead()}
 
-/* 解けた時：白、黒の順に、線がつながりの順にふくらみ、模様の入ったビスケットになる */
 function win(){
   lap(false);over=true;const t=run.time,n=stage(key),day=n?'':key.slice(1),pic=S.map(v=>v===1?0:v).join('');let best=0;
   if(day){if(!s.days[day])s.days[day]=[Math.max(1,Math.round(t)),+(day===today())]}else{best=s.done[n]||0;s.done[n]=Math.max(1,Math.round(best?Math.min(best,t):t))}
-  s.pic[key]=pic;delete s.runs[key];store();past=[];next=[];tools();spare();tune(false);tell('白と黒が、それぞれ1つにつながりました');
+  s.pic[key]=pic;delete s.runs[key];store();past=[];next=[];tools();spare();tune(false);tell('解けました');
   S=[...pic].map(Number);
   const flow=Array(g.E).fill(0);let end=0;
   for(const c of[2,4]){const deg=g.at.map(a=>a.filter(([e])=>S[e]===c).length),v0=Math.max(0,deg.indexOf(1))||deg.findIndex(d=>d),far=new Map([[v0,0]]),a=[v0];for(const v of a)for(const[e,q]of g.at[v])if(S[e]===c&&!far.has(q)){far.set(q,far.get(v)+1);a.push(q)}
     const top=Math.max(...far.values()),gap=Math.min(70,900/top);for(let e=0;e<g.E;e++)if(S[e]===c){flow[e]=Math.round((c===4?260:0)+gap*Math.min(...g.ends[e].map(v=>far.get(v)??0)));end=Math.max(end,flow[e])}}
-  // ふくらみ終わるか、途中で触れたら、結果へ進む
-  const k=key,calmly=still(),done=()=>{if(glaze!==done)return;glaze=null;shown='';paint();cue('win');setTimeout(()=>{if(mode==='play'&&key===k&&over&&!dlg()&&!pouring)result(t,best,day)},calmly?250:520)};
+    const k=key,calmly=still(),done=()=>{if(glaze!==done)return;glaze=null;shown='';paint();cue('win');setTimeout(()=>{if(mode==='play'&&key===k&&over&&!dlg()&&!pouring)result(t,best,day)},calmly?250:520)};
   glaze=done;if(calmly)return done();
   tray.innerHTML=plaque(g,S,{u:U,flow});place(tray.clientWidth,tray.clientHeight);setTimeout(done,end+450)}
 function result(t,best,day){
@@ -594,11 +496,8 @@ function result(t,best,day){
   $('fact').innerHTML=`<span class="${fast?'new':''}">${ico('clock')}${clock(t)}</span>${best&&!fast?`<span aria-label="いちばん早い時間">${ico('crown')}${clock(best)}</span>`:''}${day&&k>1?`<span class="new" aria-label="続けて解いた日数">${ico('streak')}${k}</span>`:''}`;
   $('strip').hidden=!n;if(n){const from=n-(n-1)%10,ns=range(10).map(i=>from+i);$('strip').innerHTML=plate10(ns.map(m=>m===n?'at':s.done[m]?'on':m<s.far?'left':''));$('strip').ariaLabel=`${from}から${from+9}のうち、${ns.filter(m=>s.done[m]).length}問を解いた`}
   const o=$('onward');o.innerHTML=ico(day?'home':'skip');o.ariaLabel=o.title=day?'タイトルへ':'次のステージ';show('done')}
-/* 1皿の10枚。on 解いた、at いま解いた、left 残した、空はこれから。10枚目は大きい */
 const plate10=a=>`<svg class="plate" viewBox="0 0 ${a.length*24+2} 24" aria-hidden="true">${a.map((c,i)=>`<path class="${c}" d="${i===9?`M${i*24+1} 2h20v20h-20z`:`M${i*24+1} 5h14v14h-14z`}"/>`).join('')}</svg>`;
 
-/* ---------- タイトル ----------
-   題字は、長いビスケットの上に白と黒の線で描く。1文字ずつ色が替わり、文字の形は盤面と同じ点と辺だけでできている */
 const WORD=board(FORGE.plate(box(11,3))),WORDS=Array(WORD.E).fill(0);
 ['0,0 0,3 1,3 1,1 0,1','2,1 2,3','4,1 3,1 3,2 4,2 4,3 3,3','6,1 5,1 5,3 6,3','7,1 7,3 8,3 8,1','9,1 9,3','10,0 10,3 11,3;10,1 11,1'].forEach((t,i)=>trace(WORD,WORDS,t,i%2?4:2));
 const wordmark=(u,x,y)=>dough(WORD,u,{x,y})+web(WORD,WORDS,u,x,y)+[2,9].map(a=>`<circle class="num b" cx="${fix(x+a*u)}" cy="${fix(y)}" r="${fix(.15*u)}"/>`).join('');
@@ -613,40 +512,34 @@ function title(slide=0){
     const tu=Math.min((w-28)/12.1,h*.15/4.2,58);word=[tu,L+(w-11*tu)/2,Y+14+tu*.5];bar=[L+Math.max(6,(w-560)/2),Y+h-56,52,Math.min(w-12,560)];
     const top=word[2]+tu*3.7+8,rh=bar[1]-top-4,m=Math.max(8,(w-620)/2),r=rh/4.35,cw=(w-2*m)/3;cells.push(...range(9).map(i=>[L+m+(i%3)*cw,top+(i/3|0)*r,cw,r]),[L+m,top+3*r,cw*1.5,r*1.35],[L+m+cw*1.5,top+3*r,cw*1.5,r*1.35])}
   const list=[...ks,dk],gs=list.map(k=>plateOf(shapeOf(k))),fit=(g,[,,a,b])=>Math.min((a-10)/(g.W+1.08),(b-TAG-8)/(g.H+1.08)),size=c=>Math.min(56,...c.map((c,i)=>fit(gs[i],c)));
-  if(wide){const[a,b]=cells.shift();cells.unshift(...(size(a)>size(b)?a:b))}                  // 横長では、大きく見える方の並べ方にする
+  if(wide){const[a,b]=cells.shift();cells.unshift(...(size(a)>size(b)?a:b))}
   const u=size(cells.slice(0,10)),du=Math.min(56,fit(gs[10],cells[10]),u*(wide?1.5:1.25));
   list.forEach((k,i)=>{const g=gs[i],[x,y,a,b]=cells[i],z=i<10?u:du,n=stage(k),done=n?s.done[n]:s.days[k.slice(1)]?.[0],r=s.runs[k],half=!done&&/[1-4]/.test(r?.S||''),open=!n||can(n),cx=x+a/2,X=cx-g.W*z/2,top=y+(b-TAG-(g.H+1)*z)/2+z/2,Yc=top+g.H*z/2,t=done&&s.pic[k]||half&&r.S,S=t&&[...t].map(Number);
-    // 解く前のビスケットには番号（毎日の問題は日付）を置く。輪の形では、真ん中の穴に置く
-    const name=n?String(n):`${date(k.slice(1)).getMonth()+1}/${date(k.slice(1)).getDate()}`,ring=!g.cells.some(([p,q])=>Math.abs(p+.5-g.W/2)<=.5&&Math.abs(q+.5-g.H/2)<=.5),fs=Math.min(z*2,z*(ring?2.6:3.6)/name.length/.6,46),hw=fs*name.length*.3/z+.25,hh=fs*.45/z+.2;
+        const name=n?String(n):`${date(k.slice(1)).getMonth()+1}/${date(k.slice(1)).getDate()}`,ring=!g.cells.some(([p,q])=>Math.abs(p+.5-g.W/2)<=.5&&Math.abs(q+.5-g.H/2)<=.5),fs=Math.min(z*2,z*(ring?2.6:3.6)/name.length/.6,46),hw=fs*name.length*.3/z+.25,hh=fs*.45/z+.2;
     const skip=([p,q])=>!ring&&Math.abs(p-g.W/2)<hw&&Math.abs(q-g.H/2)<hh;
     const label=S?`<text class="tag" x="${fix(cx)}" y="${fix(top+(g.H+.5)*z+13)}" font-size="15">${name}${done?`<tspan dx="8">${clock(done)}</tspan>`:''}</text>`:'';
     o.push(`<g data-g="${k}" class="${open?'':'shut'}${n&&n===to?' next':''}">${dough(g,z,{x:X,y:top})}${S?web(g,S,z,X,top):`${holes(g,z,X,top,null,skip)}<text class="mark${ring?' out':''}" x="${fix(cx)}" y="${fix(Yc)}" font-size="${fix(fs)}">${name}</text>`}</g>${label}`);
-    hit.push(`<button class="cake" data-a="go" data-k="${k}" ${open?'':'disabled'} aria-label="${n?`ステージ${n}${big(n)?'、大きなビスケット':''}`:'今日の問題'}${done?`、解けた、${clock(done)}`:half?'の続き':open?'':'、まだ行けない'}" style="left:${fix(cx-(g.W+1)*z/2)}px;top:${fix(top-z/2)}px;width:${fix((g.W+1)*z)}px;height:${fix((g.H+1)*z)}px"></button>`)});
+    hit.push(`<button class="cake" data-a="go" data-k="${k}" ${open?'':'disabled'} aria-label="${n?`ステージ${n}${big(n)?'、大きなビスケット':''}`:'今日の問題'}${done?`、解いた時間${clock(done)}`:half?'の続き':open?'':'、まだ遊べません'}" style="left:${fix(cx-(g.W+1)*z/2)}px;top:${fix(top-z/2)}px;width:${fix((g.W+1)*z)}px;height:${fix((g.H+1)*z)}px"></button>`)});
   const [bx,by,bz,bw]=bar,at=[0,1,(bw-3*bz)/bz,(bw-2*bz)/bz,(bw-bz)/bz],places=wide?[0,1,2,3,4]:at;
-  $('home').innerHTML=`<svg class="shelf" aria-hidden="true">${wordmark(...word)}<g class="set">${o.join('')}</g></svg>`+hit.join('')+[['west','前の10問','prev'],['east','次の10問','next'],['how','遊び方','how'],['log','記録','log'],['gear','設定','gear']].map(([a,l,c],i)=>`<button class="icon" data-a="${a}" aria-label="${l}" title="${l}" ${a==='west'&&!leg||a==='east'&&!can(n0+11)?'disabled':''} style="left:${fix(bx+places[i]*bz)}px;top:${by}px">${ico(c)}</button>`).join('');
+  $('home').innerHTML=`<svg class="shelf" aria-hidden="true">${wordmark(...word)}<g class="set">${o.join('')}</g></svg>`+hit.join('')+[['west','前の10ステージ','prev'],['east','次の10ステージ','next'],['how','遊び方','how'],['log','記録','log'],['gear','設定','gear']].map(([a,l,c],i)=>`<button class="icon" data-a="${a}" aria-label="${l}" title="${l}" ${a==='west'&&!leg||a==='east'&&!can(n0+11)?'disabled':''} style="left:${fix(bx+places[i]*bz)}px;top:${by}px">${ico(c)}</button>`).join('');
   seen=frame();
   if(slide&&!still())$('home').querySelector('.set').animate([{transform:`translateX(${slide*60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'})}
-/* 乗せたビスケットを、少し大きくする */
 for(const[t,v]of[['pointerover',true],['pointerout',false],['focusin',true],['focusout',false]])$('home').addEventListener(t,e=>{const k=e.target.dataset.k;if(k)$('home').querySelector(`[data-g="${k}"]`).classList.toggle('hot',v)});
-/* 前後の皿へ */
 function turnLeg(d){const n=leg+d;if(n<0||!can(n*10+1))return cue('cancel');leg=n;cue('select');title(d);tell(`ステージ${n*10+1}から${n*10+10}`)}
 let swipe=null,slid=0;$('home').addEventListener('touchstart',e=>{const t=e.touches[0];swipe=e.touches.length>1?null:[t.clientX,t.clientY]},{passive:true});
 $('home').addEventListener('touchend',e=>{if(!swipe)return;const t=e.changedTouches[0],x=t.clientX-swipe[0],y=t.clientY-swipe[1];swipe=null;if(Math.abs(x)>50&&Math.abs(x)>2*Math.abs(y)){e.preventDefault();turnLeg(x<0?1:-1)}});
 function depart(k){const d=k[0]==='d'&&s.days[k.slice(1)];if(d){cue('select');page=null;return show('log')}cue('select');wake();visit(k)}
 
-/* ---------- 記録の画面 ---------- */
 const chips=a=>a.map(n=>`<button class="chip" data-a="back" data-n="${n}" aria-label="ステージ${n}${big(n)?'、大きなビスケット':''}へ">${big(n)?ico('piece'):''}${n}</button>`).join('');
 let page=null;
 function calendar(){
   page||=date(today().slice(0,8)+'01');const t=today(),y=page.getFullYear(),m=page.getMonth(),n=new Date(y,m+1,0).getDate(),k=d=>stamp(new Date(y,m,d)),solved=Object.keys(s.days).length;
   const all=Object.keys(s.done).map(Number),far=Math.max(s.far,1),rest=range(far).map(i=>i+1).filter(n=>!s.done[n]);
-  $('best').innerHTML=[['tin','ステージ',all.length,`<span aria-label="いちばん先のステージ">${ico('next')}${far}</span>`],['piece','大きなビスケット',all.filter(big).length,'<i></i>'],['log','毎日の問題',solved,`<span aria-label="続けて解いた日数">${ico('streak')}${streak()}</span>`]].map(([i,l,v,x])=>`<span role="img" aria-label="${l}" title="${l}">${ico(i)}</span><span>${ico('check')}${v}</span>${x}`).join('');
-  $('rest').innerHTML=chips(rest);$('rest').hidden=!rest.length;$('month').textContent=`${y}.${m+1}`;
-  $('cal').innerHTML=DAY.map(([,z])=>`<div class="hd" role="img" aria-label="大きさ${z}">${'<i></i>'.repeat(z)}</div>`).join('')+range(page.getDay()).map(()=>'<i></i>').join('')+range(n).map(i=>{const d=k(i+1),r=s.days[d],off=d>t||d<FIRST,half=/[1-4]/.test(s.runs['d'+d]?.S||'');return`<button data-a="pick" data-d="${d}" class="${r?'done':half?'half':''}${d===t?' now':''}" ${off?'disabled':''} aria-label="${m+1}月${i+1}日${r?`、解けた、${clock(r[0])}`:half?'、途中':''}">${i+1}</button>`}).join('');
+  $('best').innerHTML=[['tin','ステージ',all.length,`<span>${far}まで</span>`],['piece','大きなビスケット',all.filter(big).length,'<i></i>'],['log','毎日の問題',solved,`<span>${streak()}日連続</span>`]].map(([i,l,v,x])=>`<span>${ico(i)}${l}</span><span>${ico('check')}${v}</span>${x}`).join('');
+  $('rest').innerHTML=`<p>まだ解いていないステージ</p>`+chips(rest);$('rest').hidden=!rest.length;$('month').textContent=`${y}.${m+1}`;
+  $('cal').innerHTML=DAY.map(([,z])=>`<div class="hd" role="img" aria-label="大きさ${z}">${'<i></i>'.repeat(z)}</div>`).join('')+range(page.getDay()).map(()=>'<i></i>').join('')+range(n).map(i=>{const d=k(i+1),r=s.days[d],off=d>t||d<FIRST,half=/[1-4]/.test(s.runs['d'+d]?.S||'');return`<button data-a="pick" data-d="${d}" class="${r?'done':half?'half':''}${d===t?' now':''}" ${off?'disabled':''} aria-label="${m+1}月${i+1}日${r?`、解いた時間${clock(r[0])}`:half?'、途中':''}">${i+1}</button>`}).join('');
   qa('#log [data-a=prev]')[0].disabled=k(1)<=FIRST;qa('#log [data-a=next]')[0].disabled=k(n)>=t}
 
-/* ---------- 遊び方の図 ----------
-   線は「色 点,点 点,点…」。nums はマスごとの [白, 黒] */
 function figure(w,h,paths,nums=[],u=46){
   const g=board(FORGE.plate(box(w,h))),S=Array(g.E).fill(0),q={w:g.cells.map((_,i)=>nums[i]?.[0]??-1),b:g.cells.map((_,i)=>nums[i]?.[1]??-1)};
   for(const t of paths)trace(g,S,t.slice(2),{w:2,b:4,x:1}[t[0]]);
@@ -654,18 +547,15 @@ function figure(w,h,paths,nums=[],u=46){
 function lesson(){
   const fig=(ok,h)=>`<div class="${ok?'':'no-good'}">${h}<span class="m">${ico(ok?'check':'x').replace('class="i"','class="i" style="width:20px;height:20px"')}</span></div>`,pick=(c,...a)=>`<div><span class="pens">${[2,4,1].map(k=>`<span class="pen${k===c?' on':''}">${INK[k]}</span>`).join('')}</span>${figure(...a)}</div>`;
   $('steps').innerHTML=[
-    ['点から点へなぞって、線を引く。点と点の間は、白、黒、引かないのどれか。もう一度なぞると消える。',fig(1,figure(2,2,['w 0,0 0,1 1,1']))+fig(1,figure(2,2,['w 0,0 0,1 1,1','b 1,1 2,1 2,2']))],
-    ['白い数字は、そのマスを囲む白い線の数。黒い数字は、黒い線の数。数字のない色は、何本でもよい。',fig(1,figure(2,1,['w 0,0 0,1 1,1','b 1,1 1,0 2,0'],[[2,1]]))+fig(0,figure(2,1,['w 0,0 0,1 1,1 1,0','b 1,0 2,0'],[[2,1]]))],
-    ['白い線は、全てが1つにつながる。黒い線も、全てが1つにつながる。枝分かれしても、輪になってもよい。',fig(1,figure(2,2,['w 0,0 0,2 1,2 1,1 0,1','w 1,1 2,1']))+fig(0,figure(2,2,['w 0,0 0,1 1,1','w 1,2 2,2']))],
-    ['白と黒は、同じ点を通ってもよい。交わる所では、色が混ざる。',fig(1,figure(2,2,['w 0,1 2,1','b 1,0 1,2']))+fig(1,figure(2,2,['w 0,1 1,1 1,0','b 1,2 1,1 2,1']))],
-    ['下のボタンで、白、黒、×を選ぶ。枠のついているものが、いま引ける線。',pick(2,2,1,['w 0,0 1,0 1,1 2,1'])+pick(4,2,1,['b 0,0 1,0 1,1 2,1'])],
-    ['×は、線を引かないと決めた所の覚え書き。答えには関わらない。',fig(1,figure(2,1,['x 0,0 1,0','x 0,1 1,1','w 0,0 0,1'],[[1,-1]]))+fig(1,figure(2,1,['x 0,0 1,0 1,1 0,1 0,0'],[[0,0]]))],
-    ['解き始めは、数字だけで決まるマスを探す。決まった線を手がかりに、隣のマスへ進む。',fig(1,figure(2,1,['w 0,0 1,0 1,1 0,1 0,0'],[[4,-1],[1,0]]))+fig(1,figure(2,1,['w 0,0 1,0 1,1 0,1 0,0','x 1,0 2,0 2,1 1,1'],[[4,-1],[1,0]]))],
-    ['行き詰まったら、1本を白か黒と仮に決めて、先を読む。数字を超えたり、線がつながらなくなったりすれば、その色ではない。',fig(0,figure(2,1,['w 0,0 0,1 1,1'],[[1,-1]]))+fig(1,figure(2,1,['w 0,0 0,1','x 0,1 1,1'],[[1,-1]]))],
-    ['どの問題も、答えは1つだけ。解けないステージは、3つまで残して先へ進める。10問目の大きなビスケットは、残しても数えない。',fig(1,plate10([...'1011010110'].map(c=>c==='1'?'on':'left')))+fig(0,plate10([...'10101010..'].map(c=>({1:'on',0:'left'})[c]||'')))]
+    ['点から点へなぞって、白と黒の線を引きます。もう一度なぞると消えます。線を引かない所があってもかまいません。',fig(1,figure(2,2,['w 0,0 0,1 1,1']))+fig(1,figure(2,2,['w 0,0 0,1 1,1','b 1,1 2,1 2,2']))],
+    ['数字は、そのマスのまわりに引く線の数です。白い数字は白い線、黒い数字は黒い線を数えます。数字のない色は、何本でもかまいません。',fig(1,figure(2,1,['w 0,0 0,1 1,1','b 1,1 1,0 2,0'],[[2,1]]))+fig(0,figure(2,1,['w 0,0 0,1 1,1 1,0','b 1,0 2,0'],[[2,1]]))],
+    ['白い線は、すべてひとつながりにします。黒い線も同じです。枝分かれしても、輪になってもかまいません。',fig(1,figure(2,2,['w 0,0 0,2 1,2 1,1 0,1','w 1,1 2,1']))+fig(0,figure(2,2,['w 0,0 0,1 1,1','w 1,2 2,2']))],
+    ['白と黒が、同じ点を通ってもかまいません。',fig(1,figure(2,2,['w 0,1 2,1','b 1,0 1,2']))+fig(1,figure(2,2,['w 0,1 1,1 1,0','b 1,2 1,1 2,1']))],
+    ['白、黒、×は、ボタンで切り替えます。',pick(2,2,1,['w 0,0 1,0 1,1 2,1'])+pick(4,2,1,['b 0,0 1,0 1,1 2,1'])],
+    ['×は、線を引かない所に付けるメモです。付けなくてもかまいません。',fig(1,figure(2,1,['x 0,0 1,0','x 0,1 1,1','w 0,0 0,1'],[[1,-1]]))+fig(1,figure(2,1,['x 0,0 1,0 1,1 0,1 0,0'],[[0,0]]))],
+    ['解けないステージは、3つまであと回しにして先へ進めます。10問目の大きなビスケットは、この数に入りません。',fig(1,plate10([...'1011010110'].map(c=>c==='1'?'on':'left')))+fig(0,plate10([...'10101010..'].map(c=>({1:'on',0:'left'})[c]||'')))]
   ].map(([t,f])=>`<li><p>${t}</p><div class="fs">${f}</div></li>`).join('')}
 
-/* ---------- 画面の切り替え ---------- */
 const dlg=()=>document.querySelector('dialog[open]');
 function show(id){const o=dlg();if(o)o.close();if(mode==='play')lap(false),keep();if(id==='how'&&!$('steps').firstChild)lesson();if(id==='log')calendar();$(id).showModal();$(id).querySelector('.db').scrollTop=0}
 function hide(){const o=dlg();if(!o)return;o.close();if(mode==='play'&&g&&!over)lap(true)}
@@ -676,7 +566,6 @@ const ACT={home:()=>{cue('cancel');pour(leave)},how:()=>{cue('select');show('how
   onward:()=>{hide();const n=stage(key);if(!n){cue('cancel');return pour(leave)}cue('select');go(nextOf(n)||nextOf(0))},
   prev:()=>{cue('select');page.setMonth(page.getMonth()-1);calendar()},next:()=>{cue('select');page.setMonth(page.getMonth()+1);calendar()},
   pick:e=>{const d=e.dataset.d;if(s.days[d]&&!s.runs['d'+d])return cue('cancel');cue('select');hide();visit('d'+d)}};
-/* 線を引いた直後は、ブラウザーが click を出さないことがある。続けて押す色選びと「戻す」「やり直す」は、指が触れた時に動かす */
 const QUICK='[data-p],[data-a=undo],[data-a=redo]',press=t=>t.dataset.p?choose(+t.dataset.p):ACT[t.dataset.a](t);
 document.addEventListener('pointerdown',e=>{const t=e.target.closest?.(QUICK);if(t&&!t.disabled&&!e.button)press(t)});
 document.addEventListener('click',e=>{const t=e.target.closest?.('[data-a],[data-s],[data-p]');if(t?.matches(QUICK)){if(!e.detail)press(t);return}if(!t||t.disabled){if(e.target.tagName==='DIALOG'&&e.target.id!=='done'){cue('cancel');hide()}return}
@@ -700,7 +589,6 @@ addEventListener('keydown',e=>{
   const q=g.hop[cur][w];if(!q)return;cur=q[1];
   if(e.shiftKey){cue('line');change(draw([q[0]],s.pen))}else paint();
   tell(`${g.dots[cur][0]+1}列${g.dots[cur][1]+1}段`)});
-/* 大きさが変わった時だけ描き直す */
 const eye=new ResizeObserver(()=>{if(frame()===seen)return;if(mode==='home')title();else if(g&&!glaze)paint()});eye.observe(document.body);eye.observe(tray);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){lap(false);keep();if(drag){drag=null;if(g)paint()}ac?.suspend().catch(()=>{})}else{if(ac)ac.resume().catch(()=>{});if(mode==='play'&&g&&!over&&!dlg())lap(true);if(mode==='home')title(),ahead()}});
 addEventListener('pagehide',()=>{lap(false);keep()});
