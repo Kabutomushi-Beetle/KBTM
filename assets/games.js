@@ -25,7 +25,7 @@ window.KBTM = {
     { id: 'valhalla', name: 'Valhalla', genre: 'puzzle', hue: 45, hard: 3, minutes: 5, play: 'play.html?v=ad5d6fbc', fit: [[320, 500], [600, 320]],
       color: { ground: '#24120a', panel: '#311b11', line: '#714b3a', faint: '#4a2f23', plane: '#563526', press: '#7a4f3b', face: '#9a664f', rim: '#bb836a', sub: '#cfa999', ink: '#f8ebe6', key: '#efc195' },
       text: '長さの決まった線で島を囲み、敵兵の数と、航路に接する辺の数をそろえるパズルです。' },
-    { id: 'nine', name: 'Nine', genre: 'puzzle', hue: 260, hard: 3, minutes: 30, play: 'play.html?v=4a0251e0', fit: [[320, 500], [640, 340]],
+    { id: 'nine', name: 'Nine', genre: 'puzzle', hue: 260, hard: 3, minutes: 30, play: 'play.html?v=356b2ba3', fit: [[320, 500], [640, 340]],
       color: { ground: '#0e1727', panel: '#172135', line: '#425578', faint: '#2a374f', plane: '#2d3e5d', press: '#455b82', face: '#5e77a3', rim: '#7793c4', sub: '#a0b2d2', ink: '#e8effb', key: '#aacdfb' },
       text: '少ない◆と、限られた曲がり角。1本の線を、輪につなぐパズルです。' },
     { id: 'druidrogue', name: 'DruiDRogue', genre: 'rogue', hue: 115, hard: 3, minutes: 30, play: 'play.html?v=0ce2911e', fit: [[320, 500], [680, 300]],
