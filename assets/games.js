@@ -6,6 +6,8 @@
    color  色を細かく決めたいゲームだけ書く（書いた色だけが置きかわる） */
 window.KBTM = {
   games: [
+    { id: 'ratking', name: 'Ratking', hue: 345, play: 'play.html?v=866f320a', fit: [[320, 500], [600, 320]],
+      color: { ground: '#240f1b', panel: '#311826', line: '#71445e', faint: '#3d2031', plane: '#643a53', press: '#7b4865', face: '#9b6282', rim: '#bb7b9f', sub: '#cda3ba', ink: '#fae9f2', key: '#f4b4d7' } },
     { id: 'ostraka', name: 'Ostraka', hue: 303, play: 'play.html?v=10806e58', fit: [[320, 500], [600, 320]],
       color: { ground: '#180f23', panel: '#231831', line: '#5e4b78', faint: '#382c4a', plane: '#43305a', press: '#614683', face: '#7c5ca5', rim: '#a589cb', sub: '#c2b2db', ink: '#f2edfa', key: '#dfc7ff' } },
     { id: 'master', name: 'Master', hue: 163, play: 'play.html?v=224f5c14', fit: [[320, 500], [600, 320]],

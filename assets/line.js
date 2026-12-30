@@ -1,6 +1,6 @@
 /* 題字をつなぐ1本の線と、その上を転がる玉。線の通り道は、ゲームごとの題字の絵の座標で書いてある */
 {
-  const W = {"ostraka":[["L",612],["R",612]],"master":[["R",496.3],["L",496.3]],"tusi":[["L",445.6],[472.2,445.6],[907.8,154.4],["R",154.4]],"biscuit":[["R",30],[8,30],[8,500],["L",500]],"valhalla":[["L",394],["R",394]],"nine":[["R",368],[1140,368],[1140,568],["L",568]],"druidrogue":[["L",232],[547,232],[547,350],["R",350]]}, $ = (s, r = document) => r.querySelector(s), NS = 'http://www.w3.org/2000/svg', ball = $('.ball');
+  const W = {"ratking":[["R",600],["L",600]],"ostraka":[["L",612],["R",612]],"master":[["R",496.3],["L",496.3]],"tusi":[["L",445.6],[472.2,445.6],[907.8,154.4],["R",154.4]],"biscuit":[["R",30],[8,30],[8,500],["L",500]],"valhalla":[["L",394],["R",394]],"nine":[["R",368],[1140,368],[1140,568],["L",568]],"druidrogue":[["L",232],[547,232],[547,350],["R",350]]}, $ = (s, r = document) => r.querySelector(s), NS = 'http://www.w3.org/2000/svg', ball = $('.ball');
   let segs = [], total = 0, s = 0, intro = true, last = 0, rad = 20;
   /* ページの並びに合わせて、線を引き直す */
   const layout = () => {
@@ -22,7 +22,7 @@
     ball.style.transform = `translate(${X - rad}px,${Y - rad}px)`; ball.firstElementChild.style.transform = `rotate(${s / rad}rad)`;
     for (const h of segs) if (h.c) { const past = s >= h.from + h.len, here = h === g, bx = (X - h.c.e) / h.c.a, by = (Y - h.sy - h.c.f) / h.c.d;
       for (const e of h.on) e.classList.toggle('on', past || here && (h.dir > 0 ? bx >= +e.dataset.x : bx <= +e.dataset.x) && (!e.dataset.y || by >= +e.dataset.y));
-      for (const [e, lead, a, b] of h.fo) e.setAttribute('transform', `translate(${past ? b : here ? Math.min(b, Math.max(a, bx + lead)).toFixed(1) : a} 0)`); } };
+      for (const [e, lead, a, b] of h.fo) e.setAttribute('transform', `translate(${past ? b : here ? Math.min(Math.max(a, b), Math.max(Math.min(a, b), bx + lead)).toFixed(1) : a} 0)`); } };
   /* 動いていない間は止めておき、ページが動いたら起こす */
   let run = 0;
   const step = t => { const dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t; const to = goal(); let d = (to - s) * (1 - Math.exp(-dt * 7)); if (intro) { const m = dt * Math.max(420, innerWidth * .62); d = Math.max(-m, Math.min(m, to - s)); if (Math.abs(to - s) < 2) intro = false; }
