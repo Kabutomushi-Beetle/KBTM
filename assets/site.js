@@ -69,7 +69,7 @@
   /* 難しさ：ロゴの角を3本並べ、塗った本数で示す */
   const horns = n => `<span class="horns" role="img" aria-label="${n}/3">` +
     [1, 2, 3].map(i => `<svg viewBox="0 0 14 22" class="${i <= n ? 'on' : ''}" aria-hidden="true"><path d="M2 2h10v13a5 5 0 0 1-10 0z"/></svg>`).join('') + '</span>';
-  const facts = g => `<span>${KBTM.genres[g.genre]}</span><span>約${g.minutes}分</span><span class="hard">難しさ ${horns(g.hard)}</span>`;
+  const facts = g => `<span>${KBTM.genres[g.genre]}</span><span>${esc(g.time)}</span><span class="hard">難しさ ${horns(g.hard)}</span>`;
 
   /* 一覧の1行：色の面にジャンルの印、右に名前と説明 */
   const link = (g, root) => `${root}games/${g.id}/index.html`;
